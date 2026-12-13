@@ -43,6 +43,41 @@ for (const url of urls) {
   }
   checked++;
 }
+// Homepage: the redesigned sections must be in the prerendered HTML in their final (visible) state.
+{
+  const html = readFileSync(resolve(dist, "index.html"), "utf8");
+  const root = html.replace(/<noscript[\s\S]*?<\/noscript>/gi, "");
+  const text = (fragment) => fragment.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const h1s = [...root.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if (h1s.length !== 1) errors.push("/: expected exactly one h1 outside <noscript>, found " + h1s.length);
+  const h2s = [...root.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => text(m[1]));
+  for (const heading of [
+    "Обмислени пространства.", "Един партньор", "Добре организираният ремонт започва преди първия работен ден.",
+    "Започнете с ориентир.", "Красивият интериор започва с работа", "Как контролираме качеството",
+    "Често задавани въпроси", "Нека започнем с ясен план.",
+  ]) if (!h2s.some(h => h.includes(heading))) errors.push("/: missing h2 \"" + heading + "\"");
+  const body = text(root);
+  for (const step of ["Оглед", "Оферта", "Изпълнение", "Предаване"]) {
+    const re = new RegExp("<h3[^>]*class=\"rv-step-title\"[^>]*>\\s*" + step + "\\s*</h3>");
+    if (!re.test(root)) errors.push("/: missing process step " + step);
+  }
+  for (const phrase of [
+    "Запознаваме се с обекта, нуждите и техническите ограничения.", "Уточняваме обхват, количества, материали, цена и срокове.",
+    "Координираме работите и комуникираме напредъка.", "Преглеждаме крайния резултат и предаваме завършения обект.",
+    "Ремонтът е по-спокоен, когато процесът е ясен.", "Може ли да поемете цялостната организация?",
+    "Условията и срокът на гаранцията се описват в договора.", "Проектна визуализация",
+  ]) if (!body.includes(phrase)) errors.push("/: missing text \"" + phrase + "\"");
+  for (const service of ["apartment-renovation", "finishing-works", "house-renovation", "bathroom"]) {
+    if (!root.includes('href="/services/' + service + '"')) errors.push("/: missing service link " + service);
+  }
+  if (/js-reveal|is-in/.test(root)) errors.push("/: reveal start-state classes must never be in prerendered HTML");
+  const hero = root.match(/<img\b[^>]*fetchpriority="high"[^>]*>/i)?.[0] ?? "";
+  if (!/width="\d+"/.test(hero) || !/height="\d+"/.test(hero)) errors.push("/: hero image needs fetchpriority=high plus width/height");
+  if (/<img\b[^>]*fetchpriority="high"[^>]*loading="lazy"|<img\b[^>]*loading="lazy"[^>]*fetchpriority="high"/i.test(root)) errors.push("/: hero image must not be lazy");
+  const imgs = [...root.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).filter(tag => tag.includes("/images/") && !tag.includes('fetchpriority="high"'));
+  const eager = imgs.filter(tag => !/loading="lazy"/.test(tag));
+  if (eager.length) errors.push("/: below-the-fold images must be lazy: " + eager.map(t => t.match(/src="([^"]+)"/)?.[1]).join(", "));
+}
 if (checked < 33) errors.push("Only " + checked + " prerendered pages checked; expected at least 33");
 if (errors.length) {
   console.error("[SEO] HTML verification failed:\n" + errors.join("\n"));
