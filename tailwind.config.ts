@@ -14,6 +14,17 @@ export default {
     },
     extend: {
       colors: {
+        canvas: "rgb(var(--canvas) / <alpha-value>)",
+        surface: {
+          DEFAULT: "rgb(var(--surface) / <alpha-value>)",
+          warm: "rgb(var(--surface-warm) / <alpha-value>)",
+        },
+        "surface-warm": "rgb(var(--surface-warm) / <alpha-value>)",
+        graphite: "rgb(var(--graphite) / <alpha-value>)",
+        "ink-muted": "rgb(var(--ink-muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        sand: "rgb(var(--sand) / <alpha-value>)",
+        olive: "rgb(var(--olive) / <alpha-value>)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -57,6 +68,35 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      fontSize: {
+        h1: ["var(--text-h1)", { lineHeight: "1.06" }],
+        h2: ["var(--text-h2)", { lineHeight: "1.1" }],
+        h3: ["var(--text-h3)", { lineHeight: "1.2" }],
+        body: ["var(--text-body)", { lineHeight: "1.6" }],
+        eyebrow: ["var(--text-eyebrow)", { lineHeight: "1.5", letterSpacing: "0.14em" }],
+      },
+      spacing: {
+        section: "var(--space-section)",
+        gutter: "var(--grid-gutter)",
+        margin: "var(--grid-margin)",
+      },
+      maxWidth: { grid: "var(--grid-max)" },
+      boxShadow: { soft: "var(--shadow-soft)" },
+      transitionTimingFunction: {
+        "out-soft": "var(--ease-out)",
+        "in-out-soft": "var(--ease-in-out)",
+      },
+      transitionDuration: {
+        fast: "var(--dur-fast)",
+        base: "var(--dur-base)",
+        slow: "var(--dur-slow)",
+      },
+      zIndex: {
+        "action-bar": "var(--z-action-bar)",
+        header: "var(--z-header)",
+        cursor: "var(--z-cursor)",
+        modal: "var(--z-modal)",
       },
       borderRadius: {
         lg: "var(--radius)",

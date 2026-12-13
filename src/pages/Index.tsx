@@ -1,12 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import Layout from "@/components/layout/Layout";
 import EditorialHome from "@/components/home/EditorialHome";
-import BespokeEstimator from "@/components/home/BespokeEstimator";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /**
  * Homepage is governed by docs/RENOVIVO_APPROVED_MOCKUPS_2026-11-13.md.
- * Keep the working quote estimator available below the reference composition.
+ * The working quote estimator is embedded as section 07 inside EditorialHome.
  */
 export default function Index() {
   const { language } = useLanguage();
@@ -31,7 +30,6 @@ export default function Index() {
       </Helmet>
       <Layout>
         <EditorialHome />
-        <BespokeEstimator />
       </Layout>
     </>
   );

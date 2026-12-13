@@ -5,6 +5,8 @@ import CookieBanner from "@/components/CookieBanner";
 import CookieSettingsModal from "@/components/CookieSettingsModal";
 import FloatingContact from "@/components/FloatingContact";
 import MobileActionBar from "@/components/layout/MobileActionBar";
+import PageTransition from "@/components/motion/PageTransition";
+import ScrollProgress from "@/components/motion/ScrollProgress";
 import { useCookieConsentContext } from "@/contexts/CookieConsentContext";
 import {
   hasAnalyticsConsent,
@@ -49,8 +51,9 @@ const Layout = ({ children }: LayoutProps) => {
 
   return (
     <div className="min-h-screen flex flex-col pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
+      <ScrollProgress />
       <Header />
-      <main className="flex-grow">{children}</main>
+      <PageTransition>{children}</PageTransition>
       <Footer />
       
       {/* Cookie Consent Banner */}

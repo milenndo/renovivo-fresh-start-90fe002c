@@ -98,7 +98,7 @@ const fmt = (n: number, isEn: boolean) =>
     maximumFractionDigits: 0,
   }).format(n);
 
-const BespokeEstimator = () => {
+const BespokeEstimator = ({ embedded = false }: { embedded?: boolean }) => {
   const { openModal } = useInspectionRequest();
   const { language } = useLanguage();
   const isEn = language === "en";
@@ -110,6 +110,7 @@ const BespokeEstimator = () => {
   const scope = scopes.find((s) => s.id === scopeId)!;
   const tier = tiers.find((t) => t.id === tierId)!;
   const isBathroom = scopeId === "bath";
+  const Heading = embedded ? "h3" : "h2";
 
   const estimate = useMemo(() => {
     if (isBathroom) return null;
@@ -122,15 +123,17 @@ const BespokeEstimator = () => {
     <section
       id="estimator"
       aria-labelledby="estimator-heading"
-      className="relative bg-background py-24 md:py-32 overflow-hidden scroll-mt-24"
+      className={embedded ? "relative scroll-mt-24" : "relative bg-background py-24 md:py-32 overflow-hidden scroll-mt-24"}
     >
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-[140px]" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[160px]" />
-      </div>
+      {!embedded && (
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/3 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-[140px]" />
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[160px]" />
+        </div>
+      )}
 
-      <div className="container-custom relative z-10">
-        <div className="max-w-3xl mx-auto text-center mb-14">
+      <div className={embedded ? "relative" : "container-custom relative z-10"}>
+        <div className={embedded ? "sr-only" : "max-w-3xl mx-auto text-center mb-14"}>
           <div className="inline-flex items-center gap-3 mb-6">
             <span className="h-px w-8 bg-primary" />
             <span className="eyebrow flex items-center gap-2">
@@ -139,7 +142,7 @@ const BespokeEstimator = () => {
             </span>
             <span className="h-px w-8 bg-primary" />
           </div>
-          <h2
+          <Heading
             id="estimator-heading"
             className="display-serif text-4xl md:text-6xl text-foreground mb-6"
           >
@@ -152,15 +155,15 @@ const BespokeEstimator = () => {
                 Ориентировъчна <span className="text-primary italic">оферта</span> и цени
               </>
             )}
-          </h2>
-          <p className="text-foreground/60 text-base md:text-lg font-light leading-relaxed">
+          </Heading>
+          <p className="text-foreground/75 text-base md:text-lg font-light leading-relaxed">
             {isEn
               ? "In 30 seconds, calculate a realistic budget range for your apartment or house renovation in Sofia based on property type, area, and finishing level. Exact fixed price follows a free on-site inspection."
               : "За 30 секунди изчислете ориентировъчен бюджет за цялостен ремонт или довършителни работи по БДС в София според квадратурата и нивото на завършване. Точната КСС оферта изготвяме след безплатен оглед."}
           </p>
         </div>
 
-        <div className="relative border border-primary/25 bg-card/70 backdrop-blur-sm">
+        <div className={embedded ? "relative border border-line bg-surface" : "relative border border-primary/25 bg-card/70 backdrop-blur-sm"}>
           {["top-0 left-0", "top-0 right-0", "bottom-0 left-0", "bottom-0 right-0"].map(
             (pos) => (
               <span
@@ -176,14 +179,14 @@ const BespokeEstimator = () => {
             ),
           )}
 
-          <div className="grid grid-cols-1 lg:grid-cols-5">
-            <div className="lg:col-span-3 p-8 md:p-12 space-y-10 border-b lg:border-b-0 lg:border-r border-primary/20">
+          <div className={embedded ? "grid grid-cols-1" : "grid grid-cols-1 lg:grid-cols-5"}>
+            <div className={(embedded ? "" : "lg:col-span-3 lg:border-b-0 lg:border-r ") + "p-6 md:p-10 space-y-10 border-b border-primary/20"}>
               <div>
                 <div className="flex items-baseline justify-between mb-4">
                   <span className="eyebrow">
                     {isEn ? "01 · Project Type" : "01 · Тип на проекта"}
                   </span>
-                  <span className="text-xs text-foreground/50">
+                  <span className="text-xs text-foreground/70">
                     {isEn ? "Select renovation scope" : "Изберете обхват на ремонта"}
                   </span>
                 </div>
@@ -206,13 +209,13 @@ const BespokeEstimator = () => {
                           className={`w-5 h-5 mb-3 transition-colors ${
                             active
                               ? "text-primary"
-                              : "text-foreground/60 group-hover:text-primary"
+                              : "text-foreground/75 group-hover:text-primary"
                           }`}
                         />
                         <span className="block text-sm font-semibold tracking-tight text-foreground">
                           {isEn ? s.labelEn : s.labelBg}
                         </span>
-                        <span className="block text-[11px] text-foreground/50 mt-1">
+                        <span className="block text-xs text-foreground/70 mt-1">
                           {isEn ? s.subEn : s.subBg}
                         </span>
                       </button>
@@ -240,7 +243,7 @@ const BespokeEstimator = () => {
                   className="w-full accent-primary h-1 bg-primary/20 rounded-none appearance-none cursor-pointer"
                   aria-label={isEn ? "Property area in square meters" : "Квадратура в кв.м"}
                 />
-                <div className="flex justify-between text-[10px] tracking-[0.3em] uppercase text-foreground/40 mt-2">
+                <div className="flex justify-between text-xs tracking-[0.3em] uppercase text-foreground/70 mt-2">
                   <span>20 {isEn ? "m²" : "м²"}</span>
                   <span>100 {isEn ? "m²" : "м²"}</span>
                   <span>250 {isEn ? "m²" : "м²"}</span>
@@ -252,7 +255,7 @@ const BespokeEstimator = () => {
                   <span className="eyebrow">
                     {isEn ? "03 · Finishing Level" : "03 · Ниво на завършване"}
                   </span>
-                  <span className="text-xs text-foreground/50">
+                  <span className="text-xs text-foreground/70">
                     {isEn ? "Labor + Materials included" : "Включен труд и материали"}
                   </span>
                 </div>
@@ -280,10 +283,10 @@ const BespokeEstimator = () => {
                         >
                           {isEn ? t.labelEn : t.labelBg}
                         </span>
-                        <span className="block text-[11px] text-foreground/50 mt-1 leading-relaxed">
+                        <span className="block text-xs text-foreground/70 mt-1 leading-relaxed">
                           {isEn ? t.noteEn : t.noteBg}
                         </span>
-                        <span className="block text-[11px] text-primary/80 mt-2 tabular-nums font-semibold">
+                        <span className="block text-xs text-primary/80 mt-2 tabular-nums font-semibold">
                           {t.maxEur
                             ? `${t.minEur}–${t.maxEur} €/${isEn ? "m²" : "м²"}`
                             : `${isEn ? "from" : "от"} ${t.minEur} €/${isEn ? "m²" : "м²"}`}
@@ -295,7 +298,7 @@ const BespokeEstimator = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-2 p-8 md:p-12 bg-background/70 flex flex-col justify-between gap-8">
+            <div className={(embedded ? "" : "lg:col-span-2 ") + "p-6 md:p-10 bg-background/70 flex flex-col justify-between gap-8"}>
               <div>
                 <span className="eyebrow block mb-4">
                   {isEn ? "Estimated Investment" : "Ориентировъчна инвестиция"}
@@ -306,7 +309,7 @@ const BespokeEstimator = () => {
                     <div className="display-serif text-2xl md:text-3xl text-primary leading-tight">
                       {isEn ? "Custom Quote After Inspection" : "По индивидуален проект"}
                     </div>
-                    <p className="text-sm text-foreground/60 font-light leading-relaxed">
+                    <p className="text-sm text-foreground/75 font-light leading-relaxed">
                       {isEn
                         ? "Bathroom renovation costs depend on plumbing complexity, waterproofing, tile format or microcement, and sanitary ware class. Exact fixed price is provided after a free site inspection in Sofia."
                         : "При ремонт на баня цената зависи от ВиК разводките, формата на плочките или микроцимента и вградената санитария. Точната фиксирана стойност се определя след безплатен оглед в София."}
@@ -319,7 +322,7 @@ const BespokeEstimator = () => {
                         ? `${fmt(estimate!.lowEur, isEn)} – ${fmt(estimate!.highEur, isEn)} €`
                         : `${isEn ? "from" : "от"} ${fmt(estimate!.lowEur, isEn)} €`}
                     </div>
-                    <div className="text-[10px] tracking-[0.3em] uppercase text-foreground/50 pt-1">
+                    <div className="text-xs tracking-[0.3em] uppercase text-foreground/70 pt-1">
                       {isEn
                         ? "excl. VAT · labor + materials"
                         : "без ДДС · труд + материали"}
@@ -364,7 +367,7 @@ const BespokeEstimator = () => {
                   </span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <p className="text-[11px] leading-relaxed text-foreground/45">
+                <p className="text-xs leading-relaxed text-foreground/70">
                   {isEn
                     ? "The range is indicative. Your final fixed price is locked in a written contract after a free on-site inspection and approved Bill of Quantities (BOQ) in Sofia."
                     : "Диапазонът е ориентировъчен. Финалната фиксирана цена се записва в договор след безплатен оглед на място в София и одобрена количествено-стойностна сметка (КСС)."}
