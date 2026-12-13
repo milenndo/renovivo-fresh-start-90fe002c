@@ -5,6 +5,71 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Renovivo design tokens (Light Architecture law + REDESIGN_PROPOSAL_V2 §4).
+ * Colors are space-separated RGB channels so Tailwind can apply alpha:
+ * rgb(var(--canvas) / .5). shadcn HSL variables below remain untouched.
+ */
+@layer base {
+  :root {
+    /* law palette */
+    --canvas: 250 249 246;        /* #FAF9F6 */
+    --surface: 255 255 255;       /* #FFFFFF */
+    --surface-warm: 240 238 233;  /* #F0EEE9 */
+    --graphite: 40 45 43;         /* #282D2B */
+    --ink-muted: 100 107 103;     /* #646B67 text-secondary */
+    --line: 220 221 216;          /* #DCDDD8 */
+    --sand: 216 210 199;          /* #D8D2C7 */
+    --olive: 106 116 107;         /* #6A746B */
+
+    /* current brand green (Q2 unresolved). Swapping the primary later = edit these 3 variables. */
+    --brand: 48 63 51;            /* #303F33 */
+    --brand-hover: 80 99 76;      /* #50634C */
+    --brand-text: 83 101 79;      /* #53654F */
+
+    /* layout */
+    --space-section: 72px;
+    --grid-max: 1320px;
+    --grid-gutter: 24px;
+    --grid-margin: 20px;
+
+    /* motion */
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --ease-in-out: cubic-bezier(.65, .05, .36, 1);
+    --dur-fast: 180ms;
+    --dur-base: 320ms;
+    --dur-slow: 550ms;
+
+    /* elevation + focus */
+    --shadow-soft: 0 12px 32px -16px rgb(40 45 43 / .18);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+    --focus-ring-color: rgb(var(--olive));
+
+    /* z layers */
+    --z-action-bar: 40;
+    --z-header: 50;
+    --z-cursor: 60;
+    --z-modal: 70;
+
+    /* type scale */
+    --text-body: 1rem;                         /* 16px mobile */
+    --text-body-lg: 1.0625rem;                 /* 17px */
+    --text-eyebrow: 0.75rem;                   /* 12px minimum */
+    --text-h1: clamp(2.25rem, 5.4vw, 4.75rem); /* 36 -> 76px */
+    --text-h2: clamp(1.875rem, 3.6vw, 3.25rem);/* 30 -> 52px */
+    --text-h3: clamp(1.375rem, 2vw, 1.75rem);  /* 22 -> 28px */
+  }
+  @media (min-width: 768px) {
+    :root { --space-section: 112px; --grid-margin: 24px; --text-body: 1.0625rem; }
+  }
+  @media (min-width: 1024px) {
+    :root { --space-section: clamp(112px, 10vw, 144px); --grid-margin: 48px; --text-body: 1.125rem; }
+  }
+  @media (min-width: 1280px) {
+    :root { --grid-margin: 64px; }
+  }
+}
+
 @layer base {
   :root {
     --background: 40 29% 97%;
@@ -76,6 +141,8 @@
     font-family: 'Onest', system-ui, sans-serif;
     font-weight: 400;
     letter-spacing: 0.01em;
+    font-size: var(--text-body);
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -85,8 +152,14 @@
   }
 
   ::selection {
-    background: #282D2B;
-    color: #FAF9F6;
+    background: rgb(var(--graphite));
+    color: rgb(var(--canvas));
+  }
+
+  /* Global visible focus (2px olive, offset 2px). Components with their own ring utilities override this. */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
   }
 }
 
@@ -107,8 +180,10 @@
   .section-padding { @apply py-16 md:py-24; }
   .container-custom { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
 
+  /* Type/spacing/shadow/z/motion tokens are exposed as Tailwind utilities (text-h1, py-section, shadow-soft, z-header, duration-fast...) in tailwind.config.ts */
+
   /* Editorial helpers */
-  .eyebrow { @apply text-[11px] md:text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground; font-family: 'Onest', system-ui, sans-serif; }
+  .eyebrow { @apply text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground; font-family: 'Onest', system-ui, sans-serif; }
   .hairline { background: hsl(var(--border)); }
   .display-serif { font-family: 'Literata', Georgia, serif; font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; }
 }
@@ -135,7 +210,15 @@
 
 .wordmark-tagline { color: hsl(var(--muted-foreground)); letter-spacing: 0.18em; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .rv-button-primary:hover, .rv-button-outline:hover, .rv-project-circle:hover { transform: none; }
 }
 
 /* Approved Renovivo mobile-first editorial direction */
@@ -159,8 +242,8 @@
  * Visual tokens and section proportions are scoped to the homepage only.
  */
 .rv-approved-home {
-  background: #faf9f6;
-  color: #283329;
+  background: rgb(var(--canvas));
+  color: rgb(var(--graphite));
   overflow: clip;
   font-family: 'Onest', system-ui, sans-serif;
 }
@@ -169,13 +252,13 @@
   font-weight: 400;
   letter-spacing: -0.046em;
 }
-.rv-heading-serif em { color: #53654f; font-weight: 400; font-style: italic; }
+.rv-heading-serif em { color: rgb(var(--brand-text)); font-weight: 400; font-style: italic; }
 .rv-kicker {
-  color: #414b40;
+  color: rgb(var(--ink-muted));
   font-family: 'Onest', system-ui, sans-serif;
-  font-size: 10px;
+  font-size: var(--text-eyebrow);
   font-weight: 650;
-  letter-spacing: .22em;
+  letter-spacing: .16em;
   line-height: 1.5;
   text-transform: uppercase;
 }
@@ -187,35 +270,35 @@
   gap: 14px;
   border-radius: 5px;
   padding: 10px 18px;
-  font-size: 12px;
+  font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;
-  transition: background-color .22s ease, transform .22s ease;
+  transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .rv-button-primary {
-  background: #303f33;
-  color: #fff;
-  border: 1px solid #303f33;
+  background: rgb(var(--brand));
+  color: rgb(var(--surface));
+  border: 1px solid rgb(var(--brand));
 }
-.rv-button-primary:hover { background: #50634c; transform: translateY(-2px); }
+.rv-button-primary:hover { background: rgb(var(--brand-hover)); transform: translateY(-2px); }
 .rv-button-outline {
-  background: rgba(250,249,246,.75);
-  color: #27332b;
-  border: 1px solid #647064;
+  background: rgb(var(--canvas) / .75);
+  color: rgb(var(--graphite));
+  border: 1px solid rgb(var(--olive));
 }
-.rv-button-outline:hover { background: #fff; transform: translateY(-2px); }
+.rv-button-outline:hover { background: rgb(var(--surface)); transform: translateY(-2px); }
 .rv-text-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid #63715e;
+  border-bottom: 1px solid rgb(var(--olive));
   padding-bottom: 6px;
-  color: #303f33;
-  font-size: 12px;
+  color: rgb(var(--brand));
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: gap .2s ease;
+  transition: gap var(--dur-fast) var(--ease-out);
 }
 .rv-text-link:hover { gap: 15px; }
 .rv-round-button {
@@ -224,12 +307,12 @@
   height: 33px;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #d6d8cf;
-  background: #faf9f6;
-  color: #354235;
-  transition: background-color .2s ease;
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--canvas));
+  color: rgb(var(--graphite));
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
-.rv-round-button:hover { background: #e6e9e1; }
+.rv-round-button:hover { background: rgb(var(--surface-warm)); }
 .rv-services-track {
   display: grid;
   grid-auto-flow: column;
@@ -249,10 +332,10 @@
   display: block;
   overflow: hidden;
   border-radius: 5px;
-  background: #b2afa7;
+  background: rgb(var(--sand));
   scroll-snap-align: start;
 }
-.rv-approved-hero { background: #eae7e0; }
+.rv-approved-hero { background: rgb(var(--surface-warm)); }
 .rv-approved-home #services, .rv-approved-home #projects,
 .rv-approved-home #process, .rv-approved-home #approach { scroll-margin-top: 82px; }
 
@@ -264,7 +347,7 @@
 @media (max-width: 767px) {
   .rv-approved-hero { min-height: 490px; }
   .rv-approved-hero img { object-position: 65% center; }
-  .rv-kicker { font-size: 9px; letter-spacing: .18em; }
+  .rv-kicker { letter-spacing: .14em; }
   .rv-service-card { height: clamp(144px, 44vw, 190px); }
   .rv-approved-home #services, .rv-approved-home #projects,
   .rv-approved-home #process, .rv-approved-home #approach { scroll-margin-top: 69px; }
@@ -272,7 +355,7 @@
 }
 @media (max-width: 380px) {
   .rv-approved-hero .rv-button-primary, .rv-approved-hero .rv-button-outline {
-    font-size: 11px;
+    font-size: 0.8125rem;
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -289,13 +372,13 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border: 1px solid #C6CEC2;
+  border: 1px solid rgb(var(--line));
   border-radius: 50%;
-  background: #FAF9F6;
-  color: #3B543E;
-  transition: background .2s ease, transform .2s ease;
+  background: rgb(var(--canvas));
+  color: rgb(var(--brand));
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.rv-project-circle:hover { background: #E6ECE3; transform: translateY(-1px); }
+.rv-project-circle:hover { background: rgb(var(--surface-warm)); transform: translateY(-1px); }
 .rv-walk-control {
   display: grid;
   width: 40px;
@@ -313,7 +396,7 @@
 }
 .rv-walk-control:active { background: #678263; }
 .rv-project-room-section { scroll-margin-top: 65px; }
-.rv-project svg [role="button"]:focus-visible rect { stroke: #466547; stroke-width: 3; }
+.rv-project svg [role="button"]:focus-visible rect { stroke: rgb(var(--olive)); stroke-width: 3; }
 @media (max-width: 639px) {
   .rv-walk-control { width: 36px; height: 36px; }
   .rv-project-circle { width: 40px; height: 40px; }
