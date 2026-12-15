@@ -49,7 +49,7 @@ function jump(n){
 stages.forEach(([title],i)=>{
  const b=document.createElement('button')
  b.textContent='0'+(i+1)
- b.setAttribute('aria-label',title)
+ b.setAttribute('aria-label',b.textContent+' '+title)
  b.onclick=()=>jump(i)
  list.append(b)
 })
