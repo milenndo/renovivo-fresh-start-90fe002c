@@ -124,24 +124,24 @@ function Wall(){
 function Home(){
  const scenes=[
   ["Renovivo   /   София","Цялостен ремонт","на вашия дом.","Един екип от огледа до ключа. Следите всеки етап в Metra.","","Разгледайте в 3D","sofia"],
-  ["01  /  Интериор","Първо вижте","резултата.","Къде пада светлината? Ще се отваря ли шкафът? Решаваме разпределението и детайлите, преди да започнем.","portfolio","Разгледайте интериорите","sofia"],
-  ["02  /  Оглед и оферта","Откъде","започваме.","Измерваме стаята и проверяваме основите. Получавате оферта с количества и цени за всяка дейност.","budget","Изчислете бюджет","M4"],
-  ["03  /  Инсталации","Преди да","затворим стените.","Снимаме кабелите и тръбите по помещения. В Metra виждате къде минават и получавате седмичен отчет.","metra","Вижте примерен отчет","M1"],
+  ["01  /  Интериор","Дневна","с трапезария.","В тези 54 м² оставяме погледа към камината свободен. Диванът е вляво, а до прозорците има място за шестима.","portfolio","Разгледайте интериорите","sofia"],
+  ["02  /  Оглед и оферта","Откъде","започваме.","Измерваме стаята и проверяваме състоянието на стените и пода. Получавате оферта с количества и цени за всяка дейност.","budget","Изчислете бюджет","M4"],
+  ["03  /  Инсталации","Какво остава","скрито?","Преди да затворим стените, сверяваме ключовете, контактите и осветлението с мебелния план. Снимките на трасетата остават в Metra.","metra","Вижте примерен отчет","sofia"],
   ["04  /  Повърхности","От стените","до пода.","Затваряме конструкцията, подготвяме стените и полагаме настилката. Съгласуваме как се срещат материалите при всеки праг.","innovative-coatings","Изберете покритие","M3"],
-  ["05  /  Обзавеждане","Последните","детайли.","Монтираме осветлението и мебелите. Проверяваме заедно всяко помещение и отбелязваме какво остава за довършване.","services","Как работим","oak"],
+  ["05  /  Обзавеждане","Светлина","на място.","Пенделът следва оста на масата. Луните осветяват библиотеката и картината. Вечер скритата светлина очертава тавана.","services","Как работим","sofia"],
   ["06  /  Metra","Досие","на ремонта.","След предаването запазвате снимките на скритите работи. Години по-късно ще знаете къде минават трасетата.","metra","Отворете досието","M2"],
   ["Renovivo   /   София","Да започнем","с оглед.","Разкажете ни за жилището, площта и какво искате да промените.","contact","Заявете оглед","sofia"]
  ]
  return <><div id="tour" aria-label="Ремонтът на една дневна">
  <div className="viewport">
- <picture><source media="(max-width:640px)" srcSet="/edition/sofia-sm.webp"/><img id="lead" alt="Дневна с камина и панорама към Витоша" src="/edition/sofia.webp" fetchPriority="high"/></picture>
+ <picture><source media="(max-aspect-ratio: 4/5)" srcSet="/edition/sofia-sm.webp"/><img id="lead" alt="Просторна дневна с открита гледка към камината, диван вляво и трапезария вдясно" src="/edition/sofia.webp" fetchPriority="high"/></picture>
  <canvas aria-hidden="true"/>
  <div className="veil"/><div className="caption" aria-hidden="true"/>
  {scenes.map(([label,title,em,body,url,cta,photo],i)=>{
   const Heading=i?"h2":"h1"
   return <section className={i===0||i===7?"take cover":"take"} key={i} data-photo-id={photo}>
   <div className="cue">{label}</div><Heading>{title}{" "}<br/><em>{em}</em></Heading><p>{body}</p>
-  {i?more(url,cta):<button className="enter" data-to="1"><span>{arrow}</span><b>{cta}</b></button>}
+  {[1,3,5].includes(i)?<button className="more" data-plan={i===1?"furniture":i===3?"all":"light"} aria-haspopup="dialog">{i===1?"Вижте плана":i===3?"План на инсталациите":"План на осветлението"}{arrow}</button>:i?more(url,cta):<button className="enter" data-to="1"><span>{arrow}</span><b>{cta}</b></button>}
   </section>
  })}
  <div className="track">
@@ -150,7 +150,14 @@ function Home(){
  <div className="pad"><button data-prev="" aria-label="Предишен етап">{arrow}</button><button data-next="" aria-label="Следващ етап">{arrow}</button></div>
  </div>
  <div className="keyline">Основа · Профили · Трасета · Плоскости · Покрития · Под</div>
- </div></div>
+ </div>
+ <dialog id="drawing" data-lenis-prevent="" aria-labelledby="planTitle">
+  <article><div className="sheetHead"><div><div className="cue">Дневна · 54 м²</div><h2 id="planTitle">План на помещението</h2></div>
+  <button type="button" className="dismiss" aria-label="Затваряне">×</button></div>
+  <div className="layers">{[["furniture","Мебели"],["light","Осветление"],["power","Контакти и мрежа"],["all","Всички"]].map(([key,title])=><button type="button" data-view={key} key={key}>{title}</button>)}</div>
+  <svg viewBox="-5.05 -3.94 10.55 7.24" role="img" aria-label="План на дневната отгоре" />
+  <p aria-live="polite"/><small>Илюстрация · Схемата е идейна и не служи за монтаж.</small></article>
+ </dialog></div>
  <section className="intro" id="intro">{tag("Renovivo  /  София")}<h2>Вие избирате как да живеете.<br/><em>Ние организираме ремонта.</em></h2><p>Поемаме цялостни довършителни ремонтни дейности в София. Един ръководител съгласува проекта, майсторите и доставките. Още преди началото знаете какво влиза в цената и кой отговаря за изпълнението.</p></section>
  <Process/><Metra/><Interiors/><Budget/><FAQ/><Journal/></>
 }

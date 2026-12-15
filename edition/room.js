@@ -1,3 +1,4 @@
+import {roomSize,sofa,coffee,dining,chairs,hearth,entry,points,routes,services,colors} from './layout.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -14,9 +15,9 @@ export function room(canvas,context,photo){
  renderer.shadowMap.type=T.PCFSoftShadowMap
  const world=new T.Scene(),eye=new T.PerspectiveCamera(42,1,.04,90)
  const sun=new T.DirectionalLight(0xffe6c6,2.4)
- sun.position.set(6,7,3)
+ sun.position.set(7,6,3)
  sun.castShadow=true
- Object.assign(sun.shadow.camera,{left:-5,right:5,bottom:-5,top:5,near:.2,far:23})
+ Object.assign(sun.shadow.camera,{left:-7,right:7,bottom:-7,top:7,near:.2,far:23})
  sun.shadow.mapSize.setScalar(innerWidth<=880?768:1536)
  sun.shadow.bias=-.00022
  sun.shadow.normalBias=.012
@@ -88,126 +89,212 @@ export function room(canvas,context,photo){
  }
  const black=0x332b23,oak=0x945c37,bronze=0xad8256,cream=0xffefda,rock=0xc1bcb3
  const gold=new T.MeshBasicMaterial({color:0xffdd9d})
- box(slab,0,-.116,0,5.25,.23,4.2,rock,'stone')
- box(slab,0,-.257,0,5.18,.052,4.13,black)
- box(slab,0,-.30,0,5.22,.034,4.16,bronze)
- ao(world,0,-1.25,0,11,8)
- // Back wall and a return with an opening to the hallway.
+ const wiring=Object.fromEntries(services.map(k=>[k,group(pipes)]))
+ const terminals=group(),soffit=group(),ceilingGrid=group()
+ const H=roomSize.h, D=roomSize.z, W=roomSize.x
+ box(slab,0,-.116,0,W+.32,.23,D+.32,rock,'stone')
+ box(slab,0,-.257,0,W+.24,.052,D+.24,black)
+ box(slab,0,-.30,0,W+.28,.034,D+.28,bronze)
+ ao(world,0,-1.25,0,17,11.8)
+ const [start,end]=entry
  function shell(g,delta,depth,c,tex){
-  box(g,0,1.35,-2+delta,5.2,2.7,depth,c,tex)
-  box(g,-2.5+delta,1.35,-.84,depth,2.7,2.32,c,tex)
-  box(g,-2.5+delta,2.45,.82,depth,.5,1.01,c,tex)
-  box(g,-2.5+delta,1.35,1.66,depth,2.7,.68,c,tex)
+  const x=-W/2+delta-depth/2,z=-D/2+delta-depth/2
+  box(g,0,H/2,z,W+(delta===0?.32:0),H,depth,c,tex)
+  for(const [a,b,y,h] of [[-3+delta,start,H/2,H],[start,end,2.795,.81],[end,3,H/2,H]])
+   box(g,x,y,(a+b)/2,depth,h,b-a,c,tex)
  }
  shell(base,0,.16,rock,'stone')
- for(let n=0;n<6;n++)box(base,-2.18+n*.875,1.35,-1.917,.008,2.69,.004,0x928d82)
- for(let n=0;n<3;n++)for(let j=0;j<12;j++)box(base,-2.24+j*.412,.43+n*.91,-1.915,.022,.022,.004,0x89857e)
+ for(let n=0;n<7;n++)box(base,-3.6+n*1.2,H/2,-2.997,.008,H,.004,0x928d82)
+ for(let n=0;n<3;n++)for(let j=0;j<15;j++)box(base,-4.2+j*.6,.45+n*1.11,-2.995,.025,.025,.006,0x89857e)
  for(let i=0;i<5;i++){
-  const x=2.506,z=-1.935+i*.973
-  box(glass,x,1.35,z,.084,2.7,.045,black)
-  box(glass,x-.044,1.35,z,.005,2.7,.012,bronze)
+  const z=-2.975+i*1.49
+  box(glass,4.52,H/2,z,.085,H,.052,black)
+  box(glass,4.475,H/2,z,.006,H,.014,bronze)
  }
- for(const y of [.034,2.666])box(glass,2.51,y,0,.1,.068,4,black)
- const pane=new T.MeshPhysicalMaterial({color:0xbbd8e0,transparent:true,opacity:.115,roughness:.18,depthWrite:false})
- box(glass,2.51,1.35,0,.005,2.6,3.85,pane).castShadow=false
+ for(const y of [.034,H-.034])box(glass,4.52,y,0,.1,.068,D,black)
+ const pane=new T.MeshPhysicalMaterial({color:0xc9dce8,transparent:true,opacity:.08,roughness:.18,depthWrite:false})
+ box(glass,4.53,H/2,0,.005,3.10,5.94,pane).castShadow=false
  const steel=0x9ca5a7
- for(let x=-2.36;x<2.5;x+=.48){
-  box(frame,x,1.35,-1.85,.052,2.695,.082,steel)
-  box(frame,x+.015,1.35,-1.807,.009,2.694,.004,0xe6e1d8)
-  box(frame,x,2.666,.055,.047,.062,3.85,steel)
+ // Service void, full height studs either side of the door and short studs above.
+ for(let x=-4.25;x<4.5;x+=.6){
+  box(frame,x,1.58,-2.95,.046,3.16,.06,steel)
+  box(frame,x+.015,1.58,-2.918,.009,3.16,.004,0xe6e1d8)
  }
- for(let z=-1.79;z<.38;z+=.51)box(frame,-2.366,1.35,z,.085,2.7,.052,steel)
- for(const y of [.03,2.67]){
-  box(frame,0,y,-1.85,4.8,.058,.094,steel)
-  box(frame,-2.36,y,-.8,.095,.058,2.18,steel)
+ for(const z of [-2.73,-2.19,-1.6,-1.01,-.43,.17,.77,1.37,1.97,2.57,2.96]){
+  const over=z>start&&z<end
+  box(frame,-4.45,over?2.795:1.6,z,.055,over?.81:H,.05,steel)
  }
- for(const [i,c] of [0x197e96,0xbe562a,0xe1a04e].entries()){
-  const y=.22+i*.099,x=1.95-i*.105,z=-1.784
-  rod(pipes,[-2.29,y,z],[x,y,z],.021,c)
-  rod(pipes,[x,y,z],[x,i===2?2.54:1+i*.12,z],.021,c)
-  rod(pipes,[-2.29,y,z],[-2.29,y,.08],.021,c)
-  if(i===2)rod(pipes,[x,2.54,z],[x,2.54,1.64],.021,c)
-  box(pipes,x,i===2?2.54:1+i*.12,z,.086,.084,.05,black)
+ box(frame,-4.45,2.414,-1.6,.06,.048,1.18,steel)
+ for(const y of [.03,3.17]){
+  box(frame,0,y,-2.95,9,.058,.068,steel)
+  for(const [a,b] of [[-2.95,start],[end,3]])box(frame,-4.45,y,(a+b)/2,.068,.058,b-a,steel)
  }
- for(let j=0;j<5;j++)box(boards,-1.88+j*.97,1.35,-1.733,.962,2.699,.039,0xf5ebd6)
- box(boards,-2.26,1.35,-.74,.043,2.7,2.08,0xf5ebd6)
- shell(plaster,.31,.033,0xf8efdf,'stone')
+ // Ceiling stays open to the viewer in cutaway. Staggered rails, hangers, lighting recess.
+ for(let j=0;j<10;j++){
+  const z=-2.52+j*.58
+  box(ceilingGrid,.06,3.005,z,8.52,.038,.045,steel)
+  for(const x of [-3.72,-1.97,-.21,1.46,3.63])rod(ceilingGrid,[x,3.027,z],[x,3.198,z],.007,steel)
+ }
+ for(const x of [-3.72,-1.97,-.21,1.46,3.63])box(ceilingGrid,x,3.046,.10,.045,.032,5.60,steel)
+ // Each path terminates in an actual fixture, switch, socket or network outlet.
+ for(const {kind,vertices} of routes){
+  const g=wiring[kind],c=colors[kind]
+  for(let i=1;i<vertices.length;i++)rod(g,vertices[i-1],vertices[i],.021,c)
+  for(const v of vertices)obj(g,new T.SphereGeometry(.023,8,6),mat(c),...v)
+ }
+ for(const [i,[kind,[x,y,z],host]] of points.entries()){
+  const g=wiring[kind],c=colors[kind]
+  if(host==='ceiling'){
+   box(g,x,y,z,.135,.064,.135,c)
+   if(i<=4){
+    rod(soffit,[x,2.925,z],[x,2.963,z],.082,black,.082,24)
+    box(soffit,x,2.92,z,.092,.008,.092,gold)
+   }
+  }else{
+   const side=host==='left'
+   box(g,x,y,z,side?.09:.20,.14,side?.20:.09,c)
+   if(i===6)continue
+   const face=group(terminals)
+   face.position.set(x+(side?.065:0),y,z+(side?0:.018))
+   face.rotation.y=side?Math.PI/2:0
+   box(face,0,0,0,.172,.095,.023,0x393834)
+   for(const dx of [-.04,.04]){
+    if(kind==='power'){
+     rod(face,[dx,0,.012],[dx,0,.016],.032,0x191917,.032,18)
+     for(const a of [-.01,.01])box(face,dx+a,0,.017,.007,.007,.003,0x81796a)
+    }else box(face,dx,0,.015,.065,kind==='data'?.029:.073,.011,kind==='data'?0x141819:0x75624b)
+   }
+  }
+ }
+ shell(boards,.164,.022,0xdedbcf)
+ for(let x=-3.6;x<4.5;x+=1.2)box(boards,x,1.6,-2.834,.007,3.2,.005,steel)
+ shell(plaster,.18,.014,0xfff3e3,'stone')
+ // The full ceiling is cut away, with a section left at its edges and light points.
+ box(soffit,-4.11,2.973,.07,.29,.032,5.79,cream)
+ box(soffit,-4.263,3.005,.07,.016,.02,5.79,gold)
+ box(soffit,4.17,2.973,.07,.30,.032,5.79,cream)
+ for(const x of [-2.72,2.72]){
+  box(soffit,x,2.973,-2.594,3,.032,.24,cream)
+  box(soffit,x,2.997,-2.739,3,.018,.014,gold)
+ }
  const planks=[]
- for(let i=0;i<25;i++){
-  const g=group(floor),cut=rnd()*2.2-1.1,x=-2.39+i*.2
-  for(const [a,b] of [[-1.99,cut],[cut,2.05]]){
-   const o=box(g,x,.023,(a+b)/2,b-a-.003,.045,.198,[0xd5a676,0xd5a87e,0xc79462,0xc99c70][i%4],'wood')
+ for(let i=0;i<44;i++){
+  const g=group(floor),cut=rnd()*1.7-2.14,x=-4.3+i*.202
+  const ends=[-2.82,cut,cut+2.35,3]
+  for(let j=1;j<ends.length;j++){
+   const a=ends[j-1],b=ends[j]
+   const o=box(g,x,.023,(a+b)/2,b-a-.003,.045,.20,[0xc69463,0xcf9f70,0xb8895a,0xca9a67][(i+j)%4],'wood')
    o.rotation.y=Math.PI/2
   }
   planks.push(g)
  }
- // Travertine chimney surround with a recessed hearth and firewood niche.
- box(trim,.52,1.36,-1.505,1.64,2.69,.35,0xd5ba98,'stone')
- box(trim,1.52,1.36,-1.595,.36,2.67,.17,black)
- box(trim,1.8,1.36,-1.5,.20,2.69,.36,0xd5ba98,'stone')
- box(trim,.52,.62,-1.319,1.24,.46,.03,0x211c18)
- box(trim,.52,.37,-1.25,1.30,.034,.23,black)
- box(trim,.52,.43,-1.296,1.12,.025,.02,gold)
- for(let row=0;row<8;row++)for(let i=0;i<3;i++){
-  const x=1.409+i*.107+(row%2)*.021,y=.132+row*.101
-  rod(trim,[x,y,-1.56],[x,y,-1.32+rnd()*.026],.048,oak)
+ // Slim cut sections of the recessed ceiling over the two rows of downlights.
+ for(const x of [-2.71,2.71]){
+  box(soffit,x,2.973,-1.40,2.56,.032,.285,cream)
  }
- for(let i=0;i<22;i++)box(trim,-2.137,1.364,-1.64+i*.087,.077,2.65,.067,oak,'wood')
- box(trim,-2.16,1.135,.82,.08,2.2,1.012,oak,'wood')
- box(trim,-2.16,2.475,.82,.08,.428,1.012,oak,'wood')
- box(trim,-2.10,1.08,1.17,.063,.029,.147,bronze)
- box(trim,-2.16,1.36,1.67,.08,2.65,.69,oak,'wood')
- box(trim,-.996,1.49,-1.636,.83,1.42,.048,0x88603e)
- box(trim,-.996,1.49,-1.606,.806,1.399,.025,0xd4b48d,'fabric')
- for(let n=0;n<14;n++)box(trim,-1.36+.056*n,1.49,-1.59,.015,1.31,.011,0xb99670)
- // Low modular sofa with turned cushions, a travertine table and lounge chair.
- box(furn,0,.057,.52,3.94,.019,2.75,0xe9d8c0,'fabric',.009)
- ao(furn,-.4,.069,.17,4.7,3.08)
- for(let i=0;i<3;i++){
-  const x=-1.17+i*1.04
-  box(furn,x,.125,-.24,.975,.11,.73,black)
-  box(furn,x,.30,i===0?.285:-.24,1.04,.398,i===0?2.12:1.04,cream,'fabric',.145)
-  box(furn,x,.543,-.645,1.04,.598,.318,cream,'fabric',.125).rotation.x=-.14
+ box(soffit,2.52,2.973,.36,.19,.032,1.34,cream)
+ // Fireplace is on the centreline. No sofa, rug or dining furniture crosses its frontage.
+ const stone=0xdec19c
+ box(trim,0,1.58,-2.52,2.42,3.10,.58,stone,'stone')
+ box(trim,hearth[0],.17,hearth[1],hearth[2],.247,hearth[3],stone,'stone',.012)
+ box(trim,0,.60,-2.217,1.62,.586,.038,black)
+ box(trim,0,.60,-2.19,1.552,.521,.02,0x191510)
+ const amber=new T.MeshBasicMaterial({color:0xff9f40})
+ for(let i=0;i<30;i++){
+  const x=-.68+i*.046
+  box(trim,x,.375,-2.166,.047,.049,.048,0x6a4830).rotation.y=rnd()
+  const flame=obj(trim,new T.ConeGeometry(.025,.055+rnd()*.116,7),i%3?amber:gold,x,.435,-2.165)
+  flame.rotation.z=(rnd()-.5)*.51
  }
- box(furn,-1.55,.47,.23,.33,.514,1.91,cream,'fabric',.155)
- for(const [x,z,c,a] of [[-1.24,-.24,0xcba777,.25],[-.92,-.34,0x805945,-.2],[-.60,-.28,cream,.17],[.75,-.32,0xd1ae87,.26]]){
-  const o=box(furn,x,.676,z,.498,.473,.2,c,'fabric',.092)
-  o.rotation.set(-.27,a,a*.58)
+ // Built-in lit walnut library and display cabinet on either side.
+ const walnut=0x825332
+ box(trim,-2.76,1.50,-2.777,3.05,2.93,.074,walnut,'wood')
+ box(trim,-2.76,.385,-2.595,3.05,.69,.45,walnut,'wood')
+ for(let j=0;j<4;j++)box(trim,-3.89+j*.757,.39,-2.355,.749,.66,.032,walnut,'wood')
+ for(const x of [-4.25,-1.26])box(trim,x,1.837,-2.568,.05,2.23,.38,walnut,'wood')
+ for(let row=0;row<4;row++){
+  const y=.749+row*.542
+  box(trim,-2.76,y,-2.565,3.04,.046,.388,walnut,'wood')
+  box(trim,-2.76,y-.028,-2.417,2.91,.013,.012,gold)
+  const x=row%2?-2.37:-3.86
+  for(let j=0;j<7;j++){
+   const h=.214+rnd()*.115
+   box(trim,x+j*.064,y+.024+h/2,-2.54,.056,h,.196,[0xbc8a60,0xe2d6c1,0x413029,0xdbcdb3][j%4])
+  }
+  const bowl=row%2?-3.51:-2.06
+  rod(trim,[bowl,y+.024,-2.54],[bowl,y+.157,-2.54],.091,row%2?stone:bronze,.194,24)
  }
- ao(furn,.41,.071,.86,2.6,1.46)
- box(furn,.41,.19,.86,1.34,.235,.63,0x655240)
- box(furn,.41,.36,.86,1.46,.133,.74,0xb3997d,'stone',.012)
- for(let i=0;i<3;i++)box(furn,.058,.446+.039*i,.82,.38,.037,.27,i===1?black:cream).rotation.y=i*.083
- rod(furn,[.68,.424,.86],[.68,.54,.86],.047,0x965833,.172,36)
- rod(furn,[.68,.541,.86],[.68,.545,.86],.154,black,.154,36)
- const chair=group(furn)
- chair.position.set(1.90,0,.62);chair.rotation.y=-.91
- ao(chair,0,.072,0,1.46,1.53)
- for(const x of [-.35,.35]){
-  for(const z of [-.31,.31])rod(chair,[x,.07,z],[x,.618,z*.69],.019,oak,.029)
-  box(chair,x,.62,0,.065,.037,.77,oak,'wood',.018)
+ box(trim,2.78,.40,-2.58,2.04,.68,.44,walnut,'wood')
+ for(let j=0;j<4;j++)box(trim,2.018+j*.509,.4,-2.347,.503,.657,.025,walnut,'wood')
+ box(trim,2.79,1.72,-2.771,1.63,1.65,.055,bronze)
+ box(trim,2.79,1.72,-2.736,1.59,1.61,.02,0xe8c7a2,'fabric')
+ for(const [x,y,w,h,c] of [[2.52,1.42,.84,.83,0xbd9068],[3.32,1.31,.45,.6,0x9b775a],[2.67,1.97,.45,.53,0xf5dfc2],[2.38,1.69,.55,.13,0x805941]])
+  box(trim,x,y,-2.713+rnd()*.005,w,h,.008,c,'stone')
+ for(let i=0;i<101;i++){
+  const z=-2.78+i*.057
+  if(z>start-.025&&z<end+.025)continue
+  if(Math.abs(z+.87)<.106||Math.abs(z+.7)<.106||Math.abs(z-2.77)<.109)continue
+  box(trim,-4.297,1.5,z,.04,2.91,.045,walnut,'wood')
  }
- box(chair,0,.395,0,.66,.16,.68,0x995831,'fabric',.068)
- box(chair,0,.61,-.322,.66,.62,.155,0x995831,'fabric',.072).rotation.x=-.28
- // One batched olive tree.
- ao(furn,-1.7,.052,-1.09,1,1)
- rod(furn,[-1.7,.05,-1.09],[-1.7,.55,-1.09],.189,0x9e8369,.254,32)
- rod(furn,[-1.7,.55,-1.09],[-1.7,.56,-1.09],.224,black,.224,32)
- rod(furn,[-1.7,.56,-1.09],[-1.64,1.63,-1.1],.032,oak,.011)
- const leaf=new T.SphereGeometry(1,5,3)
- for(let j=0;j<21;j++){
-  const a=j*2.39,b=[-1.64+Math.cos(a)*(.18+rnd()*.31),1.39+rnd()*.981,-1.06+Math.sin(a)*.33]
-  rod(furn,[-1.66,.92+rnd()*.48,-1.10],b,.012,oak,.004,5)
-  for(let i=0;i<21;i++){
-   const l=obj(furn,leaf,mat([0x4b5630,0x867f4d,0x606739][i%3]),b[0]+rnd()*.32-.16,b[1]+rnd()*.35-.17,b[2]+rnd()*.31-.155)
-   l.scale.set(.026,.092,.008);l.rotation.set(rnd()*3,rnd()*3,rnd()*3)
+ for(const z of [start,end])box(trim,-4.372,1.2,z,.336,2.40,.061,walnut,'wood')
+ box(trim,-4.372,2.426,-1.6,.336,.074,1.16,walnut,'wood')
+ // Lounge and oak coffee table. The entry and the whole central aisle stay open.
+ const [sx,sz,sw,sd]=sofa
+ box(furn,-2.89,.058,.97,2.72,.023,3.67,0xdac6a9,'fabric',.009)
+ ao(furn,sx,.073,sz,2,4.32)
+ box(furn,sx,.135,sz,sw-.13,.144,sd-.15,black)
+ box(furn,sx,.265,sz,sw,.322,sd,cream,'fabric',.105)
+ for(let i=-1;i<=1;i++){
+  const z=sz+i*.905
+  box(furn,sx+.112,.43,z,.86,.216,.898,cream,'fabric',.085)
+  box(furn,sx-.369,.652,z,.312,.592,.915,cream,'fabric',.135).rotation.z=.15
+ }
+ for(const i of [-1,1]){
+  box(furn,sx,.48,sz+i*1.441,1.08,.54,.212,cream,'fabric',.105)
+  box(furn,sx-.108,.735,sz+i*1.078,.202,.456,.492,i===1?0xd4a87e:0xf9e4c8,'fabric',.098).rotation.set(.08,-i*.27,.33)
+ }
+ const [cx,cz,cr]=coffee
+ ao(furn,cx,.072,cz,1.64,1.47)
+ rod(furn,[cx,.07,cz],[cx,.394,cz],.353,walnut,.353,48)
+ rod(furn,[cx,.394,cz],[cx,.45,cz],cr,walnut,cr,48)
+ box(furn,cx,.473,cz+.24,.311,.044,.213,cream).rotation.y=.14
+ function vase(x,y,z,scale){
+  const g=group(furn)
+  g.position.set(x,y,z);g.scale.setScalar(scale)
+  const bowl=obj(g,new T.SphereGeometry(.148,24,16),mat(0xb49874,'stone'),0,.144,0)
+  bowl.scale.y=1.125
+  rod(g,[0,.24,0],[0,.348,0],.08,0xb0916a,.056,24)
+  for(let i=0;i<13;i++){
+   const a=2.4*i,x=.32*Math.sin(a),z=.26*Math.cos(a),y=.61+rnd()*.39
+   rod(g,[0,.301,0],[x,y,z],.004,0x62563a,.002,5)
+   for(let j=1;j<6;j++){
+    const t=.42+j*.11
+    const l=obj(g,new T.SphereGeometry(.032,5,4),mat(i%2?0xa78a4f:0x78764b),x*t,.301+(y-.301)*t,z*t)
+    l.scale.set(.53,1.19,.39);l.rotation.z=j
+   }
   }
  }
- for(const x of [-1.57,1.46])rod(light,[x,2.68,.53],[x,2.27,.53],.005,black)
- box(light,-.055,2.27,.53,3.12,.034,.05,black)
- box(light,-.055,2.249,.53,3.10,.014,.042,gold)
- const fire=new T.PointLight(0xff9442,1.15,1.42)
- fire.position.set(.52,.61,-1.074);light.add(fire)
+ vase(cx,.451,cz-.13,.7)
+ const [dx,dz,dw,dd]=dining
+ ao(furn,dx,.05,dz,2.92,4.01)
+ for(const s of [-1,1])rod(furn,[dx,.05,dz+s*.567],[dx,.774,dz+s*.567],.238,walnut,.216,36)
+ const top=rod(furn,[dx,.757,dz],[dx,.815,dz],dw/2,oak,dw/2,60)
+ top.scale.z=dd/dw
+ vase(dx,.815,dz,1)
+ for(const [x,z,r] of chairs){
+  const chair=group(furn)
+  chair.position.set(x,0,z);chair.rotation.y=r
+  for(const a of [-1,1])for(const b of [-1,1])rod(chair,[a*.21,.046,b*.207],[a*.177,.482,b*.172],.015,walnut,.024,8)
+  box(chair,0,.482,0,.484,.095,.467,0xa9683c,'fabric',.043)
+  for(const a of [-1,1])rod(chair,[a*.17,.49,-.18],[a*.182,.816,-.232],.018,walnut)
+  box(chair,0,.773,-.219,.49,.263,.083,0xb97644,'wood',.041).rotation.x=-.14
+ }
+ box(light,dx,2.945,dz,.085,.043,1.10,bronze)
+ for(const s of [-1,1])rod(light,[dx,2.927,dz+s*.46],[dx,1.727,dz+s*.46],.006,black)
+ box(light,dx,1.705,dz,.061,.061,1.63,bronze)
+ box(light,dx,1.666,dz,.043,.019,1.605,gold)
+ const fire=new T.PointLight(0xff9d55,1.4,1.85)
+ fire.position.set(0,.63,-1.9);light.add(fire)
  // Group opaque parts by material to avoid hundreds of separate draw calls.
  function batch(g){
   const sources=new Map(),remove=[]
@@ -227,20 +314,25 @@ export function room(canvas,context,photo){
    parts.forEach(p=>p.dispose())
   }
  }
- for(const g of [base,slab,frame,pipes,boards,plaster,furn,trim,glass,light])batch(g)
+ // Merge stable components once, leaving the movable layers independent.
+ for(const g of [base,slab,frame,boards,plaster,furn,trim,glass,light,terminals,soffit,ceilingGrid,...Object.values(wiring)])batch(g)
  const image=new T.Texture(photo)
  image.colorSpace=T.SRGBColorSpace;image.needsUpdate=true
  const print=new T.MeshBasicMaterial({map:image,transparent:true,depthWrite:false})
- const view=obj(world,new T.PlaneGeometry(),print,0,1.34,2.074)
+ const view=obj(world,new T.PlaneGeometry(),print,0,1.56,3.19)
  view.castShadow=view.receiveShadow=false;view.renderOrder=10
- // Foreground walnut reveals around the opening, close to the camera.
  const jambs=[]
  for(const s of [-1,1]){
   const g=group(portal);jambs.push(g)
-  box(g,s*1.6,1.35,2.71,3.2,3.4,.28,0x6d4129,'wood')
-  for(let n=0;n<11;n++)box(g,s*(n*.049+.027),1.35,2.88,.039,3.4,.084,0x815439,'wood')
-  box(g,s*.005,1.35,2.89,.008,3.4,.071,gold)
+  box(g,s*1.6,1.5,4.4,3.2,4.4,.28,0x6d4129,'wood')
+  for(let n=0;n<11;n++)box(g,s*(n*.049+.027),1.5,4.57,.039,4.4,.084,0x815439,'wood')
+  box(g,s*.005,1.5,4.58,.008,4.4,.071,gold)
   batch(g)
+ }
+ function replacePhoto(source){
+  image.image=source
+  image.needsUpdate=true
+  resize()
  }
  const tan=Math.tan(eye.fov*Math.PI/360)
  function resize(){
@@ -248,54 +340,56 @@ export function room(canvas,context,photo){
   renderer.setPixelRatio(Math.min(1.4,devicePixelRatio,Math.sqrt(1820000/(w*h))))
   renderer.setSize(w,h,false)
   eye.aspect=w/h;eye.updateProjectionMatrix()
-  const height=2*(3.8-view.position.z)*tan*1.06,ratio=photo.naturalWidth/photo.naturalHeight
+  const height=2*(6.4-view.position.z)*tan*1.01,ratio=image.image.naturalWidth/image.image.naturalHeight
   view.scale.set(height*Math.max(eye.aspect,ratio),height*Math.max(eye.aspect/ratio,1),1)
  }
  function draw(p,turn,entry=0){
   const portrait=eye.aspect<=1.1
   const edge=Math.min(p,7-p),outside=ramp(edge,.04,.96)
-  const open=ramp(edge,0,.29),e=ramp(p,5.49,5.97)*(1-ramp(p,6.03,6.66))
-  const rot=[0,.51,-.15,.24,.055,.59,.78,0]
-  const tilt=[0,.445,.64,.25,.54,.345,.51,0]
+  const open=ramp(edge,0,.32),e=ramp(p,5.55,5.98)*(1-ramp(p,6.03,6.59))
+  const rot=[0,.29,-.09,.49,.11,.14,.7,0]
+  const tilt=[0,.545,.69,.63,.54,.36,.50,0]
   function blend(list){
    const i=Math.min(6,Math.floor(p))
    return lerp(list[i],list[i+1],smooth(p-i))
   }
-  // Two close passes inside the room, between the still points in the tour.
   const approach = Math.max(1-smooth(Math.abs(p-3.5)*2),1-smooth(Math.abs(p-5.5)*2))
-  const a=lerp(blend(rot)+turn*outside,p<4?-.24:.06,approach),b=lerp(blend(tilt),.045,approach)
-  const radius=(portrait?Math.max(18,10.6/eye.aspect):Math.max(11.9,17.2/eye.aspect))*(1+.49*e)
-  const dist=lerp(lerp(3.8,radius,Math.pow(outside,1.52)),p<4?2.36:3.26,approach)-entry*.19
-  const center=lerp(1.34,1.07,outside)
-  eye.position.set(Math.sin(a)*dist*Math.cos(b)+turn*(1-outside),center+Math.sin(b)*dist,Math.cos(a)*dist*Math.cos(b))
-  eye.lookAt(0,center,0)
+  const a=lerp(blend(rot)+turn*outside,p<4?.81:.012,approach),b=lerp(blend(tilt),p<4?.09:.05,approach)
+  const radius=(portrait?Math.max(28,16.9/eye.aspect):Math.max(17,28/eye.aspect))*(1+.43*e)
+  const dist=lerp(lerp(6.4,radius,Math.pow(outside,1.52)),p<4?4.5:5.86,approach)-entry*.19
+  const center=lerp(1.56,1.32,outside)+.44*e
+  const tx=p<4?-4.32*approach:0,tz=p<4?-.85*approach:0,ty=p<4?lerp(center,1.54,approach):center
+  eye.position.set(tx+Math.sin(a)*dist*Math.cos(b)+turn*(1-outside),ty+Math.sin(b)*dist,tz+Math.cos(a)*dist*Math.cos(b))
+  eye.lookAt(tx,ty,tz)
   const offset=outside*(1-approach)
-  eye.setViewOffset(1000*eye.aspect,1000,portrait?0:-1000*eye.aspect*.179*offset,portrait?(innerHeight<680?196:193)*offset:0,1000*eye.aspect,1000)
-  // setViewOffset uses the camera frustum to place the model, keeping actual proportions.
+  eye.setViewOffset(1000*eye.aspect,1000,portrait?0:-1000*eye.aspect*.179*offset,portrait?185*offset:0,1000*eye.aspect,1000)
   print.opacity=1-ramp(edge,.075,.22)
   view.visible=print.opacity>0
   for(const g of [base,slab,floor])g.visible=print.opacity<1
   portal.visible=edge<.39
-  jambs.forEach((g,i)=>g.position.x=(i?1:-1)*(1.09*tan*eye.aspect*(.97+open*5-entry*.57)))
+  jambs.forEach((g,i)=>g.position.x=(i?1:-1)*(1.96*tan*eye.aspect*(1.025+open*6-entry*.64)))
   const finished=1-ramp(p,1.05,1.68)+ramp(p,4.09,4.91)
   const present=finished*(1-e)
   const build=(from,to)=>Math.max(1-ramp(p,1.12,1.98),ramp(p,from,to))
   const show=(obj,t)=>{obj.visible=t>.001;obj.scale.y=Math.max(.001,t)}
-  show(boards,build(3.49,3.72));show(plaster,build(3.69,3.91))
-  show(frame,build(2.04,2.61));show(pipes,build(2.45,2.98))
+  show(boards,build(3.55,3.78));show(plaster,build(3.71,3.95))
+  show(frame,build(2.04,2.52));show(pipes,build(2.55,2.99))
   frame.visible=frame.visible&&(plaster.scale.y<.995||e>.02)
   pipes.visible=pipes.visible&&(plaster.scale.y<.995||e>.02)
-
+  ceilingGrid.visible=frame.visible
+  ceilingGrid.scale.y=frame.scale.y
+  ceilingGrid.position.y=e*1.83
   show(trim,present);show(furn,present);light.visible=present>.01
   if(print.opacity===1){trim.visible=furn.visible=light.visible=false;boards.visible=plaster.visible=false}
-  light.position.y=(1-present)*1.25;light.scale.setScalar(Math.max(.001,present))
+  terminals.visible=soffit.visible=plaster.scale.y>.99&&e<.02&&print.opacity<1
+  light.position.y=2.965*(1-present);light.scale.y=Math.max(.001,present)
   glass.visible=e<.85;glass.position.x=e*1.4
   for(const [i,g] of planks.entries()){
-   const t=Math.max(1-ramp(p,1.23,1.78),ramp(p,3.57+i*.012,3.72+i*.012))
-   g.visible=t>.002;g.scale.z=Math.max(.001,t);g.position.z=(1-t)*-1.95
+   const t=Math.max(1-ramp(p,1.23,1.78),ramp(p,3.59+i*.006,3.73+i*.006))
+   g.visible=t>.002;g.scale.z=Math.max(.001,t);g.position.z=(1-t)*-2.82
   }
   for(const [i,g] of [base,frame,pipes,boards,plaster].entries()){
-   g.position.set(e*(i-2)*.649,(4-i)*e*.28,e*(i-2)*.675)
+   g.position.set(e*(i-2)*.995,(4-i)*e*.39,e*(i-2)*1.038)
   }
   floor.position.y=e*.1;slab.position.y=-e*.73
   renderer.render(world,eye)
@@ -305,5 +399,5 @@ export function room(canvas,context,photo){
   Object.values(maps).forEach(m=>m.dispose())
   image.dispose();sun.shadow.dispose();renderer.dispose()
  }
- return {resize,draw,dispose}
+ return {resize,draw,dispose,replacePhoto}
 }

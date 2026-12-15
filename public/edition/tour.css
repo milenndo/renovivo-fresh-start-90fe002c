@@ -117,3 +117,33 @@ html.lenis{scroll-behavior:auto}
  .guide .reset{bottom:calc(100dvh - 2.5svh - 148px)}
 }
 @media(max-width:340px){.pad{gap:0}.pad button{width:39px;height:39px}}
+#drawing{background:#fbfaf5;color:#2c2823;border:0;padding:0;width:min(760px,96vw);max-width:96vw;max-height:94dvh;overscroll-behavior:contain}
+#drawing::backdrop{background:#171510a8;backdrop-filter:blur(8px)}
+html:has(#drawing[open]){overflow:hidden}
+#drawing article{padding:clamp(16px,3vw,34px)}
+.sheetHead,.layers{display:flex;align-items:center;justify-content:space-between}
+.dismiss{width:44px;height:44px;font:300 35px/1 Onest,sans-serif}
+#drawing h2{margin:8px 0;font-size:clamp(29px,4vw,47px)}
+.layers{margin:12px 0;gap:4px;flex-wrap:wrap}
+.layers button{flex:1 1 auto;padding:10px 8px;min-height:44px;border:1px solid #c9c1b5;font-size:14px}
+.layers button[aria-pressed=true]{color:white;background:#332b23}
+#drawing svg{max-height:47dvh;margin:12px auto;width:100%;font-family:Onest,sans-serif}
+#drawing p{font-size:15px;line-height:1.45;max-width:none;min-height:3em;margin:12px 0}
+#drawing small{font-size:10px;display:block;letter-spacing:.065em;color:#625e54}
+@media(max-width:520px){.layers{display:grid;grid-template-columns:1fr 1fr}.layers button{font-size:13px;padding:7px}.guide .reset{bottom:calc(100dvh - 2.5svh - 126px)}}
+@media(max-aspect-ratio:4/5){
+ .take.cover{top:29.5%}
+ .take.cover h1,.take.cover h2{font-size:min(11.45vw,5.8dvh);margin:1.8dvh auto}
+ .take.cover p{font-size:min(4vw,2.15dvh);margin:1.6dvh auto}
+ .cover .enter,.cover .more{font-size:14px}
+ .veil{background:linear-gradient(#2314088f,#28170c80 35%,transparent 55%,transparent 70%,#1a1109bf)}
+}
+@media(max-aspect-ratio:4/5) and (max-height:735px){.cover .cue{display:none}.take.cover{top:30%}.take.cover h1,.take.cover h2{margin-top:0}}
+#drawing .layers button{width:auto;height:auto;line-height:1.25}
+@media(min-aspect-ratio: 81/100) and (min-height:570px){
+ .take.cover{top:50%}
+ .take.cover h1,.take.cover h2{font-size:min(8.7vw,13.7dvh);margin-top:1.7dvh}
+ .take.cover p{margin-top:16dvh;margin-bottom:1.8dvh}
+ .take.cover .cue{font-size:10px}
+ .veil{background:linear-gradient(#1a100962,#1a0f0966 36%,#1a0f091a 55%,#14090491 74%,#14090480)}
+}

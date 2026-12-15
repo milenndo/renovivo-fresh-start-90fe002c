@@ -1,4 +1,6 @@
+import {setupPlan} from './plan.js'
 const root=document.querySelector('#tour'), panel=root.querySelector('.viewport')
+setupPlan(root)
 const takes=[...panel.querySelectorAll('.take')],last=takes.length-1
 const nav=document.querySelector('header'),dots=[...panel.querySelectorAll('.steps button')]
 const prev=panel.querySelector('[data-prev]'),next=panel.querySelector('[data-next]')
@@ -27,7 +29,7 @@ function paint(p){
  stage=i
  const fly=scene?Math.max(0,1-Math.min(Math.abs(p-3.5),Math.abs(p-5.5))*2):0
  const caption=panel.querySelector('.caption')
- const words=p<4?'Скритите трасета':'Дневната отблизо'
+ const words=p<4?'Ключове при входа':'Дневната отблизо'
  if(caption.textContent!==words)caption.textContent=words
  caption.style.opacity=limit((fly-.59)*3)
  const dock=scrollY<last*unit+4
@@ -96,7 +98,7 @@ canvas.onpointermove=e=>{
 }
 canvas.onlostpointercapture=()=>dragging=null
 addEventListener('keydown',e=>{
- if(scrollY>last*unit+5||e.altKey||e.ctrlKey||e.metaKey||nav.classList.contains('open'))return
+ if(root.querySelector('dialog').open||scrollY>last*unit+5||e.altKey||e.ctrlKey||e.metaKey||nav.classList.contains('open'))return
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   e.preventDefault();go(stage+(e.key==='ArrowRight'?1:-1))
  }
@@ -134,6 +136,13 @@ async function activate(){
   enter.querySelector('b').textContent='Разгледайте в 3D'
  }catch(err){console.warn('Резервен изглед',err);flat()}
 }
+// Source changes on rotation must not leave the tall crop on a wide viewport.
+document.getElementById('lead').addEventListener('load',event=>{
+ if(!scene)return
+ const active=scene,img=new Image()
+ img.onload=()=>{if(scene===active&&img.src===event.target.currentSrc){active.replacePhoto(img);wake()}}
+ img.src=event.target.currentSrc
+})
 let previousLoad=0
 reduced.addEventListener('change',activate)
 canvas.addEventListener('webglcontextlost',flat)

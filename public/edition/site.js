@@ -54,7 +54,7 @@
    catch{body.select();notice.textContent='Изберете „Копиране“ от менюто на устройството.'}
   }
  }
- const gallery=$('dialog')
+ const gallery=$('dialog:not(#drawing)')
  if(gallery){
   const frames=all('.expand img')
   let index=0
