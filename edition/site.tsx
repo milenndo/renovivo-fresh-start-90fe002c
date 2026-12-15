@@ -1,0 +1,194 @@
+import {renderToStaticMarkup} from "react-dom/server"
+import type {ReactNode} from "react"
+import {portfolioProjects as projects} from "../src/data/portfolioProjects"
+import {renovationPosts2026} from "../src/data/blog-posts-2026"
+import {getPlanningRenovationPost,getMicrocementPost} from "../src/data/blog-posts-local"
+import BlogContent from "../src/components/BlogContent"
+import {chapters,steps,questions} from "./content"
+
+const root="/nov-dizain"
+const link=(slug="")=>root+(slug?"/"+slug:"")
+const nav=[["services","Как работим"],["portfolio","Интериори"],["budget","Бюджет"],["about","За нас"],["blog","Журнал"]]
+const articles=[
+ {title:"Как да сравните две оферти за ремонт",slug:"sravnenie-na-oferti",image_url:"/images/home/budget.jpg",category:"Бюджет",excerpt:"Еднаквите квадратни метри не означават еднаква работа. Ето как да проверите какво стои зад крайната сума.",content:`## Първо сравнете обхвата
+Отворете двете оферти на една и съща стая. При боядисването например проверете дали са включени защитата на дограмата, отстраняването на старото покритие, поправките по основата и почистването. Празното поле означава въпрос към изпълнителя.
+## Отделете количеството от единичната цена
+Две различни суми за една стена могат да идват от начина на измерване. Поискайте квадратурата и уточнете как се отчитат отворите и откосите. После сравнете цената за една и съща подготовка и един и същ материал.
+## Проверете доставките
+За всяка по-голяма покупка запишете кой я избира, поръчва, транспортира и приема. Ако в едната оферта материалът е включен, а в другата го купувате вие, добавете този разход преди сравнението. Сравнявайте сумите на една и съща база за ДДС.
+## Уговорете как се променя цената
+Попитайте как ще разберете за скрит проблем след демонтажа. Поискайте снимка, описание, цена и отражение върху срока. Запазете писменото решение заедно с първата оферта.`},
+ {title:"Какво остава зад готовата стена",slug:"dosie-na-remonta",image_url:"/images/services/drywall-attic.webp",category:"Контрол",excerpt:"Снимките преди затваряне на стените са полезни и години след предаването на ключа.",content:`## Общ кадър преди детайла
+Снимка само на тръба трудно се свързва с конкретна стена след ремонта. Затова първо показваме цялата стена с постоянен ориентир като врата или прозорец. След това идват близките кадри на връзките.
+## Подреждане по помещения
+Към снимката добавяме помещение, етап и описание на видимото. Така при теч можете да насочите специалиста към конкретната зона. Снимките са ориентир и не заменят проверката на място.
+## Промените остават при вас
+Когато проектното положение на кухненски извод се промени, важна е последната изпълнена позиция. Запазете снимката и писменото решение до съответния чертеж.
+## При следваща промяна на дома
+За новия собственик е полезно да знае какво е сменено и къде има достъп за обслужване. При предаване на копия отделете личните данни от техническата документация.`},
+ ...renovationPosts2026,
+ {...getPlanningRenovationPost("bg"),image_url:"/edition/M3.webp"},
+ {...getMicrocementPost("bg"),image_url:"/edition/M1.webp"}
+]
+const num=(n:number)=>String(n+1).padStart(2,"0")
+const arrow=<svg className="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.45" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+const more=(url:string,text:string,cls="more")=><a className={cls} href={link(url)}>{text}{arrow}</a>
+const logo=<a className="logo" href={link()} aria-label="Renovivo, начало"><img src="/brand/renovivo-icon-dark.svg" width="43" height="45" alt=""/>RENOVIVO</a>
+const phone=<a href="tel:+359893712919">+359 89 371 29 19</a>
+const mail=<a href="mailto:office@renovivo.bg">office@renovivo.bg</a>
+const tag=(text:string)=><span className="tag">{text}</span>
+function photo(src:string,alt:string,cls=""){
+ return <figure className={cls}><img loading="lazy" decoding="async" src={src} alt={alt}/><figcaption>Илюстрация</figcaption></figure>
+}
+function Header({path}:{path:string}){
+ return <><a href="#main" className="skip">Към съдържанието</a><header>{logo}
+ <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={path.split("/")[0]===url?"page":undefined} href={link(url)}>{label}</a>)}<a className="mobile" href={link("contact")}>Контакт</a></nav>
+ {more("contact","Заявете оглед","outline")}
+ <button className="mobile menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span/><span/></button></header></>
+}
+function Footer({path}:{path:string}){
+ return <>{path!=="contact"&&<section className="closing"><div>{tag("Първа среща")}<h2>Разкажете ни за <em>вашия дом.</em></h2></div>{more("contact","Заявете оглед","button")}</section>}
+ <footer><div>{logo}<p>Цялостни довършителни ремонтни дейности в София</p></div>
+ <div>{phone}{mail}<span>Понеделник – петък<br/>08:00 – 18:00</span></div>
+ <div>{nav.map(([u,t])=><a key={u} href={link(u)}>{t}</a>)}</div>
+ <div>{more("metra","Проследяване с Metra")}{more("innovative-coatings","Материали")}{more("contact","Контакти")}</div>
+ <aside>© Renovivo <a href={link("privacy")}>Поверителност</a><a href="#top">Нагоре ↑</a></aside></footer></>
+}
+function Hero(){
+ return <section className="hero" aria-label="Вдъхновение за дома">
+ <picture><source media="(max-width:640px)" srcSet="/edition/sofia-sm.webp"/><img id="lead" alt="Дневна с камина и панорама към планината" src="/edition/sofia.webp"/></picture>
+ <div className="heroCopy">{tag("Ремонти до ключ   /   София")}<h1>Цялостен ремонт<br/><em>на вашия дом.</em></h1>
+ <p>Един екип от огледа до ключа. Следите работата в приложение и одобрявате промените в бюджета предварително.</p>
+ {more("budget","Изчислете бюджет","button")}</div>
+ <div className="heroBottom"><a href="#intro"><span>{arrow}</span>Разгледайте</a>
+ <div className="switch"><span id="counter" aria-live="polite">01</span><i/>03
+ <button aria-label="Предишна илюстрация" data-slide="-1">{arrow}</button><button aria-label="Следваща илюстрация" data-slide="1">{arrow}</button></div></div>
+ </section>
+}
+function Process(){
+ return <section className="split process" id="process">
+ {photo(steps[0][3],steps[0][0],"portrait")}
+ <div>{tag("Как работим")}<h2>От първия оглед<br/><em>до ключа.</em></h2>
+ {steps.map(([title,text,result,src],i)=><details key={title} open={i===0} data-photo={src}><summary><small>{num(i)}</small>{title}</summary><p>{text}</p><p><strong>{result}</strong></p></details>)}
+ {more("services","Какво включва ремонтът")}</div></section>
+}
+function Metra(){
+ const reports=[
+ ["Напредък","Монтирана е конструкцията на тавана. Предстои проверка на изводите за осветление преди затварянето.","/images/services/drywall-attic.webp","Дневна","Конструкция на тавана"],
+ ["Решения","Избирате фурнира за кухнята. При промяна на цената получавате разликата за писмено одобрение.","/edition/oak.webp","Кухня","Избор на фурнир"],
+ ["Досие","Виждате къде е оставен достъп за обслужване на инсталациите. Към помещението са запазени снимките от изпълнението.","/images/services/bathroom-waterproofing.webp","Баня","Скрити работи"]
+ ]
+ return <section className="split metra"><div>{tag("Metra   /   Вашият достъп")}<h2>На обекта,<br/><em>дори отдалеч.</em></h2><p>Всяка седмица получавате отчет. В приложението преглеждате снимките, следите графика и виждате кои решения чакат вас.</p>
+ <p>След предаването запазвате <strong>Досие на ремонта</strong>. При авария показвате на специалиста къде минават тръбите. При продажба можете да документирате какво е направено.</p>
+ {more("metra","Разгледайте досието")}</div>
+ <div className="sample"><div className="bar"><b>metra</b><small>Примерен отчет</small></div>
+ <div className="tabs">{reports.map(([t],i)=><button key={t} data-report={i} aria-pressed={i===0}>{t}</button>)}</div>
+ {reports.map(([t,txt,src,room,label],i)=><div className="report" hidden={i!==0} key={t}>{photo(src,label)}<small>{room}</small><h3>{label}</h3><p>{txt}</p></div>)}</div></section>
+}
+function Interiors({all=false}){
+ return <section className="wrap">{!all&&<div className="heading"><div>{tag("Интериорни концепции")}<h2>Различни начини<br/><em>да живеем.</em></h2></div>{more("portfolio","Всички интериори")}</div>}
+ <div className="gallery">{(all?projects:[projects[3],projects[0]]).map(p=><a key={p.id} href={link("portfolio/"+p.id)}>{photo(p.rooms.find(r=>r.id==="living")!.image,p.title.bg)}<div className="bar"><h3>{p.title.bg}</h3>{arrow}</div><small>{p.area.bg}</small></a>)}</div></section>
+}
+function FAQ(){
+ return <section className="split faq">{tag("Чести въпроси")}<div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+}
+function Budget(){
+ return <section className="split budget"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта и изберете ниво. Сумата включва ориентировъчни разходи за труд и материали, без ДДС.</p>
+ <p>След оглед измерваме действителните количества и подготвяме индивидуална оферта по позиции.</p></div>
+ <div className="calc"><label htmlFor="area">Площ на жилището в м²</label><input id="area" type="number" inputMode="decimal" min="1" max="100000" step="any" defaultValue="80" required/>
+ <fieldset><legend>Ниво на изпълнение</legend>{[["База","100–300 €/м²"],["До ключ","301–500 €/м²"],["Премиум","от 500 €/м²"]].map(([label,price],i)=><label key={label}><input type="radio" name="level" value={i} defaultChecked={i===1}/>{label}<span>{price}</span></label>)}</fieldset>
+ <p id="levelHint">За цялостно изпълнение до готови за ползване помещения.</p>
+ <small>Ориентировъчна стойност без ДДС</small><output aria-live="polite">24 080 – 40 000 €</output>
+ {more("contact","Обсъдете бюджета","button")}</div></section>
+}
+function Journal({all=false}){
+ return <section className="wrap">{!all&&<div className="heading"><h2>Журнал</h2>{more("blog","Всички статии")}</div>}
+ <div className="stories">{articles.slice(0,all?undefined:3).map(post=><a key={post.slug} href={link("blog/"+post.slug)}>{photo(post.image_url,post.title)}<small>{post.category}</small><h3>{post.title}</h3>{all&&<p>{post.excerpt}</p>}</a>)}</div></section>
+}
+function Wall(){
+ const info=[
+  ["Основа","Бетонът остава скрит. Запазваме снимка на стената преди работата по нея."],
+  ["Конструкция","По снимките на профилите и усилванията виждате къде са предвидени опорите за мебели."],
+  ["Трасета","Снимаме кабелите спрямо видими ориентири, преди да затворим обшивката."],
+  ["Обшивка","Отбелязваме разположението на плоскостите и отворите за осветление."],
+  ["Финиш","В досието остават избраните покрития и снимка на завършения детайл."]
+ ]
+ return <section className="assembly" aria-label="Интерактивен модел на стена">
+ <div className="cut">
+ <div className="space" role="img" aria-label="Схематичен триизмерен разрез на стена с ламперия и осветително тяло">
+ <div className="axis">
+ <div className="leaf basewall">{Array.from({length:6},(_,i)=><i key={i}/>)}</div>
+ <div className="leaf frame">{[0,1,2,3].map(i=><i key={i}/>)}<b/></div>
+ <div className="leaf conduit"><svg viewBox="0 0 200 300" width="100%" height="100%" fill="none" stroke="#ad591f" strokeWidth="4"><path d="M56 0V52 Q56 59 64 59H130 Q138 59 138 67V119M56 52V218 Q56 226 64 226H88V241"/><circle cx="138" cy="119" r="8" fill="#533722"/><circle cx="88" cy="241" r="7" fill="#533722"/></svg></div>
+ <div className="leaf gypsum"><i/><b/></div>
+ <div className="leaf oakwall"><div className="lamp"/><div className="outlet"/></div>
+ </div></div>
+ <div className="range"><label htmlFor="spread">Сглобете</label><input id="spread" aria-label="Разстояние между слоевете" type="range" min="0" max="100" defaultValue="87"/><label htmlFor="spread">Разгънете</label></div>
+ </div>
+ <div className="story">{tag("Досие на ремонта   /   3D")}<h2>Какво остава<br/><em>зад стената?</em></h2>
+ <p>Плъзнете модела или изберете слой, за да видите какво документираме на обекта.</p>
+ <div className="pick">{info.map(([t],i)=><button key={t} aria-pressed={i===2} data-layer={i}>{t}</button>)}</div>
+ <div aria-live="polite">{info.map(([t,d],i)=><p key={t} hidden={i!==2}>{d}</p>)}</div>
+ <small>Илюстрация · примерен детайл</small>
+ </div></section>
+}
+function Home(){
+ return <><Hero/><section id="intro" className="intro"><small>Илюстрация</small>{tag("Renovivo   /   София")}<h2>Вие избирате как да живеете.<br/><em>Ние организираме ремонта.</em></h2><p>Поемаме цялостни довършителни ремонтни дейности в София. Един ръководител съгласува проекта, майсторите и доставките. Още преди началото знаете какво влиза в цената и кой отговаря за изпълнението.</p></section>
+ <Process/><Wall/><Metra/><Interiors/><Budget/><FAQ/><Journal/></>
+}
+function Head({k,title,text}:{k:string,title:string,text:string}){
+ return <section className="head">{tag(k)}<h1>{title}</h1><p>{text}</p></section>
+}
+function Directory({start=0,end=chapters.length}){
+ return <section className="wrap directory"><h2>Работи <em>по проекта</em></h2>
+ {chapters.slice(start,end).map(([id,t,s],i)=><a href={link("services/"+id)} key={id}><small>{num(i)}</small><img loading="lazy" src={s} alt=""/><h3>{t}</h3>{arrow}</a>)}</section>
+}
+function Contact(){
+ return <section className="split contact"><div>{tag("Контакти   /   София")}<h1>Да започнем<br/><em>с оглед.</em></h1>
+ <p>Разкажете ни за жилището и какво искате да промените. Ще обсъдим обхвата и удобно време за среща на място.</p>
+ {phone}{mail}<p>Понеделник – петък<br/>08:00 – 18:00</p></div>
+ <form id="request"><label>Име<input name="person" autoComplete="name" required maxLength={70}/></label>
+ <label>Телефон или имейл<input name="reply" required maxLength={100}/></label>
+ <label>Квартал или населено място<input name="place" required maxLength={80}/></label>
+ <label>Какво планирате?<textarea name="plan" rows={4} maxLength={550} placeholder="Площ, състояние, желан старт и въпроси…" required/></label>
+ <p>Подготвяте чернова на вашето устройство. Вие решавате дали да я изпратите през пощата си.</p>
+ <button className="button" type="submit">Подгответе запитване {arrow}</button>
+ <div id="draft" hidden><label>Чернова до office@renovivo.bg<textarea readOnly rows={7}/></label><div className="bar"><a className="more">Отворете пощата {arrow}</a><button type="button" id="copy">Копирайте текста</button></div><p role="status"/></div></form></section>
+}
+function Project({p}:{p:typeof projects[number]}){
+ return <><Head k={"Концепция "+p.number+" / "+p.area.bg} title={p.title.bg} text={p.intro.bg}/>
+ <section className="wrap rooms">{p.rooms.map((r,i)=><div key={r.id}><button className="expand" aria-label={"Разгледайте на цял екран · "+r.label.bg}><img src={r.image} alt={r.alt.bg} loading="lazy"/><span>Илюстрация</span>{arrow}</button><div><small>{num(i)}</small><h2>{r.label.bg}</h2><p>{i?r.intro.bg:p.story.bg}</p>{i>0&&<p>{r.approach.bg}</p>}</div></div>)}
+ <dialog closedby="any" aria-label="Галерия"><button id="close" aria-label="Затваряне">×</button><img src={p.rooms[0].image} alt=""/><div className="bar"><button id="prev" aria-label="Предишен кадър">{arrow}</button><span aria-live="polite"/><button id="next" aria-label="Следващ кадър">{arrow}</button></div></dialog><h3>Материали и цветове</h3><p>{p.materials.map(m=>m.bg).join(" · ")}</p>{more("portfolio","Всички концепции")}</section></>
+}
+function feature(k:string,title:string,src:string,a:string,b:string,url:string,cta:string){
+ return <section className="split feature">{photo(src,title,"portrait")}<div>{tag(k)}<h2>{title}</h2><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
+}
+export function renderEdition(){
+ const pages=new Map<string,string>()
+ const add=(slug:string,title:string,desc:string,content:ReactNode)=>{
+  const body=<html lang="bg"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+   <meta name="robots" content="noindex,nofollow"/><title>{title+" | Renovivo"}</title><meta name="description" content={desc}/>
+   <meta property="og:title" content={title+" | Renovivo"}/><meta property="og:description" content={desc}/><meta property="og:image" content="/edition/sofia.webp"/>
+   <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="preload" href="/edition/normal-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
+   <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/></head>
+   <body id="top" className={slug?"inner":"home"}><Header path={slug}/><main id="main">{content}</main><Footer path={slug}/></body></html>
+  pages.set(slug,"<!doctype html>"+renderToStaticMarkup(body))
+ }
+ const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
+ add("","Цялостни довършителни ремонтни дейности в София","Един екип от огледа до предаването. Писмена оферта, седмични отчети в Metra и досие на ремонта.",<Home/>)
+ page("services","Как работим","Цялостен ремонт в София","Свързваме решенията за интериора с работата на обекта. Така мястото на лампата се знае, преди да затворим тавана.",<><Process/><Directory/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия обсъждаме дали е необходимо и пространствено заснемане.","3d-scanning","Заснемане на обекта")}<FAQ/></>)
+ page("budget","Планиране","Колко ще струва ремонтът?","Започнете с площта. След това проверете кои дейности и материали са нужни за вашето жилище.",<><Budget/>{feature("Оферта","От квадратни метри към точни количества","/edition/M4.webp","В две жилища с еднаква площ може да има различен брой бани, отвори и стени за подготовка. Затова цената на квадратен метър служи за първоначално планиране.","В количествено-стойностната сметка виждате дейност, мерна единица, количество и цена. Сравнете и кои доставки остават за вас.","blog/sravnenie-na-oferti","Как да сравните офертите")}<FAQ/></>)
+ page("portfolio","Интериори","Домът отвътре","Пет интериорни концепции, разгледани стая по стая. Изображенията са визуализации на проектни идеи.",<Interiors all/>)
+ projects.forEach(p=>add("portfolio/"+p.id,p.title.bg,p.intro.bg,<Project p={p}/>))
+ page("about","За Renovivo","Един екип за целия ремонт","Работим в София и околните населени места. Поемаме организацията на цялостни ремонти от първото измерване до последната проверка.",<>
+ {feature("На обекта","Детайлите се решават навреме","/edition/oak.webp","Когато решим как ще се отваря един шкаф, знаем и къде да поставим ключа до него. Именно тези малки зависимости са причината да координираме всички етапи заедно.","Вашият ръководител събира въпросите от екипите и ги обсъжда с вас, докато изборът още е възможен.","services","Организация на ремонта")}<Metra/><FAQ/></>)
+ page("metra","Проследяване","Вашето досие на ремонта","По време на ремонта виждате промените. След него разполагате с историята на работата зад видимите повърхности.",<><Wall/><Metra/>{feature("В досието","Къде минават тръбите?","/edition/M1.webp","Преди облицовката снимаме трасетата спрямо разпознаваеми ориентири. След време отваряте съответното помещение и можете да покажете на специалист какво е останало отдолу.","При продажба снимките и описанията показват какво точно сте променили в жилището.","blog/dosie-na-remonta","Какво документираме")}</>)
+ page("3d-scanning","Преди ремонта","Заснемане на обекта","Пространственото заснемане помага при скосени тавани, сложни ниши и мебели по мярка.",feature("Измерване","Размерите в контекст","/images/services/drywall-attic.webp","Уточняваме кои зони изискват допълнителна проверка и в какъв вид ще са нужни данните за проекта.","Преди поръчка на мебели сверяваме размерите отново спрямо готовите стени и нивата на пода.","services/interior-design","Разпределение и интериор"))
+ page("innovative-coatings","Материали","Повърхности и светлина","Сравнете релефа, отраженията и преходите между материалите като част от общия проект за дома.",<Directory start={9}/>)
+ chapters.forEach(([id,t,s,d,a,b],i)=>page("services/"+id,"Част от ремонта",t,d,<>{feature("На огледа","Какво уточняваме",s,a,b,"services","Всички етапи")}<section className="wrap next">{more("services/"+chapters[(i+1)%chapters.length][0], "Следва · "+chapters[(i+1)%chapters.length][1])}</section></>))
+ page("blog","Журнал","Преди да започнете","Практични насоки за огледа, офертата и детайлите, които си струва да проверите на обекта.",<Journal all/>)
+ articles.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{photo(post.image_url,post.title)}<div className="prose"><BlogContent content={post.content}/>{more("blog","Обратно към журнала")}</div></article>))
+ add("contact","Заявете оглед в София","Свържете се с Renovivo по телефон или имейл за оглед и оферта за цялостен ремонт.",<Contact/>)
+ page("privacy","Данни","Поверителност","В този преглед на сайта запитването се подготвя в браузъра ви.",<section className="prose"><h2>Запитвания</h2><p>Формата не записва данни в системата за заявки. При избор на имейл черновата се предава на вашето приложение за поща. Проверете съдържанието преди изпращане. За въпроси относно изпратена информация пишете на {mail}.</p><h2>Преглед на сайта</h2><p>Не използваме рекламни пиксели в тази версия. Достъпът до прегледа се осигурява от Vercel, който може да използва технически бисквитки и да обработва данни за заявките.</p></section>)
+ return pages
+}

@@ -168,6 +168,13 @@ function seoAndAiFilesPlugin(routes: string[], buildEnv: Record<string, string>)
           fs.mkdirSync(path.dirname(dest), { recursive: true });
           fs.writeFileSync(dest, page, "utf8");
         }
+        // Generate the isolated review site without changing the public routes or sitemap.
+        const { renderEdition } = await server.ssrLoadModule("/edition/site.tsx");
+        for (const [slug, html] of renderEdition()) {
+          const folder = path.join("dist", "nov-dizain", slug);
+          fs.mkdirSync(folder, { recursive: true });
+          fs.writeFileSync(path.join(folder, "index.html"), html);
+        }
         console.log("[Prerender] Wrote " + prerenderRoutes.length + " route HTML documents");
       } finally {
         await server.close();

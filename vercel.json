@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/nov-dizain", "destination": "/nov-dizain/index.html" },
+    { "source": "/nov-dizain/:section", "destination": "/nov-dizain/:section/index.html" },
+    { "source": "/nov-dizain/:section/:slug", "destination": "/nov-dizain/:section/:slug/index.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"
