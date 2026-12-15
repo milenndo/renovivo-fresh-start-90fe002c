@@ -137,11 +137,12 @@ async function activate(){
  }catch(err){console.warn('Резервен изглед',err);flat()}
 }
 // Source changes on rotation must not leave the tall crop on a wide viewport.
-document.getElementById('lead').addEventListener('load',event=>{
+const cover=document.getElementById('lead')
+cover.addEventListener('load',()=>{
  if(!scene)return
  const active=scene,img=new Image()
- img.onload=()=>{if(scene===active&&img.src===event.target.currentSrc){active.replacePhoto(img);wake()}}
- img.src=event.target.currentSrc
+ img.onload=()=>{if(scene===active&&img.src===cover.currentSrc&&cover.isConnected){active.replacePhoto(img);wake()}}
+ img.src=cover.currentSrc
 })
 let previousLoad=0
 reduced.addEventListener('change',activate)
