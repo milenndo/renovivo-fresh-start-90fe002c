@@ -316,7 +316,7 @@ export function room(canvas,context,photo){
  }
  // Merge stable components once, leaving the movable layers independent.
  for(const g of [base,slab,frame,boards,plaster,furn,trim,glass,light,terminals,soffit,ceilingGrid,...Object.values(wiring)])batch(g)
- const image=new T.Texture(photo)
+ let image=new T.Texture(photo)
  image.colorSpace=T.SRGBColorSpace;image.needsUpdate=true
  const print=new T.MeshBasicMaterial({map:image,transparent:true,depthWrite:false})
  const view=obj(world,new T.PlaneGeometry(),print,0,1.56,3.19)
@@ -330,7 +330,10 @@ export function room(canvas,context,photo){
   batch(g)
  }
  function replacePhoto(source){
-  image.image=source
+  image.dispose()
+  image=new T.Texture(source)
+  image.colorSpace=T.SRGBColorSpace
+  print.map=image
   image.needsUpdate=true
   resize()
  }
