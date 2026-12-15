@@ -28,31 +28,13 @@
   const area=$('#area'),out=$('output'),cta=$('.calc a')
   function recalc(){
    const size=area.valueAsNumber,level=Number($('.calc :checked').value)
-   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/nov-dizain/contact';return}
+   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/contact';return}
    document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
    const [low,high]=[[100,300],[301,500],[500,0]][level]
    out.textContent=(high?format(size*low)+' – '+format(size*high):'от '+format(size*low))+' €'
-   cta.href='/nov-dizain/contact?area='+size+'&level='+level
+   cta.href='/contact?area='+size+'&level='+level
   }
   calc.addEventListener('input',recalc);recalc()
- }
- const form=$('#request')
- if(form){
-  const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
-  if(area>=1&&area<=100000&&level)form.elements.plan.value='Планирам цялостен ремонт на '+format(area)+' м². Интересувам се от ниво „'+level+'“. '
-  const draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
-  form.oninput=()=>{draft.hidden=true;notice.textContent=''}
-  form.onsubmit=e=>{
-   e.preventDefault()
-   const data=new FormData(form)
-   body.value=['Здравейте,','Моля за оглед в '+data.get('place')+'.',data.get('plan'),data.get('person'),data.get('reply')].join('\n')
-   $('#draft a').href='mailto:office@renovivo.bg?subject='+encodeURIComponent('Оглед за цялостен ремонт')+'&body='+encodeURIComponent(body.value)
-   draft.hidden=false;body.focus()
-  }
-  $('#copy').onclick=async()=>{
-   try{await navigator.clipboard.writeText(body.value);notice.textContent='Текстът е копиран.'}
-   catch{body.select();notice.textContent='Изберете „Копиране“ от менюто на устройството.'}
-  }
  }
  const gallery=$('dialog:not(#drawing)')
  if(gallery){

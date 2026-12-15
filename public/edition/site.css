@@ -292,3 +292,15 @@ body:has(dialog[open]){overflow:hidden}
 .leaf:after,.frame i:after{right:auto;left:100%;transform-origin:left;transform:rotateY(90deg)}
 .leaf:before{transform:rotateX(90deg)}
 @media(max-width:600px){.pick{column-gap:11px}.pick button{font-size:13px}}
+.trail{padding:20px var(--edge) 0;color:var(--muted);font-size:13px;display:flex;gap:12px;align-items:baseline}
+.trail a{flex-shrink:0}
+.trail a:after{content:'/';margin-left:12px}
+.trail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trail a:hover,.prose a:not(.more),.intro a,.contact p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.intro a,.prose a:not(.more){color:var(--brown)}
+.scope h3{margin:2em 0 .6em}
+#send:disabled{opacity:.6;cursor:default}
+#email{margin-top:22px}
+#captcha{min-height:1px}
+#request{min-width:0}
+#status:empty{margin:0}

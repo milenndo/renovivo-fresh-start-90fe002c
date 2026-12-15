@@ -60,7 +60,7 @@
  #tour.flat .viewport.paper .veil{background:linear-gradient(0deg,#ede9df 45%,transparent 70%,#ede9df)}
 }
 @media(max-width:600px){
- .take.cover h1,.take.cover h2{font-size:11.85vw;line-height:.97;margin:20px auto}
+ .take.cover h1,.take.cover h2{font-size:10.6vw;line-height:.97;margin:20px auto}
  .take.cover{padding:0 2vw}
  .cue{font-size:10px}
  .cover p{max-width:86%;margin:1.3rem auto}
@@ -133,7 +133,7 @@ html:has(#drawing[open]){overflow:hidden}
 @media(max-width:520px){.layers{display:grid;grid-template-columns:1fr 1fr}.layers button{font-size:13px;padding:7px}.guide .reset{bottom:calc(100dvh - 2.5svh - 126px)}}
 @media(max-aspect-ratio:4/5){
  .take.cover{top:29.5%}
- .take.cover h1,.take.cover h2{font-size:min(11.45vw,5.8dvh);margin:1.8dvh auto}
+ .take.cover h1,.take.cover h2{font-size:min(10.6vw,5.8dvh);margin:1.8dvh auto}
  .take.cover p{font-size:min(4vw,2.15dvh);margin:1.6dvh auto}
  .cover .enter,.cover .more{font-size:14px}
  .veil{background:linear-gradient(#2314088f,#28170c80 35%,transparent 55%,transparent 70%,#1a1109bf)}

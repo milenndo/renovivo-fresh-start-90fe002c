@@ -1,0 +1,74 @@
+import {HCAPTCHA_SITE_KEY} from '../src/lib/captcha'
+const $=s=>document.querySelector(s)
+const form=$('#request'),send=$('#send'),status=$('#status'),draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
+const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
+if(area>=1&&area<=100000&&level)form.elements.plan.value='Планирам цялостен ремонт на '+area+' м². Интересувам се от ниво „'+level+'“. '
+const endpoint=import.meta.env.VITE_SUPABASE_URL
+const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+const enabled=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)&&endpoint&&key
+let token='',busy=false,widget
+const fields=['person','reply','place','plan'].map(n=>form.elements[n])
+const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+function values(){
+ const [name,reply,place,plan]=fields.map(f=>f.value.trim())
+ const phone=/^\+?[\d ().-]+$/.test(reply)&&/^\d{7,15}$/.test(reply.replace(/\D/g,''))
+ const checks=[name.length>=2,email.test(reply)||phone,place.length>=3,!!plan]
+ fields.forEach((f,i)=>f.setCustomValidity(checks[i]?'':i===1?'Въведете валиден телефон или имейл.':'Моля, попълнете полето.'))
+ if(form.reportValidity())return {name,reply,place,plan}
+}
+function prepare({name,reply,place,plan}){
+ body.value=['Здравейте,','Моля за оглед в '+place+'.',plan,name,reply].join('\n')
+ $('#draft a').href='mailto:office@renovivo.bg?subject='+encodeURIComponent('Оглед за цялостен ремонт')+'&body='+encodeURIComponent(body.value)
+ draft.hidden=false;body.focus()
+}
+form.oninput=()=>{fields.forEach(f=>f.setCustomValidity(''));draft.hidden=true;notice.textContent='';if(!busy&&token)status.textContent=''}
+$('#email').onclick=()=>{const data=values();if(data)prepare(data)}
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(body.value);notice.textContent='Текстът е копиран.'}
+ catch{body.select();notice.textContent='Изберете „Копиране“ от менюто на устройството.'}
+}
+function expire(message){
+ token='';send.disabled=true
+ if(!busy)status.textContent=message
+}
+function unavailable(){expire('Проверката е недостъпна. Подгответе имейл или се обадете по телефона.')}
+if(enabled){
+ status.textContent='Потвърдете проверката за изпращане или подгответе имейл.'
+ window.startInquiry=()=>{
+  widget=window.hcaptcha.render('captcha',{sitekey:HCAPTCHA_SITE_KEY,size:'compact',
+    callback:value=>{token=value;send.disabled=busy;status.textContent=''},
+    'expired-callback':()=>expire('Повторете проверката преди изпращане.'),'error-callback':unavailable})
+ }
+ const script=document.createElement('script')
+ script.src='https://js.hcaptcha.com/1/api.js?render=explicit&hl=bg&onload=startInquiry'
+ script.onerror=unavailable
+ document.head.append(script)
+}else{send.hidden=true;status.textContent='Използвайте имейл или телефон за оглед.'}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(!enabled||!token||busy)return
+ const data=values()
+ if(!data)return
+ const {name,reply,place,plan}=data
+ const byEmail=email.test(reply)
+ const route=byEmail?'send-contact-email':'send-inspection-email'
+ const payload=byEmail?{name,email:reply,message:'Оглед в '+place+'\n'+plan}:{client_name:name,client_phone:reply,address:place,project_type:'Цялостен ремонт',notes:plan}
+ busy=true;send.disabled=true;draft.hidden=true;$('#email').disabled=true
+ fields.forEach(f=>f.readOnly=true)
+ status.textContent='Изпращаме запитването…'
+ try{
+  const result=await fetch(endpoint+'/functions/v1/'+route,{method:'POST',signal:AbortSignal.timeout(18000),
+    headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},
+    body:JSON.stringify({...payload,captcha_token:token})})
+  if(!result.ok||!(await result.json()).success)throw Error('Unconfirmed')
+  fields.forEach(f=>f.value='')
+  status.textContent='Запитването ви е записано. Благодарим ви!'
+ }catch{
+  status.textContent='Не получихме потвърждение. Можете да изпратите текста от своята поща или да се обадите.'
+  prepare(data)
+ }finally{
+  busy=false;token='';$('#email').disabled=false
+  fields.forEach(f=>f.readOnly=false)
+  window.hcaptcha?.reset(widget)
+ }
+}
