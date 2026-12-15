@@ -191,6 +191,7 @@ export default defineConfig(async ({ mode }) => {
   );
 
   return {
+    build: { rollupOptions: { input: { main: "index.html", renovation: "nov-dizain/index.html" } } },
     server: {
       host: "::",
       port: 8080,
