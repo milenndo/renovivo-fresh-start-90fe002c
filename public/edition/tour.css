@@ -104,3 +104,16 @@ html.lenis{scroll-behavior:auto}
 .caption{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:white;text-shadow:0 2px 25px #2c201a;font:italic 500 clamp(38px,7vw,128px)/1 Cormorant,serif;letter-spacing:-.04em}
 .home header .outline{transition:background .22s}
 @media(min-aspect-ratio:7/10) and (max-aspect-ratio:11/10){.guide .reset{bottom:calc(100dvh - 2.5svh - 115px)}.viewport.dossier .keyline{top:52%}.take:not(.cover){top:71%}}
+/* Keep the white navigation legible as the camera passes the light walls. */
+.home header:not(.open):not(.paper),.home header.closeup:not(.open){
+ background:linear-gradient(to bottom,rgba(29,20,13,.67),rgba(29,20,13,.48) 65%,transparent);
+ text-shadow:0 1px 5px #2216046b
+}
+.home header:not(.open):not(.paper) .outline:hover,.home header.closeup:not(.open) .outline:hover{text-shadow:none}
+.steps button{min-width:24px}
+@media(max-width:455px){
+ .steps{left:-2px;transform:none}
+ .guide span{position:absolute;left:0;bottom:calc(100% - 3px)}
+ .guide .reset{bottom:calc(100dvh - 2.5svh - 148px)}
+}
+@media(max-width:340px){.pad{gap:0}.pad button{width:39px;height:39px}}
