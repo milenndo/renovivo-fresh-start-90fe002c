@@ -21,10 +21,16 @@ if (portfolioUrls.length !== 5 || expectedPortfolio.some(route => !portfolioUrls
   errors.push("Sitemap must include exactly the five apartment concepts");
 }
 const portfolioHeadings = new Set();
+const paths=new Set(urls.map(url=>url.pathname));
+const titlesSeen=new Set(), descriptions=new Set(), linked=new Set();
+for (const route of ["/","/budget","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/innovative-coatings","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
+  if(!paths.has(route))errors.push("Missing "+route);
+}
+if(paths.size!==urls.length)errors.push("Duplicate URL");
 for (const url of urls) {
   if (url.hostname !== "www.renovivo.bg") { errors.push("Unexpected sitemap host: " + url.href); continue; }
   const route = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
-  if (route.startsWith("/blog/") && !localBlog.has(route.split("/").at(-1))) continue;
+
   const file = resolve(dist, route === "/" ? "index.html" : route.slice(1) + "/index.html");
   if (!existsSync(file)) { errors.push(route + ": missing HTML"); continue; }
   const html = readFileSync(file, "utf8");
@@ -34,7 +40,17 @@ for (const url of urls) {
   if (canonical.replace(/\/$/, "") !== expectedCanonical) errors.push(route + ": bad canonical " + canonical);
   if (titles.length !== 1) errors.push(route + ": " + titles.length + " titles");
   if (!/<h1(?:\s|>)/i.test(html)) errors.push(route + ": missing h1");
-  if (!/<div id="root"><[^>]+/i.test(html)) errors.push(route + ": missing HTML content in #root");
+  if(!html.includes('<main id="main">') || html.includes('/nov-dizain') || html.includes('noindex'))errors.push(route+" incorrect template");
+  const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  if (!description || descriptions.has(description) || titlesSeen.has(titles[0]?.[1])) errors.push(route+" invalid or duplicate metadata");
+  descriptions.add(description);titlesSeen.add(titles[0]?.[1]);
+  if ((html.match(/<h1[ >]/g)||[]).length!==1) errors.push(route+" expected one H1");
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1]||"{}")["@graph"];
+  if (!graph?.some(node=>node.url===url.href) || (route!=="/" && !graph?.some(node=>node["@type"]==="BreadcrumbList")))errors.push(route+" structured data");
+  for(const [,value] of html.matchAll(/(?:href|src|srcSet)="(\/[^"?#]*)/gi)){
+    if(paths.has(value))linked.add(value);
+    else if(!existsSync(resolve(dist,value.slice(1))))errors.push(route+" missing "+value);
+  }
   if (expectedPortfolio.includes(route)) {
     const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1];
     if (!heading || portfolioHeadings.has(heading)) errors.push(route + ": missing or duplicated project heading");
@@ -43,44 +59,8 @@ for (const url of urls) {
   }
   checked++;
 }
-// Homepage: the redesigned sections must be in the prerendered HTML in their final (visible) state.
-{
-  const html = readFileSync(resolve(dist, "index.html"), "utf8");
-  const root = html.replace(/<noscript[\s\S]*?<\/noscript>/gi, "");
-  const text = (fragment) => fragment.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const h1s = [...root.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
-  if (h1s.length !== 1) errors.push("/: expected exactly one h1 outside <noscript>, found " + h1s.length);
-  const h2s = [...root.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map(m => text(m[1]));
-  for (const heading of [
-    "Обмислени пространства.", "Един партньор", "Добре организираният ремонт започва преди първия работен ден.",
-    "Започнете с ориентир.", "Красивият интериор започва с работа", "Как контролираме качеството",
-    "Често задавани въпроси", "Нека започнем с ясен план.",
-  ]) if (!h2s.some(h => h.includes(heading))) errors.push("/: missing h2 \"" + heading + "\"");
-  const body = text(root);
-  for (const step of ["Оглед", "Оферта", "Изпълнение", "Предаване"]) {
-    const re = new RegExp("<h3[^>]*class=\"rv-step-title\"[^>]*>\\s*" + step + "\\s*</h3>");
-    if (!re.test(root)) errors.push("/: missing process step " + step);
-  }
-  for (const phrase of [
-    "Запознаваме се с обекта, нуждите и техническите ограничения.", "Уточняваме обхват, количества, материали, цена и срокове.",
-    "Координираме работите и комуникираме напредъка.", "Преглеждаме крайния резултат и предаваме завършения обект.",
-    "Ремонтът е по-спокоен, когато процесът е ясен.", "Може ли да поемете цялостната организация?",
-    "Условията и срокът на гаранцията се описват в договора.", "Проектна визуализация",
-  ]) if (!body.includes(phrase)) errors.push("/: missing text \"" + phrase + "\"");
-  for (const service of ["apartment-renovation", "finishing-works", "house-renovation", "bathroom"]) {
-    if (!root.includes('href="/services/' + service + '"')) errors.push("/: missing service link " + service);
-  }
-  if (/js-reveal|is-in/.test(root)) errors.push("/: reveal start-state classes must never be in prerendered HTML");
-  const hero = root.match(/<img\b[^>]*fetchpriority="high"[^>]*>/i)?.[0] ?? "";
-  if (!/width="\d+"/.test(hero) || !/height="\d+"/.test(hero)) errors.push("/: hero image needs fetchpriority=high plus width/height");
-  if (/<img\b[^>]*fetchpriority="high"[^>]*loading="lazy"|<img\b[^>]*loading="lazy"[^>]*fetchpriority="high"/i.test(root)) errors.push("/: hero image must not be lazy");
-  const imgs = [...root.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).filter(tag => tag.includes("/images/") && !tag.includes('fetchpriority="high"'));
-  const eager = imgs.filter(tag => !/loading="lazy"/.test(tag));
-  if (eager.length) errors.push("/: below-the-fold images must be lazy: " + eager.map(t => t.match(/src="([^"]+)"/)?.[1]).join(", "));
-}
-if (checked < 33) errors.push("Only " + checked + " prerendered pages checked; expected at least 33");
-if (errors.length) {
-  console.error("[SEO] HTML verification failed:\n" + errors.join("\n"));
-  process.exit(1);
-}
-console.log("[SEO] Verified " + checked + " HTML pages with title, canonical, h1 and content.");
+for(const path of paths)if(!linked.has(path))errors.push("Orphan "+path);
+const home=readFileSync(resolve(dist,"index.html"),"utf8");
+if(!home.includes("Цялостни ремонти")||!home.includes('id="tour"')||!home.includes('id="estimator"'))errors.push("Homepage missing content");
+if(errors.length){console.error(errors);process.exit(1)}
+console.log("Verified "+checked+" pages, metadata, internal links and images.");

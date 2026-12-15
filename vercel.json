@@ -1,9 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "redirects": [
+    {"source":"/nov-dizain","destination":"/","permanent":true},
+    {"source":"/nov-dizain/:path+","destination":"/:path+","permanent":true}
+  ],
+  "headers":[
+    {"source":"/(auth|admin|_app.html|.lovable/oauth/consent)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}
+  ],
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    {"source":"/admin","destination":"/_app.html"},
+    {"source":"/auth","destination":"/_app.html"},
+    {"source":"/.lovable/oauth/consent","destination":"/_app.html"},
+    {"source":"/services/:slug","destination":"/services/:slug/index.html"},
+    {"source":"/portfolio/:slug","destination":"/portfolio/:slug/index.html"},
+    {"source":"/blog/:slug","destination":"/blog/:slug/index.html"},
+    {"source":"/:section","destination":"/:section/index.html"}
   ]
 }
