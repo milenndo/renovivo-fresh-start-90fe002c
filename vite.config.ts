@@ -198,6 +198,12 @@ export default defineConfig(async ({ mode }) => {
   );
 
   return {
+    build: {
+      rollupOptions: {
+        input: {index: path.resolve("index.html"), tour: path.resolve("edition/tour.js")},
+        output: {entryFileNames: chunk => chunk.name === "tour" ? "edition/tour.js" : "assets/[name]-[hash].js"},
+      }
+    },
     server: {
       host: "::",
       port: 8080,

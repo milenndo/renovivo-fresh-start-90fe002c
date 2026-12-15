@@ -54,17 +54,6 @@ function Footer({path}:{path:string}){
  <div>{more("metra","Проследяване с Metra")}{more("innovative-coatings","Материали")}{more("contact","Контакти")}</div>
  <aside>© Renovivo <a href={link("privacy")}>Поверителност</a><a href="#top">Нагоре ↑</a></aside></footer></>
 }
-function Hero(){
- return <section className="hero" aria-label="Вдъхновение за дома">
- <picture><source media="(max-width:640px)" srcSet="/edition/sofia-sm.webp"/><img id="lead" alt="Дневна с камина и панорама към планината" src="/edition/sofia.webp"/></picture>
- <div className="heroCopy">{tag("Ремонти до ключ   /   София")}<h1>Цялостен ремонт<br/><em>на вашия дом.</em></h1>
- <p>Един екип от огледа до ключа. Следите работата в приложение и одобрявате промените в бюджета предварително.</p>
- {more("budget","Изчислете бюджет","button")}</div>
- <div className="heroBottom"><a href="#intro"><span>{arrow}</span>Разгледайте</a>
- <div className="switch"><span id="counter" aria-live="polite">01</span><i/>03
- <button aria-label="Предишна илюстрация" data-slide="-1">{arrow}</button><button aria-label="Следваща илюстрация" data-slide="1">{arrow}</button></div></div>
- </section>
-}
 function Process(){
  return <section className="split process" id="process">
  {photo(steps[0][3],steps[0][0],"portrait")}
@@ -133,8 +122,37 @@ function Wall(){
  </div></section>
 }
 function Home(){
- return <><Hero/><section id="intro" className="intro"><small>Илюстрация</small>{tag("Renovivo   /   София")}<h2>Вие избирате как да живеете.<br/><em>Ние организираме ремонта.</em></h2><p>Поемаме цялостни довършителни ремонтни дейности в София. Един ръководител съгласува проекта, майсторите и доставките. Още преди началото знаете какво влиза в цената и кой отговаря за изпълнението.</p></section>
- <Process/><Wall/><Metra/><Interiors/><Budget/><FAQ/><Journal/></>
+ const scenes=[
+  ["Renovivo   /   София","Цялостен ремонт","на вашия дом.","Един екип от огледа до ключа. Следите всеки етап в Metra.","","Разгледайте в 3D","sofia"],
+  ["01  /  Интериор","Първо вижте","резултата.","Къде пада светлината? Ще се отваря ли шкафът? Решаваме разпределението и детайлите, преди да започнем.","portfolio","Разгледайте интериорите","sofia"],
+  ["02  /  Оглед и оферта","Откъде","започваме.","Измерваме стаята и проверяваме основите. Получавате оферта с количества и цени за всяка дейност.","budget","Изчислете бюджет","M4"],
+  ["03  /  Инсталации","Преди да","затворим стените.","Снимаме кабелите и тръбите по помещения. В Metra виждате къде минават и получавате седмичен отчет.","metra","Вижте примерен отчет","M1"],
+  ["04  /  Повърхности","От стените","до пода.","Затваряме конструкцията, подготвяме стените и полагаме настилката. Съгласуваме как се срещат материалите при всеки праг.","innovative-coatings","Изберете покритие","M3"],
+  ["05  /  Обзавеждане","Последните","детайли.","Монтираме осветлението и мебелите. Проверяваме заедно всяко помещение и отбелязваме какво остава за довършване.","services","Как работим","oak"],
+  ["06  /  Metra","Досие","на ремонта.","След предаването запазвате снимките на скритите работи. Години по-късно ще знаете къде минават трасетата.","metra","Отворете досието","M2"],
+  ["Renovivo   /   София","Да започнем","с оглед.","Разкажете ни за жилището, площта и какво искате да промените.","contact","Заявете оглед","sofia"]
+ ]
+ return <><div id="tour" aria-label="Ремонтът на една дневна">
+ <div className="viewport">
+ <picture><source media="(max-width:640px)" srcSet="/edition/sofia-sm.webp"/><img id="lead" alt="Дневна с камина и панорама към Витоша" src="/edition/sofia.webp" fetchPriority="high"/></picture>
+ <canvas aria-hidden="true"/>
+ <div className="veil"/><div className="caption" aria-hidden="true"/>
+ {scenes.map(([label,title,em,body,url,cta,photo],i)=>{
+  const Heading=i?"h2":"h1"
+  return <section className={i===0||i===7?"take cover":"take"} key={i} data-photo-id={photo}>
+  <div className="cue">{label}</div><Heading>{title}{" "}<br/><em>{em}</em></Heading><p>{body}</p>
+  {i?more(url,cta):<button className="enter" data-to="1"><span>{arrow}</span><b>{cta}</b></button>}
+  </section>
+ })}
+ <div className="track">
+ <div className="guide"><span>Илюстрация</span><button className="reset" type="button" aria-label="Върнете началния ъгъл на камерата">↔ Плъзнете за завъртане</button></div>
+ <div className="steps" aria-label="Етапи на ремонта">{scenes.map(([label,t,e],i)=><button key={i} data-to={i} aria-label={t+" "+e} title={t+" "+e}><i/></button>)}</div>
+ <div className="pad"><button data-prev="" aria-label="Предишен етап">{arrow}</button><button data-next="" aria-label="Следващ етап">{arrow}</button></div>
+ </div>
+ <div className="keyline">Основа · Профили · Трасета · Плоскости · Покрития · Под</div>
+ </div></div>
+ <section className="intro" id="intro">{tag("Renovivo  /  София")}<h2>Вие избирате как да живеете.<br/><em>Ние организираме ремонта.</em></h2><p>Поемаме цялостни довършителни ремонтни дейности в София. Един ръководител съгласува проекта, майсторите и доставките. Още преди началото знаете какво влиза в цената и кой отговаря за изпълнението.</p></section>
+ <Process/><Metra/><Interiors/><Budget/><FAQ/><Journal/></>
 }
 function Head({k,title,text}:{k:string,title:string,text:string}){
  return <section className="head">{tag(k)}<h1>{title}</h1><p>{text}</p></section>
@@ -170,7 +188,7 @@ export function renderEdition(){
    <meta name="robots" content="noindex,nofollow"/><title>{title+" | Renovivo"}</title><meta name="description" content={desc}/>
    <meta property="og:title" content={title+" | Renovivo"}/><meta property="og:description" content={desc}/><meta property="og:image" content="/edition/sofia.webp"/>
    <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="preload" href="/edition/normal-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
-   <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/></head>
+   <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/>{!slug&&<><link rel="stylesheet" href="/edition/tour.css"/><script type="module" src="/edition/tour.js"/></>}</head>
    <body id="top" className={slug?"inner":"home"}><Header path={slug}/><main id="main">{content}</main><Footer path={slug}/></body></html>
   pages.set(slug,"<!doctype html>"+renderToStaticMarkup(body))
  }

@@ -11,20 +11,6 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
  document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
  document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
- const scenes=[['sofia','Дневна с камина и панорама към планината'],['M1','Светла баня с микроцимент'],['M3','Дневна с отворена кухня']]
- let active=0,request=0
- all('[data-slide]').forEach(button=>button.onclick=()=>{
-  active=(scenes.length+active+Number(button.dataset.slide))%scenes.length
-  const [name,alt]=scenes[active],img=$('#lead'),next=new Image(),id=++request
-  next.onload=()=>{
-   if(id!==request)return
-   $('picture source')?.remove()
-   img.src=next.src;img.alt=alt
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{opacity:.55},{opacity:1}],{duration:420})
-   $('#counter').textContent='0'+(active+1)
-  }
-  next.src='/edition/'+name+'.webp'
- })
  all('[data-photo]').forEach(d=>d.addEventListener('toggle',()=>{
   if(!d.open)return
   all('[data-photo]').forEach(other=>{if(d!==other)other.open=false})
