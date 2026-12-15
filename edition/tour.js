@@ -14,6 +14,7 @@ function resize(){
  update()
 }
 function flat(){
+ scroll?.destroy();scroll=null
  scene?.dispose()
  scene=null
  root.classList.remove('spatial')
@@ -109,14 +110,17 @@ paint(goal)
 async function activate(){
  const id=++previousLoad
  if(reduced.matches||navigator.deviceMemory<=2||navigator.connection?.saveData){
-  scroll?.destroy();scroll=null;flat();return
+  flat();return
  }
  try{
   const {room,Lenis}=await import('./room.js')
   if(id!==previousLoad)return
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true})
   if(!gl)return
-  const photo=document.getElementById('lead')
+  // A <picture> source can change while decoding during rotation.
+  // Pin one responsive candidate for the lifetime of this WebGL texture.
+  const lead=document.getElementById('lead'),photo=new Image()
+  photo.src=lead.currentSrc||lead.src
   await photo.decode()
   if(id!==previousLoad)return
   scene=room(canvas,gl,photo)
