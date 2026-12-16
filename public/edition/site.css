@@ -304,3 +304,61 @@ body:has(dialog[open]){overflow:hidden}
 #captcha{min-height:1px}
 #request{min-width:0}
 #status:empty{margin:0}
+.studio,.visittease,.portal,.walkpage{padding:var(--gap) var(--edge)}
+.concept,.visittease,.portal{display:grid;align-items:center;gap:5vw;grid-template-columns:1.28fr 1fr}
+.concept>*,.visittease>*,.portal>*{min-width:0}
+.studio h2,.portal h2,.visittease h2{font-size:clamp(44px,4.6vw,104px);margin-top:24px}
+.studio .more,.visittease .button,.portal .more{margin-top:30px}
+.head+.studio,.head+.walkpage{padding-top:0}
+.pinphoto{position:relative}
+.pinphoto img,.screen img,.visittease img,.walkframe img{width:100%;height:auto}
+.pinphoto button{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:100%;background:#27261fd1;color:#fff;border:1px solid #fff9;box-shadow:0 0 0 5px #fff3;transition:.3s}
+.pinphoto button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 8px #fff4}
+.pinphoto small{position:absolute;bottom:2%;left:2%;font-size:9px;color:white;background:#211e18ad;padding:4px 8px}
+.decisions{margin-top:24px}
+.decisions small,.deliverables small{color:var(--brown)}
+.decisions p{font-size:15px}
+.deliverables{display:grid;grid-template-columns:1fr 1fr;gap:36px 6vw;margin-top:var(--gap)}
+.deliverables>div{border-top:1px solid var(--line);padding-top:22px}
+.deliverables h3{margin-top:12px}
+.studio+.wrap{padding-top:0}
+.visittease,.portal{grid-template-columns:.82fr 1.18fr}
+.visittease{background:#efebe4}
+.visittease>a small,.screens small{display:block;font-size:10px;margin-top:15px;text-align:center}
+.portal{background:#252822;color:var(--paper)}
+.portal .tag,.portal em,.portal .tabs button[aria-pressed=true]{color:#e1c4a0;border-color:#e1c4a0}
+.portal p,.portal .tabs button,.screens small{color:#e5e2d9}
+.portal .tabs{border-color:#ffffff4f}
+.screen{position:relative;width:100%;background:#fff;cursor:zoom-in;display:block}
+.screen span{position:absolute;bottom:12px;right:12px;background:#27261f;color:white;font-size:22px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+#portalZoom form{display:flex;justify-content:end}
+#portalZoom form button{font-size:32px}
+#portalZoom div{max-width:95vw;max-height:80dvh;overflow:auto;overscroll-behavior:contain}
+#portalZoom img{max-width:none;max-height:none;width:max(940px,min(95vw,114dvh))}
+.walkpage{display:grid;grid-template-columns:1fr;gap:25px}
+.walkframe{position:relative;display:grid;place-items:center;background:#efebe4;height:clamp(410px,72dvh,970px);overflow:hidden}
+.walkframe img{width:100%;height:100%;object-fit:contain;opacity:.82;min-height:0}
+.walkframe button{position:absolute;bottom:6%;box-shadow:0 8px 26px #201a1533}
+.walkframe iframe{border:0;width:100%;height:100%}
+.walknote{max-width:780px}
+.walknote .more{margin-top:18px}
+.related{display:flex;gap:25px;flex-wrap:wrap}
+.related a{color:var(--brown);text-decoration:underline;text-underline-offset:5px}
+.gallery a:nth-child(even) figure,.gallery figure{aspect-ratio:1.5}
+@media(min-width:1051px) and (max-width:1300px){header nav{gap:1.6vw}header{font-size:13px;padding-inline:3vw}.outline{gap:10px}}
+@media(max-width:900px){.concept,.visittease,.portal{grid-template-columns:1fr;gap:34px}.pinphoto{order:2}.deliverables{grid-template-columns:1fr}.visittease .button{margin-top:20px}.portal .tabs button{font-size:15px}.studio h2,.portal h2,.visittease h2{font-size:clamp(39px,9vw,66px)}.portal .report p{min-height:0}.walkframe{margin-inline:calc(-1 * var(--edge))}.pinphoto button{width:33px;height:33px}.related{gap:12px}.portal .more{margin-top:22px}}
+@media(max-width:550px){.walkframe{height:68dvh}.walkframe img{object-fit:cover}.concept .pinphoto{order:0}.pinphoto small{font-size:8px}.screens small{font-size:9px}.gallery{gap:45px}}
+
+.walkframe:has(button){cursor:pointer}
+.walkframe:has(button) img{clip-path:inset(10% 0 0)}
+.walkframe:has(button) button{bottom:8%}
+@media(max-width:600px){
+ .head:has(+.walkpage){padding:32px var(--edge) 28px}
+ .head:has(+.walkpage) .tag{margin-bottom:15px}
+ .head:has(+.walkpage) p{margin-top:16px}
+ .walkframe:has(button){height:auto;min-height:0;padding:0 10px 85px}
+ .walkframe:has(button) img{height:auto;object-fit:contain}
+ .walkframe:has(button) button{bottom:24px}
+ .walkframe:has(iframe){height:80dvh}
+ .portal .screen span{font-family:Arial,sans-serif}
+}

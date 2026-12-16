@@ -3,6 +3,8 @@ const $=s=>document.querySelector(s)
 const form=$('#request'),send=$('#send'),status=$('#status'),draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
 const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
 if(area>=1&&area<=100000&&level)form.elements.plan.value='Планирам цялостен ремонт на '+area+' м². Интересувам се от ниво „'+level+'“. '
+const service=new Map([['design','Интересувам се от интериорен проект. '],['build','Имам готов проект и търся екип за изпълнението му. '],['all','Планирам цялостен ремонт с интериорен проект. ']]).get(q.get('service'))
+if(service)form.elements.plan.value=service+([56,78,96,126,148,185,240,310].includes(Number(q.get('ref')))?'Харесах интериора на жилището от '+Number(q.get('ref'))+' м². ':'')
 const endpoint=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const enabled=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)&&endpoint&&key

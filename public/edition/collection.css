@@ -1,0 +1,107 @@
+.rv-hidden{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+.rv-cover{position:relative;isolation:isolate;display:grid;align-items:center;min-height:100svh;color:white;padding:145px var(--edge) 108px;background:#44372b}
+.rv-cover picture,.rv-cover img,.rv-cover:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.rv-cover:before{content:"";z-index:-1;background:linear-gradient(180deg,#100d0b85,transparent 35%,transparent 60%,#130e0999),linear-gradient(90deg,#120f0bbf,#19110c72 44%,transparent 86%)}
+.rv-cover .tag,.rv-cover em,.rv-cover p{color:#fffaf0}
+.rv-cover h1{font-size:clamp(62px,min(6.7vw,10.8vh),152px);line-height:.98;margin:30px 0}
+.rv-cover p{max-width:48ch;margin-bottom:32px;text-wrap:pretty}
+.rv-links{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.rv-cover .button{background:var(--paper);color:#322b24}
+.rv-cover .button:hover{background:#e8d2b5}
+.rv-cover .rv-links a+a{font-size:14px;border:1px solid #fff9;padding:16px 26px}
+.rv-cover .rv-links a+a:hover{background:#fff2}
+.rv-cover aside{position:absolute;bottom:0;left:var(--edge);right:var(--edge);border-top:1px solid #fff5;display:flex;justify-content:space-between;font-size:12px;padding:22px 0}
+.rv-cover aside a:hover,.rv-archive a:hover{text-decoration:underline}
+#build{height:365svh;background:#ece8e0}
+.rv-stage{position:sticky;top:0;display:grid;height:100svh;grid-template-columns:58% 42%;overflow:hidden}
+.rv-story{padding:24px var(--edge) 24px 3vw;align-self:center}
+.rv-story h2{font-size:4.3vw}
+.rv-story p{min-height:8.25em}
+.rv-ticks{display:flex;border-top:1px solid #bbb3a6;margin:25px 0 15px}
+.rv-ticks button{flex:1;font-size:13px;min-height:48px;color:var(--muted)}
+.rv-ticks button[aria-pressed=true]{background:var(--ink);color:white}
+.rv-offers,.rv-images>div:nth-child(2){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}
+.rv-offers article{display:flex;flex-direction:column;align-items:start;border-top:1px solid var(--line);padding-top:24px}
+.rv-offers small{color:var(--brown);margin-bottom:24px}
+.rv-offers a{margin-top:auto}
+.rv-list,.rv-archive,.rv-images{padding-top:0}
+.rv-case,.rv-plan{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6vw;padding-top:calc(var(--gap)*.6)}
+.rv-case h1{font-size:clamp(48px,5vw,110px);margin-top:24px}
+.rv-case .rv-links,.rv-cost .rv-links{margin-top:32px}
+.rv-case img{width:100%}
+.rv-images>div:nth-child(2){margin-top:32px;gap:1.2vw}
+.rv-images:has(.expand:nth-child(8):last-child)>div:nth-child(2){grid-template-columns:repeat(2,1fr)}
+.rv-images .expand{aspect-ratio:1.5}
+.rv-images .expand img{height:100%;object-fit:cover;transition:transform .65s}
+.rv-images .expand:hover img{transform:scale(1.035)}
+.rv-images dialog img{width:min(1024px,94vw);object-fit:contain}
+.rv-plan{align-items:start;background:var(--sand)}
+.rv-plan h2{font-size:clamp(36px,4vw,86px)}
+.rv-plan svg{width:100%;max-height:62vh;margin-bottom:18px}
+.rv-plan details{border-top:1px solid var(--line)}
+.rv-plan details a{margin-bottom:18px}
+.rv-colors{display:flex;height:52px}
+.rv-colors i{flex:1}
+.rv-cost{padding-bottom:0}
+.rv-cost+.wrap{justify-content:space-between}
+.head:has(+#clientDemo){padding-block:4vw 1vw}
+.head:has(+#clientDemo) h1{font-size:clamp(36px,4vw,84px)}
+.head:has(+#clientDemo) .tag{margin-bottom:12px}
+#explore[data-home]:not([data-scroll]){margin:0}
+@media(max-width:900px){
+.rv-case,.rv-plan{grid-template-columns:1fr;gap:30px}
+.rv-offers{grid-template-columns:1fr;gap:38px}
+.rv-story{padding-right:20px}
+.rv-story .rv-links{gap:4px 16px}
+.rv-ticks button{font-size:12px}
+.rv-images>div:nth-child(2){grid-template-columns:repeat(2,1fr);gap:10px}
+.rv-offers small{margin-bottom:10px}
+}
+@media(max-width:740px) and (orientation:portrait){
+.rv-stage{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+.rv-story{padding:20px var(--edge) 24px}
+.rv-story h2{font-size:clamp(32px,9vw,54px);margin:12px 0}
+.rv-story p{font-size:14px;min-height:6em;line-height:1.5;margin:0}
+.rv-ticks{margin:12px 0 4px}
+.rv-ticks button{min-height:40px}
+}
+@media(max-width:650px){
+.rv-cover{padding:112px var(--edge) 92px}
+.rv-cover .tag{max-width:36ch;letter-spacing:.11em}
+.rv-cover h1{font-size:10.4vw;margin:22px 0}
+.rv-cover p{font-size:15px;margin-bottom:22px}
+.rv-cover .rv-links{align-items:stretch;flex-direction:column;gap:10px}
+.rv-cover .rv-links a{padding:14px 18px;font-size:14px;text-align:center;justify-content:center;gap:15px}
+.rv-cover aside{font-size:10px;gap:12px;padding:16px 0}
+.rv-cover aside a+a{text-align:right}
+.rv-cover:before{background:linear-gradient(#100d0b70,#130f0a55 20%,#130e099e 70%,#130e09aa),linear-gradient(90deg,#120f0b77,transparent)}
+.rv-images .expand span{font-size:10px;left:4px;bottom:4px;padding:2px 4px}
+.rv-case h1{font-size:11vw}
+.rv-case .rv-links{gap:12px}
+.rv-plan summary{font-size:16px}
+.rv-story .more{font-size:13px}
+}
+@media(max-height:540px){
+.rv-story{padding:10px 18px}
+.rv-story h2{margin:8px 0;font-size:4vw}
+.rv-story p{font-size:12px;line-height:1.35;min-height:0;margin:6px 0}
+.rv-ticks{margin:8px 0 0}
+.rv-ticks button{min-height:30px}
+.rv-story .more{font-size:11px;min-height:32px}
+.rv-stage{grid-template-columns:52% 48%}
+}
+@media(prefers-reduced-motion:reduce){.rv-images .expand:hover img{transform:none}}
+svg.rv-arrow,.rv-images .expand svg.rv-arrow{display:inline-block;position:static;transform:none;width:.9em;height:.9em;background:none;padding:0;vertical-align:-.05em}
+.rv-cover .button .rv-arrow{width:16px;height:16px}
+.rv-plan a.more .rv-arrow{margin:0;height:14px;width:14px}
+.rv-archive{padding-top:0}
+.rv-cover h1 em{font-size:.91em}
+.rv-cover p{max-width:44ch}
+#explore.ev-flat:after{content:"Режим план · 3D изисква WebGL 2";position:absolute;bottom:0;background:#f8f6f0ee;padding:4px 12px;font-size:12px}
+@media(max-width:650px){
+.rv-cover picture img{object-position:85% 50%}
+.rv-cover:before{background:linear-gradient(180deg,#100d0b72,transparent 23%,#110f0b5c 46%,#120c09b8 72%,#130e0999),linear-gradient(90deg,#120f0b8a,transparent)}
+.rv-cover{align-items:end;padding-bottom:max(98px,12svh)}
+.rv-cover h1{font-size:11.4vw}
+.rv-cover p{line-height:1.55}
+}

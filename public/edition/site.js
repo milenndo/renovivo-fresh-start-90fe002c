@@ -20,12 +20,17 @@
  }))
  all('[data-report]').forEach((el,i)=>el.onclick=()=>{
   all('[data-report]').forEach(b=>b.setAttribute('aria-pressed',String(el===b)))
+  all('[data-screen]').forEach((r,j)=>r.hidden=i!==j)
   all('.report').forEach((r,j)=>r.hidden=i!==j)
  })
  const format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n)
  const calc=$('.calc')
  if(calc){
   const area=$('#area'),out=$('output'),cta=$('.calc a')
+  const selectedSize=Number(new URLSearchParams(location.search).get("area"))
+  if(selectedSize>0&&selectedSize<=100000)area.value=selectedSize
+  const level=new URLSearchParams(location.search).get('level')
+  if(['0','1','2'].includes(level))all('.calc input[type=radio]')[Number(level)].checked=true
   function recalc(){
    const size=area.valueAsNumber,level=Number($('.calc :checked').value)
    if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/contact';return}
@@ -36,7 +41,30 @@
   }
   calc.addEventListener('input',recalc);recalc()
  }
- const gallery=$('dialog:not(#drawing)')
+ const pins=all('[data-pin]'),decisions=all('[data-decision]')
+ function focusDecision(i){
+   pins.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))
+   decisions.forEach((el,k)=>el.open=i===k)
+ }
+ pins.forEach((b,i)=>b.onclick=()=>focusDecision(i))
+ decisions.forEach((d,i)=>d.querySelector('summary').onclick=e=>{e.preventDefault();focusDecision(i)})
+ all('[data-screen]').forEach(b=>b.onclick=()=>{
+  const dialog=$('#portalZoom'),target=dialog.querySelector('img'),source=b.querySelector('img')
+  target.src=source.src;target.alt=source.alt;dialog.showModal();target.parentNode.scrollLeft=0
+ })
+ const walk=$('[data-loadwalk]')
+ if(walk)walk.parentNode.onclick=()=>{
+  const frame=document.createElement('iframe')
+  frame.title='Виртуална разходка в апартамент'
+  frame.allowFullscreen=true
+  frame.src='/studio/walk/model.html'
+  const shell=walk.parentNode
+  shell.onclick=null
+  shell.replaceChildren(frame)
+  shell.scrollIntoView({block:"center",behavior:"instant"})
+  frame.focus()
+ }
+ const gallery=$('.rooms dialog, .rv-images dialog')
  if(gallery){
   const frames=all('.expand img')
   let index=0
@@ -50,6 +78,9 @@
   $('#close').onclick=()=>gallery.close()
   $('#next').onclick=()=>select(index+1)
   $('#prev').onclick=()=>select(index-1)
+  let sx,sy
+  gallery.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY}
+  gallery.ontouchend=e=>{const t=e.changedTouches[0];if(Math.abs(sx-t.clientX)>48&&Math.abs(sy-t.clientY)<65)select(index+(sx>t.clientX?1:-1))}
   gallery.onkeydown=e=>{
    if(e.key==='ArrowRight')select(index+1)
    if(e.key==='ArrowLeft')select(index-1)
@@ -102,4 +133,23 @@
   new ResizeObserver(refresh).observe(space)
   position()
  }
+})()
+
+;(()=>{
+ const story=document.querySelector('#build')
+ if(!story)return
+ const steps=Array.from(story.querySelectorAll('[data-step]')),ticks=Array.from(story.querySelectorAll('[data-jump]'))
+ const range=()=>story.offsetHeight-story.firstElementChild.offsetHeight
+ let current=-1,queued=false
+ function update(){
+  queued=false
+  const i=Math.max(0,Math.min(6,Math.round(-story.getBoundingClientRect().top*6/range())))
+  if(i===current||!window.showBuildStage)return
+  current=i
+  steps.forEach((s,j)=>{s.hidden=i!==j;ticks[j].setAttribute('aria-pressed',String(i===j))})
+  window.showBuildStage(i)
+ }
+ function request(){if(!queued){queued=true;requestAnimationFrame(update)}}
+ ticks.forEach((b,i)=>b.onclick=()=>window.scrollTo({top:window.scrollY+story.getBoundingClientRect().top+range()*i/6,behavior:'instant'}))
+ for(const e of ['load','scroll','resize','pageshow'])window.addEventListener(e,request,{passive:true})
 })()

@@ -17,13 +17,13 @@ let checked = 0;
 const errors = [];
 const expectedPortfolio = Array.from({ length: 5 }, (_, index) => `/portfolio/apartment-${String(index + 1).padStart(2, "0")}`);
 const portfolioUrls = urls.filter(url => url.pathname.startsWith("/portfolio/"));
-if (portfolioUrls.length !== 5 || expectedPortfolio.some(route => !portfolioUrls.some(url => url.pathname === route))) {
-  errors.push("Sitemap must include exactly the five apartment concepts");
+if (portfolioUrls.length !== 13 || expectedPortfolio.some(route => !portfolioUrls.some(url => url.pathname === route))) {
+  errors.push("Sitemap must include exactly 13 interiors");
 }
 const portfolioHeadings = new Set();
 const paths=new Set(urls.map(url=>url.pathname));
 const titlesSeen=new Set(), descriptions=new Set(), linked=new Set();
-for (const route of ["/","/budget","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/innovative-coatings","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
+for (const route of ["/","/model","/dnevna",...[56,78,96,126,148,185,240,310].map(a=>"/portfolio/apartment-"+a),"/budget","/portfolio/apartment-56","/portfolio/apartment-126","/razhodka","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/innovative-coatings","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
   if(!paths.has(route))errors.push("Missing "+route);
 }
 if(paths.size!==urls.length)errors.push("Duplicate URL");
@@ -61,6 +61,6 @@ for (const url of urls) {
 }
 for(const path of paths)if(!linked.has(path))errors.push("Orphan "+path);
 const home=readFileSync(resolve(dist,"index.html"),"utf8");
-if(!home.includes("Цялостни ремонти")||!home.includes('id="tour"')||!home.includes('id="estimator"'))errors.push("Homepage missing content");
+if(!home.includes("Цялостни ремонти")||!home.includes('id="explore"')||!home.includes('id="estimator"'))errors.push("Homepage missing content");
 if(errors.length){console.error(errors);process.exit(1)}
 console.log("Verified "+checked+" pages, metadata, internal links and images.");

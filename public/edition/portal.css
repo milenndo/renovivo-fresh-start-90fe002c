@@ -1,0 +1,123 @@
+#clientDemo{--mt-border:1px solid #e6e5e0;--mt-gray:#65645f;--mt-green:#207343;margin:30px auto 70px;background:#fff;color:#25251f;font:400 15px/1.48 Onest,Arial,sans-serif;max-width:1320px;width:92%;padding:clamp(16px,2.4vw,36px);border:1px solid #ddd9ce;border-radius:22px;scroll-margin-top:12px;box-shadow:0 12px 48px #47380a09;text-align:left;letter-spacing:normal}
+#clientDemo :is(h2,h3,b,p,small,button,summary){font-family:inherit;line-height:1.4;letter-spacing:normal;text-transform:none;margin:0;text-align:left;color:inherit;max-width:none}
+#clientDemo h2{font-size:clamp(22px,2.4vw,36px);font-weight:620;letter-spacing:-.03em}
+#clientDemo h3{font-size:clamp(17px,1.65vw,22px);font-weight:630;letter-spacing:-.025em;margin:28px 0 12px}
+#clientDemo p{color:#565550;font-size:15px;max-width:78ch;margin:.4em 0;line-height:1.55}
+#clientDemo small{display:block;color:var(--mt-gray);font-size:13px;font-weight:420}
+#clientDemo b{display:block;font-weight:640}
+#clientDemo :is(.mt-top,.mt-actions,.mt-foot,.mt-logo,.mt-change,.mt-hero){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#clientDemo .mt-logo{font-size:22px;letter-spacing:.18em;gap:8px;font-weight:500;line-height:1}
+#clientDemo .mt-top h3{margin:0}
+#clientDemo select{font:inherit;font-weight:520;background:#faf9f7;color:#272620;border:var(--mt-border);padding:10px 12px;border-radius:10px;max-width:100%;text-overflow:ellipsis;cursor:pointer}
+#clientDemo .mt-tabs{display:flex;gap:clamp(12px,2vw,34px);border-bottom:var(--mt-border);margin:14px 0 20px}
+#clientDemo .mt-tabs button{padding:10px 2px 12px;border-bottom:2px solid transparent;color:var(--mt-gray);font-size:15px}
+#clientDemo .mt-tabs :is([aria-pressed=true],button:hover){color:#23241e;border-color:currentColor;font-weight:620}
+#clientDemo .mt-hero{min-height:clamp(255px,23vw,370px);position:relative;padding:clamp(20px,3vw,48px);background:#494239 center 55%/cover;color:#fff;align-items:end;border-radius:18px;flex-wrap:nowrap}
+#clientDemo .mt-hero span{display:block;text-transform:uppercase;letter-spacing:.16em;font-size:12px;margin-bottom:6px}
+#clientDemo .mt-hero h2{font-size:clamp(25px,3.05vw,48px);line-height:1.12}
+#clientDemo .mt-hero p{color:white;margin:.6em 0 0}
+#clientDemo .mt-ring{flex:none;position:relative;width:clamp(96px,10vw,148px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(21px,2.4vw,38px);font-weight:620}
+#clientDemo .mt-ring svg{position:absolute;inset:0;transform:rotate(-90deg);fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round}
+#clientDemo :is(.mt-stats,.mt-rooms,.mt-pics){display:grid;gap:14px;margin:20px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+#clientDemo .mt-rooms{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+#clientDemo :is(.mt-stats button,.mt-room,.mt-pic){border:var(--mt-border);border-radius:15px;padding:clamp(14px,1.4vw,22px);text-align:left;background:white;box-shadow:0 4px 14px #20180603;transition:border-color .18s}
+#clientDemo :is(.mt-stats button,.mt-pic):hover{border-color:#9c8b72}
+#clientDemo .mt-stats small:first-child{text-transform:uppercase;font-size:11px;letter-spacing:.075em}
+#clientDemo .mt-stats b{font-size:clamp(16px,1.25vw,19px);margin:4px 0}
+#clientDemo .mt-room small{margin:7px 0}
+#clientDemo progress{display:block;width:100%;height:5px;border:none;border-radius:6px;overflow:hidden;accent-color:var(--mt-green);background:#eeefed}
+#clientDemo progress::-webkit-progress-bar{background:#eeefed}
+#clientDemo progress::-webkit-progress-value{background:var(--mt-green)}
+#clientDemo .mt-actions{justify-content:flex-start;gap:8px}
+#clientDemo .mt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid #dfded7;color:#2c2d26;border-radius:30px;font:550 14px/1.35 Onest,Arial,sans-serif;background:white;cursor:pointer;transition:background .18s}
+#clientDemo .mt-btn:hover{background:#eeeee9}
+#clientDemo .mt-dark{background:#282b24;border-color:#282b24;color:white}
+#clientDemo .mt-dark:hover{background:#464b3f}
+#clientDemo .mt-plan{display:grid;grid-template-columns:repeat(6,1fr);margin:26px 0 32px}
+#clientDemo .mt-stage{border-top:2px solid #e7e7e5}
+#clientDemo .mt-stage span{display:grid;place-items:center;color:white;background:white;border:2px solid #e6e6e3;width:19px;height:19px;font-size:12px;border-radius:50%;margin:-10px 0 10px}
+#clientDemo .mt-done{border-color:var(--mt-green)}
+#clientDemo .mt-done span{border-color:var(--mt-green);background:var(--mt-green)}
+#clientDemo .mt-now span{border-color:#222;box-shadow:0 0 0 5px #2425220d}
+#clientDemo .mt-change{background:#f8f6f0;padding:20px;border-radius:15px;margin:18px 0}
+#clientDemo .mt-change b{font-size:17px;margin-top:4px}
+#clientDemo .mt-change small{color:#795421}
+#clientDemo .mt-foot{border-top:var(--mt-border);padding-top:16px;margin-top:26px}
+#clientDemo .mt-row{display:grid;grid-template-columns:minmax(120px,20%) 1fr auto;gap:16px;align-items:start;border-top:var(--mt-border);padding:20px 0}
+#clientDemo .mt-row p{margin:0}
+#clientDemo .mt-row small{padding-top:4px}
+#clientDemo .mt-pill{color:#54554e;background:#f3f3f0;padding:4px 11px;font-size:12px;border-radius:30px}
+#clientDemo .mt-green{color:var(--mt-green);background:#ecf5ef}
+#clientDemo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#clientDemo :is(th,td){text-align:right;padding:15px 3px;border-bottom:var(--mt-border);font-weight:400}
+#clientDemo th:first-child{text-align:left}
+#clientDemo :is(thead,tfoot) :is(td,th){font-weight:620}
+#clientDemo details{border-top:var(--mt-border);padding:16px 0}
+#clientDemo summary{font-weight:580;font-size:17px;cursor:pointer}
+#clientDemo .mt-panel>.mt-actions{margin-top:22px}
+#clientDemo .mt-pic{display:block;cursor:zoom-in;padding:8px;align-self:stretch}
+#clientDemo .mt-pic img{width:100%;aspect-ratio:1.22;object-fit:cover;border-radius:9px}
+#clientDemo .mt-pic :is(b,small){margin:10px}
+#clientDemo dialog{width:min(980px,95vw);max-width:95vw;max-height:96dvh;border:0;border-radius:15px;padding:14px;color:inherit;background:white}
+#clientDemo dialog::backdrop{background:#0b0b09cc}
+#clientDemo .mt-zoom{overflow:auto;max-height:68dvh;margin:12px auto}
+#clientDemo .mt-zoom img{width:100%;max-height:68dvh;object-fit:contain}
+#clientDemo .mt-zoom .mt-large{width:200%;max-width:none;max-height:none}
+#clientDemo dialog .mt-actions{justify-content:center}
+@media(max-width:900px){
+#clientDemo :is(.mt-pics,.mt-stats){grid-template-columns:repeat(2,minmax(0,1fr))}
+#clientDemo .mt-stage{font-size:13px}
+#clientDemo .mt-stage small{font-size:11px}
+}
+@media(max-width:680px){
+#clientDemo{width:96%;padding:12px;border-radius:15px;font-size:14px}
+#clientDemo .mt-logo{font-size:16px;letter-spacing:.1em;gap:4px}
+#clientDemo .mt-logo svg{width:19px}
+#clientDemo select{max-width:calc(100% - 112px);font-size:13px;padding:10px 5px}
+#clientDemo .mt-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:12px 0}
+#clientDemo .mt-tabs button{text-align:center;font-size:14px;padding:10px 0}
+#clientDemo .mt-tabs [aria-pressed=true]{background:#f8f7f4}
+#clientDemo .mt-hero{padding:16px;min-height:310px;display:flex;flex-direction:column-reverse;align-items:stretch}
+#clientDemo .mt-ring{align-self:flex-end;background:#15150f60;border-radius:50%;width:74px;font-size:17px}
+#clientDemo .mt-hero p{font-size:13px}
+#clientDemo :is(.mt-rooms,.mt-stats,.mt-pics){grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0 18px}
+#clientDemo :is(.mt-stats button,.mt-room){padding:11px}
+#clientDemo .mt-stats b{font-size:14px}
+#clientDemo .mt-stats small:first-child{font-size:10px}
+#clientDemo .mt-plan{display:block;margin:14px 0 24px 10px}
+#clientDemo .mt-stage{display:flex;align-items:start;gap:9px;border-width:0 0 0 2px;border-style:solid;padding-bottom:15px;font-size:14px}
+#clientDemo .mt-stage:not(.mt-done){border-color:#e7e7e5}
+#clientDemo .mt-stage:last-child{padding:0;border-color:transparent}
+#clientDemo .mt-stage span{margin:0 0 0 -10px}
+#clientDemo .mt-stage small{margin-left:auto;font-size:12px}
+#clientDemo .mt-btn{font-size:13px;padding:10px}
+#clientDemo .mt-row{grid-template-columns:1fr auto;gap:5px;padding:14px 0}
+#clientDemo .mt-row>:first-child{grid-column:1/-1}
+#clientDemo .mt-change{padding:15px}
+#clientDemo .mt-pic{padding:4px}
+#clientDemo .mt-pic :is(b,small){margin:6px}
+#clientDemo :is(th,td){font-size:clamp(10px,2.9vw,14px);padding:12px 2px}
+#clientDemo td{white-space:nowrap}
+#clientDemo th small{font-size:10px}
+#clientDemo dialog .mt-btn{padding:7px;font-size:12px}
+}
+#clientDemo .mt-zoom img{cursor:zoom-in}
+#clientDemo .mt-zoom .mt-large{cursor:zoom-out}
+@media(max-width:530px){
+#clientDemo table,#clientDemo tbody,#clientDemo tfoot{display:block}
+#clientDemo thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+#clientDemo table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--mt-border);padding:12px 0}
+#clientDemo table tr th{grid-column:1/-1;font-size:14px;font-weight:600;line-height:1.35;padding:0 0 7px;display:flex;align-items:start;gap:8px;justify-content:space-between;border:0}
+#clientDemo table tr th small{font-size:11px;white-space:nowrap;margin-top:3px}
+#clientDemo table tr td{text-align:left;font-size:14px;padding:0;border:0}
+#clientDemo table td:before{display:block;color:var(--mt-gray);font-size:11px;content:"Труд";font-weight:400}
+#clientDemo table td:nth-child(3):before{content:"Материали"}
+#clientDemo table td:nth-child(4):before{content:"Общо"}
+#clientDemo table td:last-child{text-align:right;font-weight:600}
+}
+#clientDemo summary{padding:0}
+#clientDemo details{border-bottom:0}
+#clientDemo dialog .mt-btn{width:auto;height:auto}
+#clientDemo .mt-zoom{overscroll-behavior:contain}
+body:has(#clientDemo dialog[open]){overflow:hidden}
+#clientDemo .mt-zoom img{aspect-ratio:3/2}
