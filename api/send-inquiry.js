@@ -2,6 +2,8 @@
 // CAPTCHA has passed. Success requires acceptance by the mail provider.
 const origins=new Set(['https://renovivo.bg','https://www.renovivo.bg']);
 const recipient='office@renovivo.bg';
+const mailKey=()=>process.env.RENOVIVO_RESEND_API_KEY?.trim();
+const fromEmail=()=>process.env.RESEND_FROM_EMAIL?.trim()||'Renovivo <office@renovivo.bg>';
 const sitekey=()=>process.env.HCAPTCHA_SITE_KEY?.trim()||'f0f49628-5bd2-4a88-853e-db5a9758c6f2';
 const clean=x=>typeof x==='string'?x.trim():'';
 const emailOk=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
@@ -21,7 +23,7 @@ async function legacyStatus(){
 
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
- const ready=!!(process.env.RESEND_API_KEY?.trim()&&process.env.RESEND_FROM_EMAIL?.trim()&&process.env.HCAPTCHA_SECRET?.trim());
+ const ready=!!(mailKey()&&fromEmail()&&process.env.HCAPTCHA_SECRET?.trim());
  if(req.method==='GET')return res.status(200).json(ready?{ready,sitekey:sitekey()}:{ready,legacy:await legacyStatus()});
  if(req.method!=='POST')return res.status(405).json({error:'METHOD'});
  if(!origins.has(req.headers.origin))return res.status(403).json({error:'ORIGIN'});
@@ -43,7 +45,7 @@ export default async function handler(req,res){
  const subject=source==='consultation'?'Ново запитване за консултация — Renovivo':'Ново запитване от контактната форма — Renovivo';
  const body=['Ново запитване от renovivo.bg','Референция: '+reference,'Име: '+name,'Телефон: '+(phone||'Не е посочен'),'Имейл: '+(email||'Не е посочен'),'','Описание:',message].join('\n');
  try{
-  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY.trim(),'Content-Type':'application/json','Idempotency-Key':reference},body:JSON.stringify({from:process.env.RESEND_FROM_EMAIL.trim(),to:[recipient],subject,text:body,reply_to:email||undefined}),signal:AbortSignal.timeout(12000)});
+  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+mailKey(),'Content-Type':'application/json','Idempotency-Key':reference},body:JSON.stringify({from:fromEmail(),to:[recipient],subject,text:body,reply_to:email||undefined}),signal:AbortSignal.timeout(12000)});
   const result=await r.json();
   if(!r.ok||typeof result.id!=='string')return res.status(502).json({error:'MAIL_REJECTED',reference});
   return res.status(200).json({success:true,emailSent:true,reference});
