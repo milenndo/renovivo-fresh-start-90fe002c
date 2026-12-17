@@ -11,6 +11,7 @@ import {Scope,Details} from "./scope"
 import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
 import {Cover,Build,Collection,Offers,Residence} from "./collection"
+import {Konsultacia,KonsultaciaFaq} from "./konsultacia"
 const projects=existing
 const link=(slug="")=>"/"+slug
 const nav=[["services/interior-design","Проектиране"],["services","Ремонти"],["portfolio","Интериори"],["model","3D разходка"],["metra","Metra"],["budget","Бюджет"]]
@@ -196,6 +197,7 @@ export function renderEdition(cms:Post[]=[]){
   const body=<html lang="bg"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
    <Seo slug={slug} title={post?.meta_title?.replace(/ *\| *Renovivo$/i,"")||title} description={post?.meta_description||desc} photo={image} created_at={post?.created_at} updated_at={post?.updated_at}/>
    {slug==="contact"&&<script type="module" src="/edition/inquiry.js"/>}
+   {slug==="konsultacia"&&<><meta name="robots" content="noindex,nofollow"/><link rel="stylesheet" href="/edition/konsultacia.css"/><script type="module" src="/edition/konsultacia.js"/><KonsultaciaFaq/></>}
    <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="preload" href="/edition/normal-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
    <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/><link rel="stylesheet" href="/edition/collection.css"/>
    {(!slug||slug==="model")&&<><link rel="stylesheet" href="/edition/explore.css"/><script type="module" src="/edition/explore.js"/></>}
@@ -206,7 +208,8 @@ export function renderEdition(cms:Post[]=[]){
  }
  const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
  add("","Цялостни ремонти в София – апартаменти и къщи до ключ","Renovivo проектира интериори и изпълнява цялостни ремонти на апартаменти и къщи в София. 3D разходка, оферта по позиции и проследяване в Metra.",<Home posts={posts}/>)
- page("services","Как работим","Какво включва ремонтът до ключ","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Offers/><Scope/><Process full/><Directory/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия обсъждаме дали е необходимо и пространствено заснемане.","3d-scanning","Заснемане на обекта")}<FAQ/></>)
+ add("konsultacia","Безплатна консултация за ремонт в София","Поискайте безплатна ориентировъчна оферта за ремонт в София. Получете писмен бюджетен диапазон и ясен ред на работите.",<Konsultacia/>)
+ page("services","Как работим","Какво включва ремонтът до ключ","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Offers/><div className="wrap rv-links">{more("konsultacia","Безплатна ориентировъчна оферта")}</div><Scope/><Process full/><Directory/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия обсъждаме дали е необходимо и пространствено заснемане.","3d-scanning","Заснемане на обекта")}<FAQ/></>)
  page("budget","Планиране","Цени за цялостен ремонт в София","Изчислете ориентировъчна цена за ремонт с труд и материали според площта и нивото на изпълнение. Вижте пример за апартамент от 80 м².",<><Budget/><section className="prose scope"><h2>Пример за апартамент от 80 м²</h2><p>При ниво „До ключ“ и диапазон 301–500 €/м² бюджетът за 80 м² е от 24 080 до 40 000 € без ДДС. Две бани, подмяна на стари инсталации и сложни детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате сумите, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите. Калкулаторът не определя договорна цена.</p></section>{feature("Оферта","От квадратни метри към точни количества","/edition/M4.webp","В две жилища с еднаква площ може да има различен брой бани, отвори и стени за подготовка. Затова цената на квадратен метър служи за първоначално планиране.","В количествено-стойностната сметка виждате дейност, мерна единица, количество и цена. Сравнете и кои доставки остават за вас.","blog/sravnenie-na-oferti","Как да сравните офертите")}<FAQ/></>)
  page("portfolio","Интериори","Интериори на апартаменти и къщи","Осем жилища от 56 до 310 м² с интерактивен план, 3D разходка и примерен бюджет. Вижте как разпределението променя ежедневието.",<><Interiors all/><Visit/></>)
  add("dnevna","Дневна с камина и трапезария · 54 м²","3D разрез на дневна с план на мебелите, инсталациите и осветлението.",<Lounge/>)
