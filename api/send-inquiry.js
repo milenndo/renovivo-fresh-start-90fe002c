@@ -5,10 +5,24 @@ const recipient='office@renovivo.bg';
 const sitekey=()=>process.env.HCAPTCHA_SITE_KEY?.trim()||'f0f49628-5bd2-4a88-853e-db5a9758c6f2';
 const clean=x=>typeof x==='string'?x.trim():'';
 const emailOk=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+let legacyCache,legacyExpires=0,legacyProbe;
+async function legacyStatus(){
+ if(Date.now()<legacyExpires&&legacyCache)return legacyCache;
+ if(legacyProbe)return legacyProbe;
+ const base='https://dvshtyyyvjxoydoxmebr.supabase.co/functions/v1/';
+ const check=async route=>{try{
+  const r=await fetch(base+route,{method:'OPTIONS',headers:{Origin:'https://www.renovivo.bg','Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'apikey,authorization,content-type'},signal:AbortSignal.timeout(1800),redirect:'manual'});
+  const origin=r.headers.get('access-control-allow-origin');
+  return r.ok&&(origin==='*'||origin==='https://www.renovivo.bg');
+ }catch{return false}};
+ legacyProbe=Promise.all([check('send-inspection-email'),check('send-contact-email')]).then(([inspection,contact])=>{legacyCache={inspection,contact};legacyExpires=Date.now()+15000;return legacyCache}).finally(()=>{legacyProbe=undefined});
+ return legacyProbe;
+}
+
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  const ready=!!(process.env.RESEND_API_KEY?.trim()&&process.env.RESEND_FROM_EMAIL?.trim()&&process.env.HCAPTCHA_SECRET?.trim());
- if(req.method==='GET')return res.status(200).json({ready,sitekey:ready?sitekey():undefined});
+ if(req.method==='GET')return res.status(200).json(ready?{ready,sitekey:sitekey()}:{ready,legacy:await legacyStatus()});
  if(req.method!=='POST')return res.status(405).json({error:'METHOD'});
  if(!origins.has(req.headers.origin))return res.status(403).json({error:'ORIGIN'});
  if(!ready)return res.status(503).json({error:'MAIL_NOT_CONFIGURED'});
