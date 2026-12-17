@@ -1,4 +1,5 @@
 import {HCAPTCHA_SITE_KEY} from '../src/lib/captcha'
+import { getDeliveryConfig, submitInquiry } from './inquiry-delivery'
 const $=s=>document.querySelector(s)
 const form=$('#request'),send=$('#send'),status=$('#status'),draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
 const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
@@ -7,7 +8,8 @@ const service=new Map([['design','Интересувам се от интери�
 if(service)form.elements.plan.value=service+([56,78,96,126,148,185,240,310].includes(Number(q.get('ref')))?'Харесах интериора на жилището от '+Number(q.get('ref'))+' м². ':'')
 const endpoint=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-const enabled=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)&&endpoint&&key
+const production=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)
+let config={direct:false,sitekey:HCAPTCHA_SITE_KEY},enabled=false
 let token='',busy=false,widget,completed=false,resetting=false
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 const fields=['person','reply','place','plan'].map(n=>form.elements[n])
@@ -35,10 +37,14 @@ function expire(message){
  if(!busy&&!completed&&!resetting)show(message,'error')
 }
 function unavailable(){expire('Проверката е недостъпна. Подгответе имейл или се обадете по телефона.')}
-if(enabled){
+async function initialize(){
+ if(!production){send.hidden=true;show('Използвайте имейл или телефон за оглед.');return}
+ show('Проверяваме услугата за изпращане…')
+ config=await getDeliveryConfig(HCAPTCHA_SITE_KEY);enabled=config.direct||Boolean(endpoint&&key)
+ if(enabled){
  show('Потвърдете проверката за изпращане или подгответе имейл.')
  window.startInquiry=()=>{
-  widget=window.hcaptcha.render('captcha',{sitekey:HCAPTCHA_SITE_KEY,size:'compact',
+  widget=window.hcaptcha.render('captcha',{sitekey:config.sitekey,size:'compact',
     callback:value=>{token=value;send.disabled=busy||completed;if(!busy&&!completed&&!resetting)show('Проверката е успешна. Натиснете „Изпратете запитване“.')},
     'expired-callback':()=>expire('Повторете проверката преди изпращане.'),'error-callback':unavailable})
  }
@@ -46,7 +52,8 @@ if(enabled){
  script.src='https://js.hcaptcha.com/1/api.js?render=explicit&hl=bg&onload=startInquiry'
  script.onerror=unavailable
  document.head.append(script)
-}else{send.hidden=true;status.textContent='Използвайте имейл или телефон за оглед.'}
+}else{send.hidden=true;show('Използвайте имейл или телефон за оглед.')}
+}
 form.onsubmit=async e=>{
  e.preventDefault()
  if(busy||completed)return
@@ -61,18 +68,18 @@ form.onsubmit=async e=>{
  fields.forEach(f=>f.readOnly=true)
  show('Изпращаме запитването…')
  try{
-  const result=await fetch(endpoint+'/functions/v1/'+route,{method:'POST',signal:AbortSignal.timeout(18000),
-    headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},
-    body:JSON.stringify({...payload,captcha_token:token})})
+  const result=await submitInquiry(config,{source:'contact',name,phone:byEmail?'':reply,email:byEmail?reply:'',message:'Оглед в '+place+'\n'+plan,consent:true,captcha_token:token},{url:endpoint+'/functions/v1/'+route,headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:{...payload,captcha_token:token}})
   const response=await result.json()
   if(!result.ok||response.success!==true){const error=new Error('Unconfirmed');error.httpStatus=result.status;throw error}
   completed=true
   if(response.emailSent===true){fields.forEach(f=>f.value='');show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo. Благодарим ви!','success',true)}else{prepare(data);show('Получихме отговор от системата, но изпращането на известие по имейл не е потвърдено. Изпратете копие по имейл или се обадете.','error',true)}
  }catch(error){
-  completed=true;prepare(data);show('Не получихме потвърждение от сървъра.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Изпратете текста от своята поща или се обадете.','error',true)
+  completed=true;prepare(data);show('Не получихме потвърждение за изпращането.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Изпратете текста от своята поща или се обадете.','error',true)
  }finally{
   busy=false;token='';$('#email').disabled=false
   fields.forEach(f=>f.readOnly=false)
   send.disabled=true;resetting=true;try{if(widget!==undefined)window.hcaptcha?.reset(widget)}catch{}finally{resetting=false}
  }
 }
+
+initialize()
