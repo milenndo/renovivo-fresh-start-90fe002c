@@ -8,7 +8,7 @@ export function Cover(){
  <div><div className="tag">Интериорен дизайн и цялостни ремонти в София</div>
  <h1>Проектираме.<br/>Изграждаме.<br/><em>Предаваме до ключ.</em></h1>
  <p>Един екип за проекта и ремонта. Виждате дома си в 3D преди началото и следите бюджета и работата до последния монтаж.</p>
- <div className="rv-links"><a className="button" href="/model?home=01">Разгледайте в 3D <Up/></a><a href="/contact">Обсъдете проект</a></div></div>
+ <div className="rv-links"><a className="button" href="/konsultacia">Безплатна ориентировъчна оферта <Up/></a><a href="/model?home=01">Разгледайте в 3D <Up/></a></div><p style={{fontSize:"14px",margin:"14px 0 0",maxWidth:"48ch"}}>Разберете какво да предвидите за ремонта до 48 часа. Без ангажимент да работите с нас.</p></div>
  <aside><a href="#build">↓ &nbsp; Етапи на ремонта</a><a href="/dnevna">Дневна 54 м² · 3D визуализация <Up/></a></aside></section>
 }
 const steps=[
