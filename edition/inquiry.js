@@ -9,7 +9,7 @@ if(service)form.elements.plan.value=service+([56,78,96,126,148,185,240,310].incl
 const endpoint=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const production=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)
-let config={direct:false,sitekey:HCAPTCHA_SITE_KEY},enabled=false
+let config={direct:false,sitekey:HCAPTCHA_SITE_KEY,legacy:{}},enabled=false
 let token='',busy=false,widget,completed=false,resetting=false
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 const fields=['person','reply','place','plan'].map(n=>form.elements[n])
@@ -26,7 +26,7 @@ function prepare({name,reply,place,plan}){
  $('#draft a').href='mailto:office@renovivo.bg?subject='+encodeURIComponent('Оглед за цялостен ремонт')+'&body='+encodeURIComponent(body.value)
  draft.hidden=false;body.focus()
 }
-form.oninput=e=>{if(busy||resetting||!fields.includes(e.target))return;completed=false;fields.forEach(f=>f.setCustomValidity(''));draft.hidden=true;notice.textContent='';show(token?'Проверката е успешна. Натиснете „Изпратете запитване“.':'Потвърдете проверката за сигурност.');send.disabled=!enabled||!token}
+form.oninput=e=>{if(busy||resetting||!fields.includes(e.target))return;completed=false;fields.forEach(f=>f.setCustomValidity(''));draft.hidden=true;notice.textContent='';if(enabled)show(token?'Проверката е успешна. Натиснете „Изпратете запитване“.':'Потвърдете проверката за сигурност.');send.disabled=!enabled||!token}
 $('#email').onclick=()=>{const data=values();if(data)prepare(data)}
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(body.value);notice.textContent='Текстът е копиран.'}
@@ -40,7 +40,7 @@ function unavailable(){expire('Проверката е недостъпна. П�
 async function initialize(){
  if(!production){send.hidden=true;show('Използвайте имейл или телефон за оглед.');return}
  show('Проверяваме услугата за изпращане…')
- config=await getDeliveryConfig(HCAPTCHA_SITE_KEY);enabled=config.direct||Boolean(endpoint&&key)
+ config=await getDeliveryConfig(HCAPTCHA_SITE_KEY);enabled=config.direct||Boolean(endpoint&&key&&(config.legacy.inspection||config.legacy.contact))
  if(enabled){
  show('Потвърдете проверката за изпращане или подгответе имейл.')
  window.startInquiry=()=>{
@@ -52,7 +52,7 @@ async function initialize(){
  script.src='https://js.hcaptcha.com/1/api.js?render=explicit&hl=bg&onload=startInquiry'
  script.onerror=unavailable
  document.head.append(script)
-}else{send.hidden=true;show('Използвайте имейл или телефон за оглед.')}
+}else{send.hidden=true;show('Временно автоматичното изпращане е недостъпно. Свържете се директно на +359 89 371 29 19 или office@renovivo.bg.','error')}
 }
 form.onsubmit=async e=>{
  e.preventDefault()
@@ -62,6 +62,7 @@ form.onsubmit=async e=>{
  if(!data)return
  const {name,reply,place,plan}=data
  const byEmail=email.test(reply)
+ if(!config.direct&&!(byEmail?config.legacy.contact:config.legacy.inspection)){prepare(data);show('Автоматичното изпращане по този канал е временно недостъпно. Използвайте подготвения имейл или се обадете.','error',true);return}
  const route=byEmail?'send-contact-email':'send-inspection-email'
  const payload=byEmail?{name,email:reply,message:'Оглед в '+place+'\n'+plan}:{client_name:name,client_phone:reply,address:place,project_type:'Цялостен ремонт',notes:plan}
  busy=true;send.disabled=true;draft.hidden=true;$('#email').disabled=true
