@@ -1,12 +1,14 @@
 import { HCAPTCHA_SITE_KEY } from '../src/lib/captcha'
+import { getDeliveryConfig, submitInquiry } from './inquiry-delivery'
 const $=id=>document.getElementById(id)
 const form=$('offer-form'), send=$('offer-submit'), fallback=$('offer-fallback'), status=$('offer-result'), draft=$('offer-draft'), message=$('offer-message'), mail=$('offer-mail'), copyStatus=$('offer-copy-status')
 const endpoint=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-const enabled=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)&&Boolean(endpoint&&key)
+const production=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)
+let config={direct:false,sitekey:HCAPTCHA_SITE_KEY},enabled=false
 let token='', widget, busy=false, completed=false, resetting=false
 const editable=new Set(['name','phone','email','description','consent'])
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
-function refreshLabel(){send.textContent=busy?'Изпращаме…':completed?'Заявката е обработена':'Изпратете запитването'}
+function refreshLabel(){send.textContent=busy?'Изпращаме…':completed?(status.dataset.state==='success'?'Запитването е изпратено':'Изпращането не е потвърдено'):'Изпратете запитването'}
 function refresh(){send.disabled=!(enabled&&token&&!busy&&!completed);fallback.disabled=busy;refreshLabel()}
 function check(){
  const name=form.elements.name, phone=form.elements.phone, p=phone.value.trim()
@@ -37,7 +39,7 @@ form.addEventListener('submit',async e=>{
  busy=true;draft.hidden=true;refresh();controls.forEach(el=>el.disabled=true)
  show('Изпращаме запитването…')
  try{
-  const response=await fetch(endpoint+'/functions/v1/send-inspection-email',{method:'POST',signal:AbortSignal.timeout(18000),headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({...data,captcha_token:token})})
+  const response=await submitInquiry(config,{source:'consultation',name:data.client_name,phone:data.client_phone,email:data.client_email,message:data.notes,consent:true,captcha_token:token},{url:endpoint+'/functions/v1/send-inspection-email',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:{...data,captcha_token:token}})
   const result=await response.json()
   if(!response.ok||result.success!==true){const error=new Error('Unconfirmed');error.httpStatus=response.status;throw error}
   completed=true
@@ -47,15 +49,21 @@ form.addEventListener('submit',async e=>{
    prepare(data);show('Запитването е прието, но изпращането на известие по имейл не е потвърдено. Можете да изпратите копие по имейл или да се обадите.','error',true)
   }
  }catch(error){
-  completed=true;prepare(data);show('Не получихме потвърждение от сървъра.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Използвайте резервния имейл или се обадете.','error',true)
+  completed=true;prepare(data);show('Не получихме потвърждение за изпращането.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Използвайте резервния имейл или се обадете.','error',true)
  }finally{
   busy=false;token='';controls.forEach(el=>el.disabled=false);refresh()
   resetting=true;try{if(widget!==undefined)window.hcaptcha?.reset(widget)}catch{}finally{resetting=false}
  }
 })
 refresh()
-if(enabled){
+async function initialize(){
+ if(!production){unavailable();return}
+ show('Проверяваме услугата за изпращане…')
+ config=await getDeliveryConfig(HCAPTCHA_SITE_KEY);enabled=config.direct||Boolean(endpoint&&key);refresh()
+ if(enabled){
  show('Потвърдете проверката за сигурност, за да изпратите запитването.')
- window.startOfferInquiry=()=>{try{widget=window.hcaptcha.render('offer-captcha',{sitekey:HCAPTCHA_SITE_KEY,size:'compact',callback:value=>{token=value;refresh();if(!busy&&!completed&&!resetting){show('Проверката е успешна. Натиснете „Изпратете запитването“.');fallback.hidden=true}},'expired-callback':()=>expire('Повторете проверката преди изпращане.'),'error-callback':unavailable})}catch{unavailable()}}
+ window.startOfferInquiry=()=>{try{widget=window.hcaptcha.render('offer-captcha',{sitekey:config.sitekey,size:'compact',callback:value=>{token=value;refresh();if(!busy&&!completed&&!resetting){show('Проверката е успешна. Натиснете „Изпратете запитването“.');fallback.hidden=true}},'expired-callback':()=>expire('Повторете проверката преди изпращане.'),'error-callback':unavailable})}catch{unavailable()}}
  const script=document.createElement('script');script.src='https://js.hcaptcha.com/1/api.js?render=explicit&hl=bg&onload=startOfferInquiry';script.onerror=unavailable;document.head.append(script)
 }else{unavailable()}
+}
+initialize()
