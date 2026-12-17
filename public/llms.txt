@@ -2,7 +2,7 @@
 
 > Интериорен дизайн, 3D проектиране, цялостни ремонти на апартаменти и къщи и довършителни работи до ключ в София и околностите. Оферта след оглед, организация на работата и проследяване в Metra.
 
-## Проектиране и визуализация
+## Интериорно проектиране
 
 - [Интерактивен модел на жилището](https://www.renovivo.bg/model)
 - [Виртуална разходка](https://www.renovivo.bg/razhodka)
@@ -17,10 +17,11 @@
 - [Основен ремонт на апартамент](https://www.renovivo.bg/services/apartment-renovation)
 - [Цялостен ремонт на къща](https://www.renovivo.bg/services/house-renovation)
 - [Довършване на ново жилище](https://www.renovivo.bg/services/finishing-works)
+- [Специализирани декоративни покрития](https://www.renovivo.bg/services/specialized-coatings)
 - [Ремонт на баня](https://www.renovivo.bg/services/bathroom)
 - [Цени и калкулатор](https://www.renovivo.bg/budget) — ориентировъчни стойности за труд и материали без ДДС.
 - [Досие на ремонта в Metra](https://www.renovivo.bg/metra)
-- [Интериорни концепции](https://www.renovivo.bg/portfolio) — илюстрации на проектни идеи.
+- [Интериорни концепции](https://www.renovivo.bg/portfolio) — авторски проектни концепции, не реализирани обекти.
 - [Практични статии](https://www.renovivo.bg/blog)
 - [Заявка за оглед](https://www.renovivo.bg/contact) — +359 89 371 29 19, office@renovivo.bg
 - [Карта на сайта](https://www.renovivo.bg/sitemap.xml)
