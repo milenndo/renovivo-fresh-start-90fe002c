@@ -362,3 +362,6 @@ body:has(dialog[open]){overflow:hidden}
  .walkframe:has(iframe){height:80dvh}
  .portal .screen span{font-family:Arial,sans-serif}
 }
+
+/* Specialized services — scoped additions */
+.ril-coatings{padding-block:clamp(36px,6vw,88px)}.ril-coating-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:24px}.ril-coating-card{border:1px solid #d5cfc4;padding:22px;display:grid;gap:12px;align-content:start}.ril-coating-card h3{margin:0}.ril-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ril-sample{height:62px;border:1px solid #aaa49b;display:block}.ril-sample-note{font-size:.82rem;color:inherit;opacity:.8}.ril-coating-detail{display:grid;gap:24px}.ril-coating-detail h3{margin:0 0 8px}.ril-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}.ril-levels article{border:1px solid #d5cfc4;padding:20px}.ril-coating-card a,.ril-coating-detail a{color:inherit;text-decoration:underline;text-underline-offset:3px}.ril-coating-card p{margin:0}.ril-coating-detail ol{padding-left:1.4em}
