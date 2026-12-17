@@ -1,14 +1,14 @@
 // Same-origin contact delivery. No customer data is sent until the server-side
-// CAPTCHA and the mail provider have both confirmed success.
+// CAPTCHA has passed. Success requires acceptance by the mail provider.
 const origins=new Set(['https://renovivo.bg','https://www.renovivo.bg']);
 const recipient='office@renovivo.bg';
-const sitekey='f0f49628-5bd2-4a88-853e-db5a9758c6f2';
+const sitekey=()=>process.env.HCAPTCHA_SITE_KEY?.trim()||'f0f49628-5bd2-4a88-853e-db5a9758c6f2';
 const clean=x=>typeof x==='string'?x.trim():'';
 const emailOk=x=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
  const ready=!!(process.env.RESEND_API_KEY?.trim()&&process.env.RESEND_FROM_EMAIL?.trim()&&process.env.HCAPTCHA_SECRET?.trim());
- if(req.method==='GET')return res.status(200).json({ready});
+ if(req.method==='GET')return res.status(200).json({ready,sitekey:ready?sitekey():undefined});
  if(req.method!=='POST')return res.status(405).json({error:'METHOD'});
  if(!origins.has(req.headers.origin))return res.status(403).json({error:'ORIGIN'});
  if(!ready)return res.status(503).json({error:'MAIL_NOT_CONFIGURED'});
@@ -21,7 +21,7 @@ export default async function handler(req,res){
  const name=clean(data.name),phone=clean(data.phone),email=clean(data.email),message=clean(data.message),token=clean(data.captcha_token),source=clean(data.source);
  if(!['consultation','contact'].includes(source)||name.length<2||name.length>100||phone.length>35||email.length>150||(!phone&&!email)||(phone&&!(/^\+?[\d ().-]+$/.test(phone)&&/^\d{7,15}$/.test(phone.replace(/\D/g,''))))||(email&&!emailOk(email))||message.length<1||message.length>1000||!token||token.length>8000||data.consent!==true)return res.status(400).json({error:'INVALID_DATA'});
  try{
-  const verified=await fetch('https://api.hcaptcha.com/siteverify',{method:'POST',body:new URLSearchParams({secret:process.env.HCAPTCHA_SECRET.trim(),response:token,sitekey}),signal:AbortSignal.timeout(6000)});
+  const verified=await fetch('https://api.hcaptcha.com/siteverify',{method:'POST',body:new URLSearchParams({secret:process.env.HCAPTCHA_SECRET.trim(),response:token,sitekey:sitekey()}),signal:AbortSignal.timeout(6000)});
   const captcha=await verified.json();
   if(!verified.ok||captcha.success!==true||!['renovivo.bg','www.renovivo.bg'].includes(captcha.hostname))return res.status(422).json({error:'CAPTCHA'});
  }catch{return res.status(502).json({error:'CAPTCHA_UNAVAILABLE'})}
