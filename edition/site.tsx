@@ -49,7 +49,7 @@ function photo(src:string,alt:string,cls=""){
 }
 function Header({path}:{path:string}){
  return <><a href="#main" className="skip">Към съдържанието</a><header>{logo}
- <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
+ <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a href="/konsultacia">Безплатна оферта</a><a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
  {more("contact","Заявете оглед","outline")}
  <button className="mobile menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span/><span/></button></header></>
 }
