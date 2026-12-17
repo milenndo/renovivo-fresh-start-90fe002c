@@ -9,6 +9,8 @@
     {"source":"/(auth|admin|_app.html|.lovable/oauth/consent)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}
   ],
   "rewrites": [
+    {"source":"/bezplatna-oferta","destination":"/konsultacia/index.html"},
+    {"source":"/konsultacia","destination":"/konsultacia/index.html"},
     {"source":"/admin","destination":"/_app.html"},
     {"source":"/auth","destination":"/_app.html"},
     {"source":"/.lovable/oauth/consent","destination":"/_app.html"},
