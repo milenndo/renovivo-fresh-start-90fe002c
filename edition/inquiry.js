@@ -8,7 +8,8 @@ if(service)form.elements.plan.value=service+([56,78,96,126,148,185,240,310].incl
 const endpoint=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const enabled=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)&&endpoint&&key
-let token='',busy=false,widget
+let token='',busy=false,widget,completed=false,resetting=false
+function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 const fields=['person','reply','place','plan'].map(n=>form.elements[n])
 const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function values(){
@@ -23,7 +24,7 @@ function prepare({name,reply,place,plan}){
  $('#draft a').href='mailto:office@renovivo.bg?subject='+encodeURIComponent('Оглед за цялостен ремонт')+'&body='+encodeURIComponent(body.value)
  draft.hidden=false;body.focus()
 }
-form.oninput=()=>{fields.forEach(f=>f.setCustomValidity(''));draft.hidden=true;notice.textContent='';if(!busy&&token)status.textContent=''}
+form.oninput=e=>{if(busy||resetting||!fields.includes(e.target))return;completed=false;fields.forEach(f=>f.setCustomValidity(''));draft.hidden=true;notice.textContent='';show(token?'Проверката е успешна. Натиснете „Изпратете запитване“.':'Потвърдете проверката за сигурност.');send.disabled=!enabled||!token}
 $('#email').onclick=()=>{const data=values();if(data)prepare(data)}
 $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(body.value);notice.textContent='Текстът е копиран.'}
@@ -31,14 +32,14 @@ $('#copy').onclick=async()=>{
 }
 function expire(message){
  token='';send.disabled=true
- if(!busy)status.textContent=message
+ if(!busy&&!completed&&!resetting)show(message,'error')
 }
 function unavailable(){expire('Проверката е недостъпна. Подгответе имейл или се обадете по телефона.')}
 if(enabled){
- status.textContent='Потвърдете проверката за изпращане или подгответе имейл.'
+ show('Потвърдете проверката за изпращане или подгответе имейл.')
  window.startInquiry=()=>{
   widget=window.hcaptcha.render('captcha',{sitekey:HCAPTCHA_SITE_KEY,size:'compact',
-    callback:value=>{token=value;send.disabled=busy;status.textContent=''},
+    callback:value=>{token=value;send.disabled=busy||completed;if(!busy&&!completed&&!resetting)show('Проверката е успешна. Натиснете „Изпратете запитване“.')},
     'expired-callback':()=>expire('Повторете проверката преди изпращане.'),'error-callback':unavailable})
  }
  const script=document.createElement('script')
@@ -48,7 +49,8 @@ if(enabled){
 }else{send.hidden=true;status.textContent='Използвайте имейл или телефон за оглед.'}
 form.onsubmit=async e=>{
  e.preventDefault()
- if(!enabled||!token||busy)return
+ if(busy||completed)return
+ if(!enabled||!token){show('Първо потвърдете проверката за сигурност.','error',true);return}
  const data=values()
  if(!data)return
  const {name,reply,place,plan}=data
@@ -57,20 +59,20 @@ form.onsubmit=async e=>{
  const payload=byEmail?{name,email:reply,message:'Оглед в '+place+'\n'+plan}:{client_name:name,client_phone:reply,address:place,project_type:'Цялостен ремонт',notes:plan}
  busy=true;send.disabled=true;draft.hidden=true;$('#email').disabled=true
  fields.forEach(f=>f.readOnly=true)
- status.textContent='Изпращаме запитването…'
+ show('Изпращаме запитването…')
  try{
   const result=await fetch(endpoint+'/functions/v1/'+route,{method:'POST',signal:AbortSignal.timeout(18000),
     headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},
     body:JSON.stringify({...payload,captcha_token:token})})
-  if(!result.ok||!(await result.json()).success)throw Error('Unconfirmed')
-  fields.forEach(f=>f.value='')
-  status.textContent='Запитването ви е записано. Благодарим ви!'
- }catch{
-  status.textContent='Не получихме потвърждение. Можете да изпратите текста от своята поща или да се обадите.'
-  prepare(data)
+  const response=await result.json()
+  if(!result.ok||response.success!==true){const error=new Error('Unconfirmed');error.httpStatus=result.status;throw error}
+  completed=true
+  if(response.emailSent===true){fields.forEach(f=>f.value='');show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo. Благодарим ви!','success',true)}else{prepare(data);show('Получихме отговор от системата, но изпращането на известие по имейл не е потвърдено. Изпратете копие по имейл или се обадете.','error',true)}
+ }catch(error){
+  completed=true;prepare(data);show('Не получихме потвърждение от сървъра.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Изпратете текста от своята поща или се обадете.','error',true)
  }finally{
   busy=false;token='';$('#email').disabled=false
   fields.forEach(f=>f.readOnly=false)
-  window.hcaptcha?.reset(widget)
+  send.disabled=true;resetting=true;try{if(widget!==undefined)window.hcaptcha?.reset(widget)}catch{}finally{resetting=false}
  }
 }
