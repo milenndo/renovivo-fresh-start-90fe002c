@@ -67,6 +67,7 @@ function publication(buildEnv: Record<string,string>): Plugin {
           fs.writeFileSync(path.join(folder,"index.html"),html);
           entries.push("  <url><loc>"+canonical+"</loc></url>");
         }
+        entries.push("  <url><loc>"+SITE_URL+"/konsultacia</loc></url>");
         fs.writeFileSync("dist/sitemap.xml",['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...entries,'</urlset>',''].join("\n"));
         fs.writeFileSync("dist/404.html",'<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Страницата липсва | Renovivo</title><link rel="stylesheet" href="/edition/site.css"><main class="head"><h1>Страницата липсва</h1><p><a href="/">Начало</a> · <a href="/services">Услуги</a> · <a href="/contact">Контакти</a></p></main></html>');
         console.log("Generated "+pages.size+" pages");
