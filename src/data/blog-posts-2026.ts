@@ -61,7 +61,7 @@ export const renovationPosts2026 = articles.map((post, index) => ({
   created_at: `2026-11-12T08:0${4 - index}:00+02:00`,
   updated_at: '2026-11-12T09:00:00+02:00',
   is_published: true,
-  image_caption: 'Илюстративно изображение, генерирано с AI. Не представя конкретен изпълнен обект.',
+  image_caption: 'Проектен пример, генериран с AI. Не представя конкретен изпълнен обект.',
 }));
 
 export const findRenovationPost = (slug?: string) => renovationPosts2026.find(post => post.slug === slug);
