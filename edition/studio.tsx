@@ -24,14 +24,14 @@ export function Studio({full=false}){
  ] as const
  return <section className="studio"><div className="concept">
  <div className="pinphoto"><img src="/studio/56-0.webp" width="768" height="512" loading="lazy" alt="Дневна с кухненска линия и пейка до прозореца"/>
- {points.map(([label,,,x,y],i)=><button type="button" aria-label={label} key={label} data-pin={i} style={{left:x+"%",top:y+"%"}} aria-pressed={i===0}>{i+1}</button>)}<small>3D визуализация</small></div>
+ {points.map(([label,,,x,y],i)=><button type="button" aria-label={label} key={label} data-pin={i} style={{left:x+"%",top:y+"%"}} aria-pressed={i===0}>{i+1}</button>)}<small>Проектна концепция</small></div>
  <div><span className="tag">Интериорно проектиране</span><h2>От идеята <em>до чертежа.</em></h2>
  <p>Проектираме целия интериор и планираме ремонта по него. Изберете точка в дневната, за да видите как едно решение променя работата на обекта.</p>
  <div className="decisions">{points.map(([label,title,text],i)=><details key={label} open={i===0} data-decision={i}><summary><small>0{i+1}</small>{label}</summary><p><strong>{title}</strong> {text}</p></details>)}</div>
  <a className="more" href={full?"/portfolio/apartment-56":"/services/interior-design"}>{full?"Вижте целия апартамент":"Какво включва проектът"} ↗︎</a></div>
  </div>{full&&<div className="deliverables">{[
  ["01","Заснемане и задание","Уточняваме как живеете, какво запазвате и с какъв бюджет разполагате. Нанасяме размерите, отворите и съществуващите изводи в план."],
- ["02","Интериорен проект","Сравняваме варианти на разпределението. Разработваме избрания вариант с мебели, материали, цветове, осветление и визуализации по помещения."],
+ ["02","Интериорен проект","Сравняваме варианти на разпределението. Разработваме избрания вариант с мебели, материали, цветове, осветление и детайли по помещения."],
  ["03","Работни чертежи","Съгласуваме стените и таваните с плановете за осветление, ключове, контакти и ВиК изводи. Уточняваме разгъвките на баните и детайлите на мебелите."],
  ["04","Сметка и изпълнение","Описваме количества, труд, материали и доставки. Подреждаме етапите и проверките в график. В Metra виждате какво се изпълнява и кои решения чакат вас."]
  ].map(([n,title,desc])=><div key={n}><small>{n}</small><h3>{title}</h3><p>{desc}</p></div>)}</div>}</section>
@@ -39,9 +39,9 @@ export function Studio({full=false}){
 export function Visit({full=false}){
  if(full)return <section className="walkpage">
  <div className="walkframe"><img src="/studio/model.webp" width="1250" height="840" alt="Общ модел на жилището с обозначени помещения"/><button className="button" data-loadwalk="">Отворете 3D модела ↗︎</button></div>
- <div className="walknote"><small>Отделен демонстрационен модел · 3D визуализация</small><p>Изберете стая от модела или включете „Обиколка“. В режим „Свободно“ плъзнете за оглед и докоснете пода за придвижване. На компютър можете да използвате стрелките.</p><a className="more" href="/services/interior-design">Интериорен проект ↗︎</a></div></section>
+ <div className="walknote"><small>Отделен демонстрационен модел</small><p>Изберете стая от модела или включете „Обиколка“. В режим „Свободно“ плъзнете за оглед и докоснете пода за придвижване. На компютър можете да използвате стрелките.</p><a className="more" href="/services/interior-design">Интериорен проект ↗︎</a></div></section>
  return <section className="visittease"><div><span className="tag">Виртуална разходка</span><h2>Минете през <em>стаите.</em></h2><p>Застанете на входа. Вижте какво се открива към дневната и как се стига до кухнята. В триизмерния модел можем да обсъдим проходите и мебелите още преди ремонта.</p><a href="/razhodka" className="button">Започнете разходката ↗︎</a></div>
- <a href="/razhodka" aria-label="Разгледайте триизмерното жилище"><img width="1250" height="840" src="/studio/model.webp" loading="lazy" alt="Модел на апартамент с две спални"/><small>3D визуализация · отделен пример</small></a></section>
+ <a href="/razhodka" aria-label="Разгледайте триизмерното жилище"><img width="1250" height="840" src="/studio/model.webp" loading="lazy" alt="Модел на апартамент с две спални"/><small>Демонстрационен модел</small></a></section>
 }
 export function Portal({full=false}){
  const tabs=[
