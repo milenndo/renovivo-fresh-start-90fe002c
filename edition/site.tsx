@@ -14,9 +14,73 @@ import {Cover,Build,Collection,Offers,Residence} from "./collection"
 import {Coatings,CoatingDetail,isCoating} from "./coatings"
 const projects=existing
 const link=(slug="")=>"/"+slug
-const nav=[["services/interior-design","Проектиране"],["services","Ремонти"],["portfolio","Интериори"],["model","3D разходка"],["metra","Metra"],["budget","Бюджет"]]
-type Post={slug:string,title:string,excerpt:string,content:string,category:string,image_url:string,created_at?:string,updated_at?:string,meta_title?:string|null,meta_description?:string|null}
-const articles:Post[]=[
+const nav=[["services/interior-design","Проектиране"],["services","Ремонти"],["portfolio","Интериори"],["model","3D разходка"],["metra","Metra"],["budget","Бюджет"],["investitori","За инвеститори"]]
+type Post={slug:string,title:string,excerpt:string,content:string,category:string,image_url:string,created_at?:string,updated_at?:string,meta_title?:string|null,meta_description?:string|null,sources?:string[][]}
+const researchArticles:Post[]=[
+  {
+    "slug": "ravninnost-i-finish",
+    "title": "Равна стена не означава само гладка шпакловка",
+    "excerpt": "Геометрията, финишът и осветлението са три отделни решения. Уточнете ги преди подготовката на стената.",
+    "category": "Строителна прецизност",
+    "image_url": "/images/services/drywall-details.webp",
+    "content": "## Гладкостта не е равнинност\nЕдна стена може да е гладка на допир и въпреки това да има отклонения от равнината. Проверката с прав мастар и измерване на просвета оценява геометрията; вертикалността се проверява отделно. Дължината на измервателната база, местата за проверка и допустимите отклонения трябва да са определени предварително.\n## Какво означава Q4\nСтепените Q1–Q4 описват обработката на повърхността на гипсовите плоскости. Q4 включва обработка на цялата повърхност, но сама по себе си не гарантира определена геометрична равнинност или липса на сенки при всякакво осветление. При планирано странично осветление условията за визуална оценка се уточняват още при проектирането.\n## Защо цената е различна\nПовишените изисквания към геометрията и финиша могат да наложат допълнителна подготовка, технологично време и проверки. Затова се описват и остойностяват отделно в офертата. Стандартното изпълнение също трябва да отговаря на договорените технически критерии.",
+    "sources": [],
+    "created_at": "2026-12-19T00:00:00+02:00",
+    "updated_at": "2026-12-19T00:00:00+02:00"
+  },
+  {
+    "slug": "parket-i-granitogres-prehod",
+    "title": "Двата пода се срещат още на чертежа",
+    "excerpt": "Преходът между паркет и гранитогрес започва с височините на слоевете, а не с избора на лайсна.",
+    "category": "Материали и детайли",
+    "image_url": "/edition/oak.webp",
+    "content": "## Нивото е сбор от слоеве\nДебелината на видимото покритие е само част от общата височина. Замазката, подготовката, лепилото или подложката и самата настилка трябва да бъдат разгледани заедно. При затворена врата позицията на прехода може да се съобрази с крилото.\n## Движението на дървото\nПаркетът реагира на условията на средата. Необходимите фуги зависят от продукта, размера на полето и начина на монтаж. Следват се инструкциите на производителя; конструктивните фуги не се премахват само заради външния вид.\n## Избор преди изпълнение\nПреходът, нивата, вратите и необходимите отстояния се съгласуват преди подготовката на пода. Индивидуалните детайли с повишени изисквания се оценяват според сложността и ресурсите.",
+    "sources": [
+      [
+        "Kährs — технически въпроси за настилки",
+        "https://www.kahrs.com/global/b2b/faq/faq-floor"
+      ],
+      [
+        "HARO — полагане чрез лепене",
+        "https://www.haro.com/en/products/parquet/installation/boden-verkleben/"
+      ]
+    ],
+    "created_at": "2026-12-19T00:00:00+02:00",
+    "updated_at": "2026-12-19T00:00:00+02:00"
+  },
+  {
+    "slug": "zvukoizolacia-na-zhilishte",
+    "title": "Тишината не се измерва с почукване по стената",
+    "excerpt": "Коравината на една облицовка и звукоизолацията между две помещения са различни характеристики.",
+    "category": "Акустика",
+    "image_url": "/images/services/drywall-attic.webp",
+    "content": "## Цялата конструкция има значение\nЗвукоизолацията зависи от състава на стената, връзките, преминаванията на инсталации и обходните пътища през съседни конструкции. Масата на една плоскост или звукът при почукване не са достатъчни за оценка.\n## Лаборатория и реален обект\nПоказателят на изпитана система не представлява автоматично постигнат резултат в жилището. При необходимост от доказване на конкретна акустична характеристика се предвижда измерване на място от компетентен специалист.\n## Проектиране според предназначението\nИзискванията за спалня, работно помещение и дневна до общ коридор могат да се различават. Повишената акустична защита се проектира и остойностява според конкретните условия.",
+    "sources": [
+      [
+        "ISO 12354-1 — оценка на акустичните характеристики",
+        "https://www.iso.org/standard/70242.html"
+      ],
+      [
+        "ISO 16283-1 — измервания на място",
+        "https://www.iso.org/standard/55997.html"
+      ]
+    ],
+    "created_at": "2026-12-19T00:00:00+02:00",
+    "updated_at": "2026-12-19T00:00:00+02:00"
+  },
+  {
+    "slug": "kompaktno-zhilishte-sahranenie",
+    "title": "Квадратните метри, които не се виждат",
+    "excerpt": "В малкото жилище маршрутът от входа, съхранението и отварянето на мебелите определят усещането за пространство.",
+    "category": "Интериор и функция",
+    "image_url": "/studio/56-0.webp",
+    "content": "## Започнете от ежедневието\nКъде остават обувките, чантите, прахосмукачката и багажът? Къде преминава човек, когато вратата на шкафа е отворена? Отговорите са по-важни от визуалното запълване на свободните стени.\n## Мебелите организират пространството\nНепрекъсната зона за съхранение може да освободи останалата част от жилището. Това е проектантска възможност, а не универсално правило. Проверяват се проходите, светлината, достъпът за обслужване и инсталациите. Промените по прегради и мокри зони изискват отделна техническа и нормативна проверка.\n## Разгледайте концепцията\nВ колекцията на Renovivo има проектна концепция за апартамент от 56 м². Тя показва един възможен подход към организиране на компактно жилище, а не документиран завършен обект.",
+    "sources": [],
+    "created_at": "2026-12-19T00:00:00+02:00",
+    "updated_at": "2026-12-19T00:00:00+02:00"
+  }
+];
+const articles:Post[]=[...researchArticles,
  {title:"Как да сравните две оферти за ремонт",slug:"sravnenie-na-oferti",image_url:"/images/home/budget.jpg",category:"Бюджет",excerpt:"Еднаквите квадратни метри не означават еднаква работа. Ето как да проверите какво стои зад крайната сума.",content:`## Първо сравнете обхвата
 Отворете двете оферти на една и съща стая. При боядисването например проверете дали са включени защитата на дограмата, отстраняването на старото покритие, поправките по основата и почистването. Празното поле означава въпрос към изпълнителя.
 ## Отделете количеството от единичната цена
@@ -54,7 +118,7 @@ function Header({path}:{path:string}){
  <button className="mobile menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span/><span/></button></header></>
 }
 function Footer({path}:{path:string}){
- return <>{path!=="contact"&&<section className="closing"><div>{tag("Първа среща")}<h2>Разкажете ни за <em>вашия дом.</em></h2></div>{more("contact","Заявете оглед","button")}</section>}
+ return <>{path!=="contact"&&<section className="closing"><div>{tag("Първа среща")}<h2>Площ, план, <em>състояние.</em></h2><p>Опишете имота и целта на ремонта. Оттам започва конкретното задание.</p></div>{more("contact","Заявете оглед","button")}</section>}
  <footer><div>{logo}<p>Интериорно проектиране и цялостни ремонти в София</p></div>
  <div>{phone}{mail}<span>Понеделник – петък<br/>08:00 – 18:00</span></div>
  <div>{nav.map(([u,t])=><a key={u} href={link(u)}>{t}</a>)}</div>
@@ -76,7 +140,7 @@ function FAQ(){
 }
 function Budget(){
  return <section className="split budget" id="estimator"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта и изберете ниво. Сумата включва ориентировъчни разходи за труд и материали, без ДДС.</p>
- <p>След оглед измерваме действителните количества и подготвяме индивидуална оферта по позиции.</p></div>
+ <p>След оглед измерваме действителните количества и подготвяме индивидуална оферта по позиции.</p><p>Обхватът и нивото на прецизност са различни характеристики. Повишените изисквания за равнинност, акустика и индивидуални детайли се уточняват и остойностяват отделно.</p></div>
  <div className="calc"><label htmlFor="area">Площ на жилището в м²</label><input id="area" type="number" inputMode="decimal" min="1" max="100000" step="any" defaultValue="80" required/>
  <fieldset><legend>Ниво на изпълнение</legend>{[["База","100–300 €/м²"],["До ключ","301–500 €/м²"],["Премиум","от 500 €/м²"]].map(([label,price],i)=><label key={label}><input type="radio" name="level" value={i} defaultChecked={i===1}/>{label}<span>{price}</span></label>)}</fieldset>
  <p id="levelHint">За цялостно изпълнение до готови за ползване помещения.</p>
@@ -115,7 +179,7 @@ function Wall(){
  </div></section>
 }
 function Home({posts}:{posts:Post[]}){
- return <><Cover/><Build/><Offers/><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
+ return <><Cover/><Build/><Offers/><section className="wrap"><div className="heading"><span className="eyebrow">Инвестиционни имоти</span><h2>Ремонт с конкретна <em>цел.</em></h2><p>Собствен дом, последваща продажба или отдаване под наем — различни задачи, различни решения за разпределение, материали и бюджет.</p>{more("investitori","Подход към инвестиционния имот","button")}</div></section><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
 }
 function Lounge(){
  const scenes=[
@@ -188,7 +252,7 @@ function feature(k:string,title:string,src:string,a:string,b:string,url:string,c
  return <section className="split feature">{photo(src,title,"portrait")}<div>{tag(k)}<h2>{title}</h2><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
 }
 export function renderEdition(cms:Post[]=[]){
- const posts=[...cms.filter(item=>!articles.some(a=>a.slug===item.slug)),...articles]
+ const posts=[...researchArticles,...cms.filter(item=>!articles.some(a=>a.slug===item.slug)),...articles.filter(a=>!researchArticles.some(r=>r.slug===a.slug))]
  const pages=new Map<string,string>()
  const add=(slug:string,title:string,desc:string,content:ReactNode)=>{
   const post=posts.find(p=>slug==="blog/"+p.slug)
@@ -222,8 +286,9 @@ export function renderEdition(cms:Post[]=[]){
  page("services/specialized-coatings","Услуги","Специализирани декоративни покрития","Микроцимент, терацо, каменен килим, смолни подове и декоративни мазилки. Сравнете приложенията, предимствата и ограниченията преди избор.",<Coatings/>)
  page("razhodka","Виртуална разходка","Разгледайте жилището в 3D","Изберете помещение, поемете по готов маршрут или се движете свободно между стаите.",<><Visit full/><div className="wrap rv-links"><a className="button" href="/model">Осем жилища в 3D ↗</a><a className="more" href="/dnevna">Дневна 54 м² · Вижте етапите ↗</a></div></>)
  chapters.forEach(([id,t,s,d,a,b],i)=>id==="interior-design"?page("services/"+id,"Проектиране",t,d,<><Studio full/><Visit/><Interiors/><Portal/></>):isCoating(id)?page("services/"+id,"Специализирани покрития",t,d,<CoatingDetail id={id}/>):page("services/"+id,"Част от ремонта",t,d,<>{feature("На огледа","Какво уточняваме",s,a,b,"services","Всички етапи")}<Details id={id}/><section className="wrap next">{more("services/"+chapters[(i+1)%chapters.length][0], "Следва · "+chapters[(i+1)%chapters.length][1])}</section></>))
- page("blog","Журнал","Съвети за ремонт на жилище","Практични насоки за огледа, офертата и детайлите, които си струва да проверите на обекта.",<Journal all posts={posts}/>)
- posts.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{photo(post.image_url,post.title)}<div className="prose"><BlogContent content={post.content}/><p>Планирате ремонт в София? Вижте <a href="/services">етапите на изпълнение до ключ</a> и <a href="/budget">изчислете бюджета за вашето жилище</a>.</p>{more("blog","Обратно към журнала")}</div></article>))
+ page("investitori","Инвестиционни имоти","Жилище за продажба или за отдаване","Архитектурни решения, ремонт и управление на изпълнението според предназначението на имота.",<><section className="wrap"><div className="heading"><h2>Две различни <em>задачи.</em></h2></div><div className="prose"><h3>Fix &amp; Flip — подготовка за последваща продажба</h3><p>Оценяваме състоянието, възможностите на разпределението и необходимия обхват. Подбираме решения според целевия купувач, планирания бюджет и срок. Не обещаваме продажна цена или доходност.</p><h3>Buy to Let — подготовка за отдаване под наем</h3><p>Приоритет са функционалността, устойчивите материали, обслужването на инсталациите и разходите за поддръжка. Обзавеждането се съобразява с предполагаемия начин на обитаване.</p><h3>Оценка преди покупката</h3><p>План, снимки, състояние, достъпни документи и инвестиционна цел са основата за предварителна оценка. Скритите дефекти и ограниченията се уточняват при оглед и необходимите проверки. Данъчният режим се проверява със счетоводител преди сделката и авансовите плащания.</p><h3>Една отговорност за договорения резултат</h3><p>Renovivo координира проектантските решения, изпълнението и контрола в рамките на договорения обхват. Нивото на завършеност и критериите за приемане се определят предварително.</p>{more("contact","Заявете оценка на имота","button")}</div></section></>);
+  page("blog","Журнал","Журнал за интериор, строителство и материали","Проектантски решения, технически критерии и практически насоки за жилището.",<Journal all posts={posts}/>)
+ posts.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{photo(post.image_url,post.title)}<div className="prose"><BlogContent content={post.content}/>{post.sources?.length?<section aria-label="Технически източници"><h2>Технически източници</h2><ul>{post.sources.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul></section>:null}<p>Планирате ремонт в София? Вижте <a href="/services">етапите на изпълнение до ключ</a> и <a href="/budget">изчислете бюджета за вашето жилище</a>.</p>{more("blog","Обратно към журнала")}</div></article>))
  add("contact","Заявете оглед в София","Свържете се с Renovivo по телефон или имейл за оглед и оферта за цялостен ремонт.",<Contact/>)
  page("privacy","Данни","Поверителност","Как използваме данните, които ни предоставяте при запитване за ремонт или оглед.",<section className="prose"><h2>Запитвания</h2><p>Renovivo използва името, телефона или имейла, населеното място и описанието на ремонта, за да се свърже с вас и да обсъди оглед и оферта. При изпращане през сайта заявката се записва в Supabase, а Resend обслужва известията по имейл.</p><p>При избор на „Подгответе имейл“ текстът остава в браузъра, докато не го копирате или отворите в приложението си за поща. Изпращането става от вашата поща.</p><h2>Технически услуги</h2><p>Сайтът се обслужва от Vercel. За защита на формата от автоматични заявки използваме hCaptcha, която може да обработва IP адрес и данни за браузъра. Вижте <a href="https://www.hcaptcha.com/privacy">политиката на hCaptcha</a> и <a href="https://www.hcaptcha.com/terms">условията за ползване</a>.</p><p>За въпроси, достъп, поправка или изтриване на изпратена информация пишете на {mail}.</p></section>)
  return pages
