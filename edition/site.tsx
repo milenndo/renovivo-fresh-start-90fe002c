@@ -179,7 +179,13 @@ function Wall(){
  </div></section>
 }
 function Home({posts}:{posts:Post[]}){
- return <><Cover/><Build/><Offers/><section className="wrap"><div className="heading"><div className="tag">Инвестиционни имоти</div><h2>Ремонт с конкретна <em>цел.</em></h2><p>Собствен дом, последваща продажба или отдаване под наем — различни задачи, различни решения за разпределение, материали и бюджет.</p>{more("investitori","Подход към инвестиционния имот","button")}</div></section><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
+ return <><Cover/><Build/><Offers/>
+ <section className="wrap"><div className="heading">
+  <h2>Цялостни ремонти и довършителни работи <em>в София.</em></h2>
+  <p>При <a href="/services/apartment-renovation">основен ремонт на апартамент</a> уточняваме какво запазваме, какво демонтираме и кои инсталации се нуждаят от подмяна.</p>
+  <p>За <a href="/services/finishing-works">довършителни работи в ново строителство</a> сверяваме изпълненото от строителя с вашия проект. В бюджета отделяме нужните корекции от разходите за баня, настилки, боядисване и монтажи.</p>
+  {more("konsultacia","Обсъдете вашето жилище","button")}
+ </div></section><section className="wrap"><div className="heading"><div className="tag">Инвестиционни имоти</div><h2>Ремонт с конкретна <em>цел.</em></h2><p>Собствен дом, последваща продажба или отдаване под наем — различни задачи, различни решения за разпределение, материали и бюджет.</p>{more("investitori","Подход към инвестиционния имот","button")}</div></section><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
 }
 function Lounge(){
  const scenes=[
@@ -218,7 +224,7 @@ function Lounge(){
   <svg viewBox="-5.05 -3.94 10.55 7.24" role="img" aria-label="План на дневната отгоре" />
   <p aria-live="polite"/><small>Идейна схема — не служи за монтаж.</small></article>
  </dialog></div>
- <section className="intro" id="intro">{tag("Renovivo  /  София")}<h2>От първия план<br/><em>до готовия дом.</em></h2><p>Разработваме <a href="/services/interior-design">цялостен интериорен проект</a> с планове и детайли за изпълнение. Поемаме <a href="/services/apartment-renovation">цялостния ремонт на апартаменти</a>, <a href="/services/house-renovation">ремонта на къщи</a> и <a href="/services/finishing-works">довършителните работи в нови жилища</a> в София. Един ръководител съгласува проекта, майсторите и доставките. От <a href="/services/bathroom">ремонта на банята</a> до последния монтаж знаете какво влиза в <a href="/budget">цената за изпълнение до ключ</a>.</p></section>
+ <section className="intro" id="intro">{tag("Renovivo  /  София")}<h2>От първия план<br/><em>до готовия дом.</em></h2><p>Разработваме <a href="/services/interior-design">цялостен интериорен проект</a> с планове и детайли за изпълнение. Поемаме <a href="/services/apartment-renovation">основния ремонт на апартаменти</a>, <a href="/services/house-renovation">ремонта на къщи</a> и <a href="/services/finishing-works">довършването на нови жилища</a> в София. Един ръководител съгласува проекта, майсторите и доставките. От <a href="/services/bathroom">ремонта на банята</a> до последния монтаж знаете какво влиза в <a href="/budget">цената за изпълнение до ключ</a>.</p></section>
  <Visit/></>
 }
 function Head({k,title,text}:{k:string,title:string,text:string}){
