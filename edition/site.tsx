@@ -10,7 +10,7 @@ import {Seo,Trail} from "./seo"
 import {Scope,Details} from "./scope"
 import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
-import {Cover,Build,Collection,Offers,Residence} from "./collection"
+import {Collection,Offers,Residence} from "./collection"
 import {Coatings,CoatingDetail,isCoating} from "./coatings"
 const projects=existing
 const link=(slug="")=>"/"+slug
@@ -179,13 +179,59 @@ function Wall(){
  </div></section>
 }
 function Home({posts}:{posts:Post[]}){
- return <><Cover/><Build/><Offers/>
- <section className="wrap"><div className="heading">
-  <h2>Цялостни ремонти и довършителни работи <em>в София.</em></h2>
-  <p>При <a href="/services/apartment-renovation">основен ремонт на апартамент</a> уточняваме какво запазваме, какво демонтираме и кои инсталации се нуждаят от подмяна.</p>
-  <p>За <a href="/services/finishing-works">довършителни работи в ново строителство</a> сверяваме изпълненото от строителя с вашия проект. В бюджета отделяме нужните корекции от разходите за баня, настилки, боядисване и монтажи.</p>
-  {more("konsultacia","Обсъдете вашето жилище","button")}
- </div></section><section className="wrap"><div className="heading"><div className="tag">Инвестиционни имоти</div><h2>Ремонт с конкретна <em>цел.</em></h2><p>Собствен дом, последваща продажба или отдаване под наем — различни задачи, различни решения за разпределение, материали и бюджет.</p>{more("investitori","Подход към инвестиционния имот","button")}</div></section><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
+ const stages=[
+  ["Оглед","Шпакловка и замазка","Сравняваме жилището с описанието от строителя. Измерваме стената за кухнята и проверяваме нивото при балконската врата, преди да изберем дебелината на паркета."],
+  ["Стени","Изводите преди боята","Налагаме плана на шкафовете върху стената. Ако контакт попада зад уред, отбелязваме преместването и възстановяването отделно. Запазваме подходящите изводи."],
+  ["Под","Паркет и прагове","Проверяваме основата и съгласуваме прехода към антрето. Отделяме подготовката на пода от цената за настилка и монтаж."],
+  ["Монтаж","Място за уредите","Сверяваме точните модели на уредите с размерите на шкафовете. Проверяваме достъпа до крановете и отварянето на чекмеджетата."],
+  ["Кухня","Светлина върху плота","Проверяваме работното осветление, фугите и връзката с плота. В офертата разграничаваме мебелите, уредите и свързването им."],
+  ["Дневна","Маса за двама до прозореца","При компактна дневна проверяваме прохода към балкона с издърпан стол. Размерът и мястото на масата се избират според посоката на отваряне на вратата."]
+ ]
+ return <>
+ <style>{`
+ .home header{position:relative;background:#282c26}
+ .rvpilot{padding:clamp(34px,5vw,86px) var(--edge);background:#f8f6f0}
+ .rvpilot h1{font-size:clamp(38px,5vw,82px);max-width:23ch;line-height:1.04;margin:18px 0}
+ .rvpilot p{max-width:62ch;line-height:1.55;margin:14px 0;font-size:clamp(16px,1.22vw,21px)}
+ .rvchoice{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin-top:30px}
+ .rvchoice a{border-top:1px solid #aea89a;padding:16px 0;display:block;text-decoration:none}
+ .rvchoice strong{display:block;font-size:clamp(17px,1.4vw,23px);font-weight:500;margin-bottom:6px}
+ .rvchoice small{color:#625e54;font-size:15px}
+ .rvchoice a:hover strong,.rvpilot a:focus-visible{text-decoration:underline}
+ .rvstudy{background:#eee9df;padding:clamp(30px,4vw,64px) var(--edge)}
+ .rvstudy h2{font-size:clamp(34px,3.8vw,60px);margin:14px 0 24px;line-height:1.08}
+ .rvstudy fieldset{margin:0;padding:0;border:0;min-width:0}
+ .rvstudy label{cursor:pointer;display:inline-block;padding:12px 15px;border:1px solid #aca696;margin:0 5px 8px 0;font-size:15px}
+ .rvstudy input:checked+label{background:#292c25;color:white}
+ .rvstudy input:focus-visible+label{outline:3px solid #916431;outline-offset:2px}
+ .rvscene{display:none;margin-top:16px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4vw;align-items:center}
+ .rvscene figure{position:relative;overflow:hidden;aspect-ratio:2.25;margin:0}
+ .rvscene img{position:absolute;width:201%;height:302%;max-width:none;object-fit:fill}
+ .rvscene h3{font-size:clamp(23px,2.1vw,38px);line-height:1.18;margin:0 0 12px}
+ .rvscene p{font-size:17px;line-height:1.55;margin:0}
+ .rvstudy .rv-links{margin-top:24px;flex-wrap:wrap}
+ ${stages.map((_,i)=>"#step"+i+":checked~.scene"+i+"{display:grid}").join("")}
+ @media(max-width:850px){.rvchoice,.rvscene{grid-template-columns:1fr}.rvchoice a{padding:12px 0}.rvstudy label{padding:11px 9px}.rvpilot .rv-links{flex-wrap:wrap;gap:12px 22px}.rvpilot .button,.rvstudy .button{white-space:normal}}
+ `}</style>
+ <section className="rvpilot">{tag("Renovivo · София")}
+ <h1>Цялостни ремонти и <em>интериорен дизайн</em> в София</h1>
+ <p>Планираме разпределението, описваме работите по помещения и координираме изпълнението до ключ. Можем да работим и по ваш проект.</p>
+ <div className="rv-links">{more("konsultacia","Безплатна оферта","button")}<a href="tel:+359893712919">Обадете се · 0893 712 919</a></div>
+ <div className="rvchoice">
+ <a href="/services/finishing-works"><strong>Ново строителство ↗</strong><small>Довършителни работи от шпакловка и замазка</small></a>
+ <a href="/services/apartment-renovation"><strong>Старо жилище ↗</strong><small>Основен ремонт на апартамент и подмяна на инсталации</small></a>
+ <a href="/investitori"><strong>Имот за инвестиция ↗</strong><small>Подготовка за наем или продажба</small></a>
+ </div></section>
+ <section className="rvstudy" id="build">
+ <small>Проектен пример · AI илюстрации, не снимки от обект</small>
+ <h2>Двустаен в София. <em>Как се променя дневната?</em></h2>
+ <fieldset><legend className="rv-hidden">Изберете етап от ремонта</legend>
+ {stages.flatMap(([label],i)=>[<input className="rv-hidden" key={"i"+i} id={"step"+i} type="radio" name="study" defaultChecked={i===5}/>,<label key={label} htmlFor={"step"+i}>{label}</label>])}
+ {stages.map(([label,title,body],i)=><div className={"rvscene scene"+i} key={label}><figure><img src="/edition/stages-sofia.webp" alt={"Илюстрация на дневна с кухненски бокс — "+title} style={{left:i%2?"-100.6%":"-0.4%",top:-(Math.floor(i/2)*100.66+0.33)+"%"}}/></figure><div><h3>{title}</h3><p>{body}</p></div></div>)}
+ </fieldset>
+ <div className="rv-links">{more("budget","Изчислете бюджета","button")}{more("services/interior-design","Индивидуален проект")}</div>
+ </section>
+ <Budget/><Process/><section className="wrap"><div className="heading"><h2>Още идеи за <em>вашето жилище</em></h2>{more("portfolio","Разгледайте интериорите")}</div></section><FAQ/><Journal posts={posts}/></>
 }
 function Lounge(){
  const scenes=[
