@@ -14,7 +14,7 @@ import {Collection,Offers,Residence} from "./collection"
 import {Coatings,CoatingDetail,isCoating} from "./coatings"
 const projects=existing
 const link=(slug="")=>"/"+slug
-const nav=[["services/interior-design","Проектиране"],["services","Ремонти"],["portfolio","Интериори"],["model","3D разходка"],["metra","Metra"],["budget","Бюджет"],["investitori","За инвеститори"]]
+const nav=[["services","Ремонти"],["portfolio","Опит и идеи"],["budget","Бюджет"],["services/interior-design","Проектиране"],["investitori","За инвеститори"]]
 type Post={slug:string,title:string,excerpt:string,content:string,category:string,image_url:string,created_at?:string,updated_at?:string,meta_title?:string|null,meta_description?:string|null,sources?:string[][]}
 const researchArticles:Post[]=[
   {
@@ -113,7 +113,7 @@ function photo(src:string,alt:string,cls=""){
 }
 function Header({path}:{path:string}){
  return <><a href="#main" className="skip">Към съдържанието</a><header>{logo}
- <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a href="/konsultacia">Безплатна оферта</a><a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
+ <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a className="mobile" href="/konsultacia">Безплатна консултация</a><a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
  {more("contact","Заявете оглед","outline")}
  <button className="mobile menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span/><span/></button></header></>
 }
@@ -122,7 +122,7 @@ function Footer({path}:{path:string}){
  <footer><div>{logo}<p>Интериорно проектиране и цялостни ремонти в София</p></div>
  <div>{phone}{mail}<span>Понеделник – петък<br/>08:00 – 18:00</span></div>
  <div>{nav.map(([u,t])=><a key={u} href={link(u)}>{t}</a>)}</div>
- <div>{more("about","За нас")}{more("blog","Журнал")}{more("services/specialized-coatings","Специализирани покрития")}{more("contact","Контакти")}</div>
+ <div>{more("about","За нас")}{more("blog","Журнал")}{more("model","3D проектни модели")}{more("metra","Проследяване на ремонта")}{more("services/specialized-coatings","Специализирани покрития")}{more("contact","Контакти")}</div>
  <aside>© Renovivo <a href={link("privacy")}>Поверителност</a><a href="#top">Нагоре ↑</a></aside></footer></>
 }
 function Process({full=false}={}){
@@ -178,6 +178,19 @@ function Wall(){
  <small>Примерен детайл</small>
  </div></section>
 }
+function Experience(){
+ return <section className="wrap rv-experience" id="experience">
+  <div className="heading"><div>{tag("Практически опит")}<h2>Качеството започва <em>преди обзавеждането.</em></h2></div></div>
+  <p>Практическият ни опит е в довършителните работи. Представяме го отделно от интериорните идеи за бъдещи цялостни ремонти.</p>
+  <div className="rv-experience-grid">
+   <div><small>01 / Стени и тавани</small><h3>Гипсокартон и шпакловки</h3><p>Геометрия, подготовка на основата, обработка на фугите и финиш преди боядисване.</p><a className="more" href="/services">Вижте обхвата на работите</a></div>
+   <div><small>02 / Сложни пространства</small><h3>Мансарди и покривни прозорци</h3><p>Скосени тавани, облицовки, изолация и детайли при отвори.</p><a className="more" href="/3d-scanning">Заснемане преди проектиране</a></div>
+   <div><small>03 / Повърхности</small><h3>Настилки и завършващи детайли</h3><p>Подготовка, нивелация и съгласуване на преходите според избраните материали.</p><a className="more" href="/blog/parket-i-granitogres-prehod">Как се решават преходите</a></div>
+  </div>
+  <p className="rv-note">Интериорните изображения в проектната колекция са илюстрации, а не доказателство за изпълнени от нас цялостни жилища.</p>
+  {more("contact","Обсъдете конкретните работи","button")}
+ </section>
+}
 function Home({posts}:{posts:Post[]}){
  const stages=[
   ["Оглед","Шпакловка и замазка","Сравняваме жилището с описанието от строителя. Измерваме стената за кухнята и проверяваме нивото при балконската врата, преди да изберем дебелината на паркета."],
@@ -185,7 +198,7 @@ function Home({posts}:{posts:Post[]}){
   ["Под","Паркет и прагове","Проверяваме основата и съгласуваме прехода към антрето. Отделяме подготовката на пода от цената за настилка и монтаж."],
   ["Монтаж","Място за уредите","Сверяваме точните модели на уредите с размерите на шкафовете. Проверяваме достъпа до крановете и отварянето на чекмеджетата."],
   ["Кухня","Светлина върху плота","Проверяваме работното осветление, фугите и връзката с плота. В офертата разграничаваме мебелите, уредите и свързването им."],
-  ["Дневна","Маса за двама до прозореца","При компактна дневна проверяваме прохода към балкона с издърпан стол. Размерът и мястото на масата се избират според посоката на отваряне на вратата."]
+  ["Обзавеждане","Маса до прозореца","При компактна дневна проверяваме прохода към балкона с издърпан стол. Размерът и мястото на масата се избират според посоката на отваряне на вратата."]
  ]
  return <>
  <style>{`
@@ -213,25 +226,25 @@ function Home({posts}:{posts:Post[]}){
  ${stages.map((_,i)=>"#step"+i+":checked~.scene"+i+"{display:grid}").join("")}
  @media(max-width:850px){.rvchoice,.rvscene{grid-template-columns:1fr}.rvchoice a{padding:12px 0}.rvstudy label{padding:11px 9px}.rvpilot .rv-links{flex-wrap:wrap;gap:12px 22px}.rvpilot .button,.rvstudy .button{white-space:normal}}
  `}</style>
- <section className="rvpilot">{tag("Renovivo · София")}
+ <section className="rvpilot"><div className="rvhero-grid"><div>{tag("Renovivo · София")}
  <h1>Цялостни ремонти и <em>интериорен дизайн</em> в София</h1>
  <p>Планираме разпределението, описваме работите по помещения и координираме изпълнението до ключ. Можем да работим и по ваш проект.</p>
- <div className="rv-links">{more("konsultacia","Безплатна оферта","button")}<a href="tel:+359893712919">Обадете се · 0893 712 919</a></div>
+ <div className="rv-links">{more("konsultacia","Безплатна консултация","button")}<a href="tel:+359893712919">0893 712 919</a></div><p className="rv-note">Работим и по готов интериорен проект. Обхватът и цената се уточняват за конкретния имот.</p></div><div className="rvhero-visual"><figure className="rvhero-crop"><img src="/edition/stages-sofia.webp" alt="Илюстративна дневна с кухня в компактно градско жилище" style={{left:"-100.6%",top:"-201.65%"}}/><figcaption>AI илюстрация · не изпълнен обект</figcaption></figure><div className="rvhero-caption"><span>От първия оглед до готовите повърхности</span><a href="#repair-stages">Вижте примерните етапи ↓</a></div></div></div>
  <div className="rvchoice">
  <a href="/services/finishing-works"><strong>Ново строителство ↗</strong><small>Довършителни работи от шпакловка и замазка</small></a>
  <a href="/services/apartment-renovation"><strong>Старо жилище ↗</strong><small>Основен ремонт на апартамент и подмяна на инсталации</small></a>
  <a href="/investitori"><strong>Имот за инвестиция ↗</strong><small>Подготовка за наем или продажба</small></a>
  </div></section>
- <section className="rvstudy" id="build">
- <small>Проектен пример · AI илюстрации, не снимки от обект</small>
- <h2>Двустаен в София. <em>Как се променя дневната?</em></h2>
+ <Experience/><section className="rvstudy" id="repair-stages">
+ <small>Илюстративна последователност · генерирани изображения, не документиран обект</small>
+ <h2>От шпакловка и замазка <em>до обзаведена дневна.</em></h2>
  <fieldset><legend className="rv-hidden">Изберете етап от ремонта</legend>
  {stages.flatMap(([label],i)=>[<input className="rv-hidden" key={"i"+i} id={"step"+i} type="radio" name="study" defaultChecked={i===5}/>,<label key={label} htmlFor={"step"+i}>{label}</label>])}
  {stages.map(([label,title,body],i)=><div className={"rvscene scene"+i} key={label}><figure><img src="/edition/stages-sofia.webp" alt={"Илюстрация на дневна с кухненски бокс — "+title} style={{left:i%2?"-100.6%":"-0.4%",top:-(Math.floor(i/2)*100.66+0.33)+"%"}}/></figure><div><h3>{title}</h3><p>{body}</p></div></div>)}
  </fieldset>
- <div className="rv-links">{more("budget","Изчислете бюджета","button")}{more("services/interior-design","Индивидуален проект")}</div>
+ <p className="rv-note">Примерът обяснява последователността, а не доказва извършени работи. Техническите детайли се съгласуват по конкретен проект.</p><div className="rv-links">{more("budget","Изчислете бюджета","button")}{more("services/interior-design","Индивидуален проект")}</div>
  </section>
- <Budget/><Process/><section className="wrap"><div className="heading"><h2>Още идеи за <em>вашето жилище</em></h2>{more("portfolio","Разгледайте интериорите")}</div></section><FAQ/><Journal posts={posts}/></>
+ <Budget/><Process/><Collection/><section className="wrap rv-client-benefits"><div><h2>Вашият ремонт, <em>ясен по етапи.</em></h2><p>Разгледайте как може да се организира бюджетът, графикът и снимковото досие на ремонта.</p>{more("metra","Пример за проследяване в Metra")}</div><div><h3>Вижте пространството предварително</h3><p>При нужда от интериорен проект разгледайте идеен модел и сравнете решенията за мебели и осветление.</p>{more("model","Виртуални проектни модели")}</div></section><FAQ/><Journal posts={posts}/></>
 }
 function Lounge(){
  const scenes=[
@@ -316,17 +329,17 @@ export function renderEdition(cms:Post[]=[]){
 
    <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="preload" href="/edition/normal-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
    <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/><link rel="stylesheet" href="/edition/collection.css"/>
-   {(!slug||slug==="model")&&<><link rel="stylesheet" href="/edition/explore.css"/><script type="module" src="/edition/explore.js"/></>}
+   {(slug==="model")&&<><link rel="stylesheet" href="/edition/explore.css"/><script type="module" src="/edition/explore.js"/></>}
    {slug==="metra"&&<><link rel="stylesheet" href="/edition/portal.css"/><script type="module" src="/edition/portal.js"/></>}
    {slug==="dnevna"&&<><link rel="stylesheet" href="/edition/tour.css"/><script type="module" src="/edition/tour.js"/></>}</head>
    <body id="top" className={slug&&slug!=="dnevna"?"inner":"home"}><Header path={slug}/><main id="main">{slug&&slug!=="dnevna"&&slug!=="model"&&<Trail slug={slug} title={title}/>}{content}</main><Footer path={slug}/></body></html>
   pages.set(slug,"<!doctype html>"+renderToStaticMarkup(body))
  }
  const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
- add("","Цялостни ремонти в София – апартаменти и къщи до ключ","Renovivo проектира интериори и изпълнява цялостни ремонти на апартаменти и къщи в София. 3D разходка, оферта по позиции и проследяване в Metra.",<Home posts={posts}/>)
+ add("","Цялостни ремонти в София – апартаменти и къщи до ключ","Цялостни ремонти и довършителни работи в София. Ново строителство, основен ремонт, интериорен проект, ориентировъчен бюджет и консултация.",<Home posts={posts}/>)
  page("services","Как работим","Какво включва ремонтът до ключ","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Offers/><Scope/><Process full/><Directory/><Coatings compact/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия обсъждаме дали е необходимо и пространствено заснемане.","3d-scanning","Заснемане на обекта")}<FAQ/></>)
  page("budget","Планиране","Цени за цялостен ремонт в София","Изчислете ориентировъчна цена за ремонт с труд и материали според площта и нивото на изпълнение. Вижте пример за апартамент от 80 м².",<><Budget/><section className="prose scope"><h2>Пример за апартамент от 80 м²</h2><p>При ниво „До ключ“ и диапазон 301–500 €/м² бюджетът за 80 м² е от 24 080 до 40 000 € без ДДС. Две бани, подмяна на стари инсталации и сложни детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате сумите, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите. Калкулаторът не определя договорна цена.</p></section>{feature("Оферта","От квадратни метри към точни количества","/edition/M4.webp","В две жилища с еднаква площ може да има различен брой бани, отвори и стени за подготовка. Затова цената на квадратен метър служи за първоначално планиране.","В количествено-стойностната сметка виждате дейност, мерна единица, количество и цена. Сравнете и кои доставки остават за вас.","blog/sravnenie-na-oferti","Как да сравните офертите")}<FAQ/></>)
- page("portfolio","Интериори","Интериори на апартаменти и къщи","Осем жилища от 56 до 310 м² с интерактивен план, 3D разходка и примерен бюджет. Вижте как разпределението променя ежедневието.",<><Interiors all/><Visit/></>)
+ page("portfolio","Опит и проектни идеи","Довършителни работи и интериорни идеи","Практически опит в довършителните работи и отделна колекция от примерни жилища. Проектните изображения не са снимки на реализирани обекти.",<><Experience/><Interiors all/><Visit/></>)
  add("dnevna","Дневна с камина и трапезария · 54 м²","3D разрез на дневна с план на мебелите, инсталациите и осветлението.",<Lounge/>)
  add("model","3D модели на апартаменти и къщи","Изберете жилище, отворете плана и влезте в стаите. Разгледайте как се променя всяко пространство при дневно и вечерно осветление.",<><h1 className="rv-hidden">Виртуална 3D разходка из осем жилища</h1><div id="explore" data-home="01"/><div className="wrap rv-links"><a className="more" href="/razhodka">Още виртуални разходки ↗</a><a className="more" href="/dnevna">План на дневна от 54 м² ↗</a></div></>)
  homes.forEach((h,i)=>add("portfolio/apartment-"+h.area,h.title+" · "+h.area+" м²",h.intro,<Residence index={i}/>))

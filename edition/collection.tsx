@@ -33,8 +33,11 @@ const offers=[
 ]
 export function Offers(){return <section className="wrap" id="offers"><div className="tag">Работа с Renovivo</div><h2>Проект, изпълнение <em>или и двете.</em></h2><div className="rv-offers">{offers.map(([t,d,l,k],i)=><article key={k}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a className="more" href={'/contact?service='+k}>{l} <Up/></a></article>)}</div></section>}
 export function Collection({all=false}){
- return <section className="wrap rv-list">{!all&&<div className="heading"><div><div className="tag">Авторски интериорни концепции</div><h2>Осем дома.<br/><em>Осем различни решения.</em></h2></div><a className="more" href="/portfolio">Всички интериори <Up/></a></div>}
- <div className="gallery">{homes.map((h,i)=>!all&&![0,2,5,7].includes(i)?null:<a key={h.id} href={path(h.area)}><figure><img loading="lazy" src={src(h.id)} alt={h.title}/><figcaption>Авторска проектна концепция</figcaption></figure><div className="bar"><h3>{h.title}</h3><span><Up/></span></div><small>{h.area} м² &nbsp; / &nbsp; {h.style}</small></a>)}</div></section>
+ const primary=homes.filter(h=>['01','02'].includes(h.id))
+ const archive=homes.filter(h=>!['01','02'].includes(h.id))
+ const card=(h:typeof homes[number])=><a key={h.id} href={path(h.area)}><figure><img loading="lazy" src={src(h.id)} alt={h.title}/><figcaption>Проектна илюстрация · не реализация</figcaption></figure><div className="bar"><h3>{h.title}</h3><span><Up/></span></div><small>{h.area} м² &nbsp; / &nbsp; {h.style}</small></a>
+ return <section className="wrap rv-list rv-local-collection"><div className="heading"><div><div className="tag">Интериорни идеи · нереализирани проекти</div><h2>Решения за <em>градски апартаменти.</em></h2><p>Компактни помещения, място за съхранение и съобразени с размера на жилището мебели. Разгледайте идеите като отправна точка за вашия проект.</p></div>{!all&&<a className="more" href="/portfolio">Всички идеи <Up/></a>}</div>
+ <div className="gallery">{primary.map(card)}</div>{all&&<details className="rv-design-archive"><summary>По-големи жилища и индивидуални концепции ({archive.length})</summary><p>Допълнителни проектни разработки, включително по-нетипични палитри, къщи и експериментални пространства.</p><div className="gallery">{archive.map(card)}</div></details>}</section>
 }
 const names:Record<string,string[]>={
  '01':['Дневна','Спалня','Баня','Антре','Кухня','Трапезария','Текстил и светлина','Лоджия'],
