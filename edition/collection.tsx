@@ -31,7 +31,7 @@ const offers=[
  ['Изпълнение','Имате готов проект. Сверяваме го с жилището, изготвяме количествена сметка и поемаме координацията на изпълнението и доставките.','Имам готов проект','build'],
  ['Цялостна услуга','От първия оглед до предаването един ръководител координира проекта и ремонта. В Metra виждате графика, снимките и всяка промяна в цената.','Искам ремонт до ключ','all']
 ]
-export function Offers(){return <section className="wrap" id="offers"><div className="tag">Работа с Renovivo</div><h2>Проект, изпълнение <em>или и двете.</em></h2><div className="rv-offers">{offers.map(([t,d,l,k],i)=><article key={k}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a className="more" href={'/contact?service='+k}>{l} <Up/></a></article>)}</div></section>}
+export function Offers(){return <section className="wrap" id="offers"><div className="tag">Работа с Renovivo</div><h2>Проект, изпълнение <em>или и двете.</em></h2><div className="rv-offers">{offers.map(([t,d,l,k],i)=><article key={k}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a className="more" href={'/konsultacia?goal='+({design:'design',build:'execution',all:'design-build'}[k]||'turnkey')+'#forma'}>{l} <Up/></a></article>)}</div></section>}
 export function Collection({all=false}){
  const primary=homes.filter(h=>['01','02'].includes(h.id))
  const archive=homes.filter(h=>!['01','02'].includes(h.id))
@@ -61,6 +61,6 @@ export function Residence({index}:{index:number}){
  <a className="more" href={model+'&stage=plan'}>Подробен план <Up/></a><p>Палитра и материали</p><div className="rv-colors">{Object.values(h.colors).map((c,i)=><i key={i} style={{background:String(c)}}/>)}</div><p>{h.materials.join(' · ')}</p></div>
  <div><p>Изберете стая, за да видите какво проверяваме на място.</p>{h.rooms.map((r,i)=><details key={r.id} open={i===0}><summary>{i+1}. {r.title} · {fmt(r.area)} м²</summary><p>{r.description} {r.check}</p><a className="more" href={model+'&room='+r.id}>Влезте в стаята <Up/></a></details>)}<p>Концепцията показва стила и материалите, не изпълнен обект. Размерите и позициите са ориентировъчни и се уточняват след заснемане.</p></div></section>
  <section className="wrap rv-cost"><div className="tag">Примерна сметка · {h.area} м²</div><h2>{fmt(h.area*(index<4?400:600))} € <em>без ДДС</em></h2><p>Пример за труд и материали при {index<4?400:600} €/м², без уреди и обзавеждане. Вижте сумите по дейности в Metra и как едно ваше решение променя общия бюджет.</p>
- <div className="rv-links"><a className="button" href={'/metra?home='+h.id}>Бюджет и график <Up/></a><a className="more" href={'/budget?area='+h.area+'&level='+(index<4?1:2)+'#estimator'}>Променете площта</a><a className="more" href={'/contact?service=all&ref='+h.area}>Обсъдете подобен проект</a></div></section>
+ <div className="rv-links"><a className="button" href={'/metra?home='+h.id}>Бюджет и график <Up/></a><a className="more" href={'/budget?area='+h.area+'&level='+(index<4?1:2)+'#estimator'}>Променете площта</a><a className="more" href={'/konsultacia?area='+h.area+'&goal=design-build#forma'}>Обсъдете подобен проект</a></div></section>
  <div className="wrap rv-links"><a href="/portfolio">← Всички интериори</a><a href={path(next.area)}>Следва · {next.title} <Up/></a></div></>
 }

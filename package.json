@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node --test scripts/client-journey.test.mjs && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:journey": "node --test scripts/client-journey.test.mjs"
   },
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^1.17.1",

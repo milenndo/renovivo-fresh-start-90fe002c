@@ -1,12 +1,15 @@
 import { HCAPTCHA_SITE_KEY } from '../src/lib/captcha'
 import { getDeliveryConfig, submitInquiry } from './inquiry-delivery'
+import {readContext,makeNotes} from './client-scenarios.js'
 const $=id=>document.getElementById(id)
 const form=$('offer-form'), send=$('offer-submit'), fallback=$('offer-fallback'), status=$('offer-result'), draft=$('offer-draft'), message=$('offer-message'), mail=$('offer-mail'), copyStatus=$('offer-copy-status')
 const endpoint=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const production=['renovivo.bg','www.renovivo.bg'].includes(location.hostname)
 let config={direct:false,sitekey:HCAPTCHA_SITE_KEY,legacy:{}},enabled=false
 let token='', widget, busy=false, completed=false, resetting=false
-const editable=new Set(['name','phone','email','description','consent'])
+const editable=new Set(['name','phone','email','description','consent','type','area','goal'])
+const context=readContext(location.search)
+for(const field of ['type','area','goal'])if(form.elements[field]&&context[field])form.elements[field].value=context[field]
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 function refreshLabel(){send.textContent=busy?'Изпращаме…':completed?(status.dataset.state==='success'?'Запитването е изпратено':'Изпращането не е потвърдено'):'Изпратете запитването'}
 function refresh(){send.disabled=!(enabled&&token&&!busy&&!completed);fallback.disabled=busy;refreshLabel()}
@@ -18,7 +21,7 @@ function check(){
 function values(){
  check();if(!form.reportValidity())return
  const data=new FormData(form), val=k=>String(data.get(k)||'').trim()
- const notes=['Източник: /konsultacia — запитване за консултация или ориентировъчна оферта.','Описание: '+(val('description')||'Моля, свържете се с мен за консултация.'),'Съгласие за обработка на данните за отговор: Да.'].join('\n')
+ const notes=makeNotes({type:val('type'),area:val('area'),goal:val('goal'),description:val('description')},context)
  if(notes.length>1000){status.textContent='Моля, съкратете описанието.';return}
  return {client_name:val('name'),client_phone:val('phone'),client_email:val('email'),address:'Предстои уточняване с клиента',project_type:'Консултация / ориентировъчна оферта',notes}
 }
