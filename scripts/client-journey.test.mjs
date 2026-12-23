@@ -18,4 +18,6 @@ test('core renovation intents reach distinct service and consultation paths',()=
  assert.ok(scope.includes('const consultation=id==="apartment-renovation"'))
  assert.ok(article.includes('](/services/apartment-renovation)'))
  assert.ok(article.includes('](/konsultacia?type=old&goal=turnkey#forma)'))
+ assert.ok(site.includes('["microcement","terrazzo","stone-carpet"].includes(id)'))
+ for(const href of ['/services/apartment-renovation','/services/finishing-works'])assert.ok(site.includes(href),href)
 })
