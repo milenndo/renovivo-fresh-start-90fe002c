@@ -63,7 +63,7 @@ const OPS: Op[] = [
   { c: "hydro", q: "WP", l: 23.7571, m: 15.2724, p: ["full", "new", "bath", "kitchen"] },
   { c: "hydro", q: "WPB", l: 10.1816, m: 6.7877, p: ["full", "new", "bath", "kitchen"] },
   { c: "hydro", q: "ONE", l: 101.8161, m: 0.0, p: ["full", "new", "bath", "kitchen"] },
-  { c: "plaster", q: "WALL", l: 20.3632, m: 8.4847, p: ["full", "refresh"] },
+  { c: "plaster", q: "WALL", l: 20.3632, m: 8.4847, p: ["full"] },
   { c: "plaster", q: "WALL", l: 12.727, m: 5.0908, p: ["full", "new", "refresh"] },
   { c: "plaster", q: "CEIL", l: 14.4239, m: 5.0908, p: ["full", "new", "refresh"] },
   { c: "plaster", q: "WC", l: 2.3757, m: 2.0363, p: ["full", "new", "refresh"] },

@@ -8,7 +8,7 @@ import {chapters,steps,questions} from "./content"
 
 import {Seo,Trail} from "./seo"
 import {Scope,Details} from "./scope"
-import {budget,never,standardNotes,standards,table,works} from "./budget"
+import {bathCounts,budget,never,standardNotes,standards,table,works} from "./budget"
 import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
 import {Collection,Offers,Residence} from "./collection"
@@ -142,10 +142,11 @@ function FAQ(){
 }
 function Budget(){
  const first=works[2]
- return <section className="split budget" id="estimator"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта, изберете вида ремонт и стандарта. Ще видите условна сума за труд и материали.</p>
- <p>Сумата събира отделните дейности за жилище с тази площ. Точната цена даваме след оглед и замер, с оферта по позиции.</p></div>
+ return <section className="split budget" id="estimator"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта, изберете вида ремонт, броя бани и стандарта. Ще видите условна сума за труд и материали.</p>
+ <p>Сумата събира отделните дейности за жилище с тази площ и брой бани. При повече от три бани смятаме след оглед. Точната цена даваме след оглед и замер, с оферта по позиции.</p></div>
  <div className="calc" data-budget={JSON.stringify({...table,works,standardNotes})}><label htmlFor="area">Площ на жилището в м²</label><input id="area" type="number" inputMode="decimal" min="20" max="300" step="any" defaultValue="80" required/>
  <fieldset><legend>Вид ремонт</legend>{works.map(w=><label key={w.id}><input type="radio" name="work" value={w.id} defaultChecked={w===first}/>{w.label}</label>)}</fieldset>
+ <fieldset id="bathField"><legend>Бани и тоалетни</legend><div className="calc-row">{bathCounts.map(n=><label key={n}><input type="radio" name="baths" value={n} defaultChecked={n===1}/>{n}</label>)}</div></fieldset>
  <fieldset><legend>Стандарт на изпълнение</legend>{standards.map((label,i)=><label key={label}><input type="radio" name="level" value={i} defaultChecked={i===1}/>{label}</label>)}</fieldset>
  <div className="calc-scope" aria-live="polite"><p><b>Стандарт:</b> <span id="levelNote">{standardNotes[1]}</span></p><p><b>Влиза:</b> <span id="workIn">{first.included}</span></p><p><b>Не влиза:</b> <span id="workOut">{first.excluded}</span></p><p>{never}</p></div>
  <small>Условен бюджет, не оферта</small><output aria-live="polite">{budget(80,first.id,1)}</output>

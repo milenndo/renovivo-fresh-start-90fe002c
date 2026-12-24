@@ -13,7 +13,7 @@ export function cleanArea(raw){const n=Number(raw);return typeof raw==='string'&
 export function readContext(search){
  const p=new URLSearchParams(search),s=scenarios.find(x=>x.id===p.get('scenario')),type=p.get('type'),goal=p.get('goal'),level=p.get('level');
  const channel=p.get('src'),source=typeof channel==='string'&&/^(flyer-(mladost|malinova-dolina)|google|instagram|facebook|broker)$/.test(channel)?channel:'';
- return {scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',work:own(works,p.get('work'))?p.get('work'):'',source};
+ return {scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',work:own(works,p.get('work'))?p.get('work'):'',baths:['1','2','3'].includes(p.get('baths'))?p.get('baths'):'',source};
 }
 export function makeNotes(fields,context={}){
  const lines=['Източник: /konsultacia'];
@@ -24,6 +24,7 @@ export function makeNotes(fields,context={}){
  const area=cleanArea(fields.area);if(area)lines.push('Площ: '+area+' м²');
  if(own(goals,fields.goal))lines.push('Цел: '+goals[fields.goal]);
  if(own(works,context.work))lines.push('Вид ремонт в калкулатора: '+works[context.work]);
+ if(['1','2','3'].includes(context.baths))lines.push('Бани и тоалетни: '+context.baths);
  if(['0','1','2'].includes(context.level))lines.push('Стандарт в калкулатора: '+['Базов','Среден','Signature'][Number(context.level)]);
  lines.push('Описание: '+(String(fields.description||'').trim().slice(0,600)||'Моля, свържете се с мен.'),'Съгласие за обработка на данните за отговор: Да.');
  return lines.join('\n');

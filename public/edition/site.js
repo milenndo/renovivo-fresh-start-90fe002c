@@ -28,14 +28,14 @@
   const {areas,sums,works,standardNotes}=JSON.parse(calc.dataset.budget),query=new URLSearchParams(location.search)
   const area=$('#area'),out=$('output'),cta=$('.calc a'),pick=name=>$('.calc [name='+name+']:checked').value
   const size=Number(query.get('area'));if(size>0)area.value=size
-  for(const name of ['work','level'])all('.calc [name='+name+']').forEach(r=>{if(r.value===query.get(name))r.checked=true})
+  for(const name of ['work','baths','level'])all('.calc [name='+name+']').forEach(r=>{if(r.value===query.get(name))r.checked=true})
   function recalc(){
-   const size=area.valueAsNumber,kind=pick('work'),level=pick('level'),work=works.find(w=>w.id===kind)
-   $('#levelNote').textContent=standardNotes[level];$('#workIn').textContent=work.included;$('#workOut').textContent=work.excluded
+   const size=area.valueAsNumber,kind=pick('work'),level=pick('level'),baths=pick('baths'),work=works.find(w=>w.id===kind)
+   $('#bathField').hidden=kind==='refresh';$('#levelNote').textContent=standardNotes[level];$('#workIn').textContent=work.included;$('#workOut').textContent=work.excluded
    const valid=size>0&&size<=1000
-   cta.href='/konsultacia?'+(valid?'area='+size+'&':'')+'work='+kind+'&level='+level+(kind==='refresh'?'':'&type='+(kind==='new'?'new':'old')+'&goal=turnkey')+'#forma'
+   cta.href='/konsultacia?'+(valid?'area='+size+'&':'')+'work='+kind+'&level='+level+(kind==='refresh'?'':'&baths='+baths+'&type='+(kind==='new'?'new':'old')+'&goal=turnkey')+'#forma'
    if(!area.validity.valid){out.textContent=valid?'Смятаме след оглед':'Въведете площта';return}
-   const i=Math.max(1,areas.findIndex(a=>a>=size)),row=sums[kind][level]
+   const i=Math.max(1,areas.findIndex(a=>a>=size)),row=sums[kind][level][baths-1]
    const sum=row[i-1]+(row[i]-row[i-1])*(size-areas[i-1])/(areas[i]-areas[i-1])
    out.textContent='около '+new Intl.NumberFormat('fr-FR').format(Math.round(sum/500)*500)+' €'
   }
