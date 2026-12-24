@@ -16,6 +16,16 @@
       "source": "/innovative-coatings",
       "destination": "/services/specialized-coatings",
       "permanent": true
+    },
+    {
+      "source": "/services/full-renovation",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/services/kitchen",
+      "destination": "/services/custom-furniture",
+      "permanent": true
     }
   ],
   "headers": [

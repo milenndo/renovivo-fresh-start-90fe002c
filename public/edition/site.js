@@ -33,11 +33,11 @@
   if(['0','1','2'].includes(level))all('.calc input[type=radio]')[Number(level)].checked=true
   function recalc(){
    const size=area.valueAsNumber,level=Number($('.calc :checked').value)
-   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/contact';return}
+   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/konsultacia#forma';return}
    document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
    const [low,high]=[[100,300],[301,500],[500,0]][level]
    out.textContent=(high?format(size*low)+' – '+format(size*high):'от '+format(size*low))+' €'
-   cta.href='/contact?area='+size+'&level='+level
+   cta.href='/konsultacia?area='+encodeURIComponent(size)+'&level='+level+'#forma'
   }
   calc.addEventListener('input',recalc);recalc()
  }

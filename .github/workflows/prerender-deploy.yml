@@ -1,45 +1,79 @@
-name: Build & Verify SEO HTML — Renovivo
+name: Release gate — Renovivo
 
+# Vercel publishes `main` by itself. `npm run build` therefore contains the unit,
+# SEO and content checks, so a failing release never replaces production.
+# This workflow adds the browser checks and verifies the live site afterwards.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: "23 5 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build-and-prerender:
+  gate:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: 1. Изтегляне на кода от GitHub
-        uses: actions/checkout@v4
-
-      - name: 2. Настройка на Node.js 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-
-      - name: 3. Инсталиране на пакетите
-        run: npm ci
-
-      - name: 4. Build + prerender static HTML
+          cache: npm
+      - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+      - name: Tests, build, SEO and content checks
+        run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-        run: npm run build
-
-      - name: 5. Проверка на генерираните SEO/AI файлове
-        run: |
-          ls -la dist/
-          head -n 25 dist/llms.txt
-          head -n 25 dist/sitemap.xml
-          test -s dist/services/apartment-renovation/index.html
-          for id in 01 02 03 04 05; do test -s "dist/portfolio/apartment-$id/index.html"; done
-          test -s dist/blog/osnoven-remont-apartament-sofia-ceni-2026/index.html
-          node scripts/verify-prerender.mjs
-
-      - name: 6. Запазване на готовия статичен сайт (Artifact)
-        uses: actions/upload-artifact@v4
+      - name: Mobile navigation and enquiry forms in Chrome
+        timeout-minutes: 4
+        run: npm run verify:browser
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          SHOTS: screenshots
+      - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: renovivo-static-dist
-          path: dist/
+          name: screenshots
+          path: screenshots
+          if-no-files-found: ignore
+          retention-days: 14
+
+  production:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: production-smoke
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the live site
+        id: smoke
+        run: |
+          set +e
+          node scripts/smoke-production.mjs
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+        env:
+          EXPECT_RELEASE: ${{ github.event_name == 'push' && github.sha || '' }}
+          WAIT_SECONDS: "600"
+      - name: Roll back a confirmed critical regression
+        if: failure() && github.event_name == 'push' && steps.smoke.outputs.code == '2'
+        run: node scripts/rollback-production.mjs
+        env:
+          BAD_RELEASE: ${{ github.sha }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_PROJECT_ID: prj_UZXguGfMfP3esvwpypdrf8RF7z0O
+          VERCEL_TEAM_ID: team_sR9dHcAm0CKf7go1BHiDG76E

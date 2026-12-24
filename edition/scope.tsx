@@ -27,5 +27,6 @@ export function Details({id}:{id:string}){
  <p>Сверяваме отварянето на вратата, мястото на душа, сифона и достъпа до спирателните кранове. Координираме нивото на пода с коридора. Преди финиша документираме ВиК изводите и детайлите по хидроизолацията.</p>
  <p>В офертата отделяме подготовката, покритията и монтажа на санитарията. Вижте <a href="/blog/remont-banya-stapki-vik-hidroizolatsiya">етапите при ремонт на баня</a> и вариант за <a href="/services/microcement">покритие с микроцимент</a>.</p></>
  }
- return <section className="prose scope">{detail[id]}<p>Планирате цялостен ремонт в София? <a href="/budget">Изчислете ориентировъчен бюджет</a> или <a href="/contact">заявете оглед</a> за оферта по позиции.</p></section>
+ const consultation=id==="apartment-renovation"?"/konsultacia?type=old&goal=turnkey#forma":id==="finishing-works"?"/konsultacia?type=new&goal=turnkey#forma":"/konsultacia?goal=turnkey#forma"
+ return <section className="prose scope">{detail[id]}<p>Планирате цялостен ремонт в София? <a href="/budget">Изчислете ориентировъчен бюджет</a> или <a href={consultation}>заявете консултация</a> за оферта по позиции.</p></section>
 }

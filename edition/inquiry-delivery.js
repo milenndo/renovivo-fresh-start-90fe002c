@@ -13,3 +13,7 @@ export function submitInquiry(config,direct,legacy){
  if(config.direct)return fetch('/api/send-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(direct),signal:AbortSignal.timeout(22000)});
  return fetch(legacy.url,{method:'POST',headers:legacy.headers,body:JSON.stringify(legacy.body),signal:AbortSignal.timeout(18000)});
 }
+// Lets a client quote the same reference the office sees in the notification.
+export const referenceText=response=>/^[0-9a-f-]{36}$/.test(response?.reference||'')?' Номер: '+response.reference.slice(0,8).toUpperCase()+'.':'';
+// 422 is returned before anything is sent, so a fresh CAPTCHA may be retried.
+export const captchaRefused=error=>error?.httpStatus===422;

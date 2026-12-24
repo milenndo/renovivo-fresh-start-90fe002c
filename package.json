@@ -5,10 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "test": "node --test edition/*.test.mjs scripts/*.test.mjs",
+    "build": "npm test && vite build && npm run verify:dist",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:check": "node scripts/seo-check.mjs",
+    "test:seo": "node --test scripts/seo-check.test.mjs",
+    "test:journey": "node --test scripts/client-journey.test.mjs",
+    "verify:dist": "node scripts/seo-check.mjs && node scripts/verify-prerender.mjs",
+    "verify:browser": "node scripts/verify-browser.mjs",
+    "smoke:production": "node scripts/smoke-production.mjs"
   },
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^1.17.1",

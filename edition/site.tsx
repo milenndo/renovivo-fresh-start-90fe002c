@@ -10,11 +10,12 @@ import {Seo,Trail} from "./seo"
 import {Scope,Details} from "./scope"
 import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
-import {Cover,Build,Collection,Offers,Residence} from "./collection"
+import {Collection,Offers,Residence} from "./collection"
+import {ClientScenarios} from "./client-scenario-cards"
 import {Coatings,CoatingDetail,isCoating} from "./coatings"
 const projects=existing
 const link=(slug="")=>"/"+slug
-const nav=[["services/interior-design","Проектиране"],["services","Ремонти"],["portfolio","Интериори"],["model","3D разходка"],["metra","Metra"],["budget","Бюджет"],["investitori","За инвеститори"]]
+const nav=[["services","Ремонти"],["portfolio","Опит и идеи"],["budget","Бюджет"],["services/interior-design","Проектиране"],["investitori","За инвеститори"]]
 type Post={slug:string,title:string,excerpt:string,content:string,category:string,image_url:string,created_at?:string,updated_at?:string,meta_title?:string|null,meta_description?:string|null,sources?:string[][]}
 const researchArticles:Post[]=[
   {
@@ -113,16 +114,16 @@ function photo(src:string,alt:string,cls=""){
 }
 function Header({path}:{path:string}){
  return <><a href="#main" className="skip">Към съдържанието</a><header>{logo}
- <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a href="/konsultacia">Безплатна оферта</a><a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
- {more("contact","Заявете оглед","outline")}
+ <nav id="nav" aria-label="Навигация">{nav.map(([url,label])=><a key={url} aria-current={(path===url||(path.startsWith("portfolio/")&&url==="portfolio"))?"page":undefined} href={link(url)}>{label}</a>)}<a className="mobile" href="/konsultacia">Безплатна консултация</a><a className="mobile" href="/about">За нас</a><a className="mobile" href="/blog">Журнал</a><a className="mobile" href={link("contact")}>Контакт</a></nav>
+ {more("konsultacia","Безплатна консултация","outline")}<a className="mobile rv-phone-nav" href="tel:+359893712919" aria-label="Обадете се на Renovivo">Обадете се</a>
  <button className="mobile menu" aria-controls="nav" aria-expanded="false" aria-label="Меню"><span/><span/></button></header></>
 }
 function Footer({path}:{path:string}){
- return <>{path!=="contact"&&<section className="closing"><div>{tag("Първа среща")}<h2>Площ, план, <em>състояние.</em></h2><p>Опишете имота и целта на ремонта. Оттам започва конкретното задание.</p></div>{more("contact","Заявете оглед","button")}</section>}
+ return <>{path!=="contact"&&<section className="closing"><div>{tag("Първа среща")}<h2>Площ, план, <em>състояние.</em></h2><p>Опишете имота и целта на ремонта. Оттам започва конкретното задание.</p></div>{more("konsultacia?goal=turnkey#forma","Опишете жилището","button")}</section>}
  <footer><div>{logo}<p>Интериорно проектиране и цялостни ремонти в София</p></div>
  <div>{phone}{mail}<span>Понеделник – петък<br/>08:00 – 18:00</span></div>
  <div>{nav.map(([u,t])=><a key={u} href={link(u)}>{t}</a>)}</div>
- <div>{more("about","За нас")}{more("blog","Журнал")}{more("services/specialized-coatings","Специализирани покрития")}{more("contact","Контакти")}</div>
+ <div>{more("about","За нас")}{more("blog","Журнал")}{more("model","3D проектни модели")}{more("metra","Проследяване на ремонта")}{more("services/specialized-coatings","Специализирани покрития")}{more("contact","Контакти")}</div>
  <aside>© Renovivo <a href={link("privacy")}>Поверителност</a><a href="#top">Нагоре ↑</a></aside></footer></>
 }
 function Process({full=false}={}){
@@ -145,7 +146,7 @@ function Budget(){
  <fieldset><legend>Ниво на изпълнение</legend>{[["База","100–300 €/м²"],["До ключ","301–500 €/м²"],["Премиум","от 500 €/м²"]].map(([label,price],i)=><label key={label}><input type="radio" name="level" value={i} defaultChecked={i===1}/>{label}<span>{price}</span></label>)}</fieldset>
  <p id="levelHint">За цялостно изпълнение до готови за ползване помещения.</p>
  <p><small>Публикуваните диапазони са предварителни ориентири, не оферта. Не включват автоматично мебели, уреди, климатизация или индивидуални специализирани детайли. Потвърждаваме обхвата и цената след оглед.</small></p><small>Ориентировъчна стойност без ДДС</small><output aria-live="polite">24 080 – 40 000 €</output>
- {more("contact","Обсъдете бюджета","button")}</div></section>
+ {more("konsultacia","Обсъдете бюджета","button")}</div></section>
 }
 function Journal({all=false,posts=articles}){
  return <section className="wrap">{!all&&<div className="heading"><h2>Журнал</h2>{more("blog","Всички статии")}</div>}
@@ -178,14 +179,73 @@ function Wall(){
  <small>Примерен детайл</small>
  </div></section>
 }
+function Experience(){
+ return <section className="wrap rv-experience" id="experience">
+  <div className="heading"><div>{tag("Практически опит")}<h2>Качеството започва <em>преди обзавеждането.</em></h2></div></div>
+  <p>Практическият ни опит е в довършителните работи. Представяме го отделно от интериорните идеи за бъдещи цялостни ремонти.</p>
+  <div className="rv-experience-grid">
+   <div><small>01 / Стени и тавани</small><h3>Гипсокартон и шпакловки</h3><p>Геометрия, подготовка на основата, обработка на фугите и финиш преди боядисване.</p><a className="more" href="/services">Вижте обхвата на работите</a></div>
+   <div><small>02 / Сложни пространства</small><h3>Мансарди и покривни прозорци</h3><p>Скосени тавани, облицовки, изолация и детайли при отвори.</p><a className="more" href="/3d-scanning">Заснемане преди проектиране</a></div>
+   <div><small>03 / Повърхности</small><h3>Настилки и завършващи детайли</h3><p>Подготовка, нивелация и съгласуване на преходите според избраните материали.</p><a className="more" href="/blog/parket-i-granitogres-prehod">Как се решават преходите</a></div>
+  </div>
+  <p className="rv-note">Интериорните изображения в проектната колекция са илюстрации, а не доказателство за изпълнени от нас цялостни жилища.</p>
+  {more("konsultacia?goal=turnkey#forma","Обсъдете конкретните работи","button")}
+ </section>
+}
 function Home({posts}:{posts:Post[]}){
- return <><Cover/><Build/><Offers/>
- <section className="wrap"><div className="heading">
-  <h2>Цялостни ремонти и довършителни работи <em>в София.</em></h2>
-  <p>При <a href="/services/apartment-renovation">основен ремонт на апартамент</a> уточняваме какво запазваме, какво демонтираме и кои инсталации се нуждаят от подмяна.</p>
-  <p>За <a href="/services/finishing-works">довършителни работи в ново строителство</a> сверяваме изпълненото от строителя с вашия проект. В бюджета отделяме нужните корекции от разходите за баня, настилки, боядисване и монтажи.</p>
-  {more("konsultacia","Обсъдете вашето жилище","button")}
- </div></section><section className="wrap"><div className="heading"><div className="tag">Инвестиционни имоти</div><h2>Ремонт с конкретна <em>цел.</em></h2><p>Собствен дом, последваща продажба или отдаване под наем — различни задачи, различни решения за разпределение, материали и бюджет.</p>{more("investitori","Подход към инвестиционния имот","button")}</div></section><Interiors/><Studio/><Portal/><Process/><Budget/><FAQ/><Journal posts={posts}/></>
+ const stages=[
+  ["Оглед","Шпакловка и замазка","Сравняваме жилището с описанието от строителя. Измерваме стената за кухнята и проверяваме нивото при балконската врата, преди да изберем дебелината на паркета."],
+  ["Стени","Изводите преди боята","Налагаме плана на шкафовете върху стената. Ако контакт попада зад уред, отбелязваме преместването и възстановяването отделно. Запазваме подходящите изводи."],
+  ["Под","Паркет и прагове","Проверяваме основата и съгласуваме прехода към антрето. Отделяме подготовката на пода от цената за настилка и монтаж."],
+  ["Монтаж","Място за уредите","Сверяваме точните модели на уредите с размерите на шкафовете. Проверяваме достъпа до крановете и отварянето на чекмеджетата."],
+  ["Кухня","Светлина върху плота","Проверяваме работното осветление, фугите и връзката с плота. В офертата разграничаваме мебелите, уредите и свързването им."],
+  ["Обзавеждане","Маса до прозореца","При компактна дневна проверяваме прохода към балкона с издърпан стол. Размерът и мястото на масата се избират според посоката на отваряне на вратата."]
+ ]
+ return <>
+ <style>{`
+ .home header{position:relative;background:#282c26}
+ .rvpilot{padding:clamp(34px,5vw,86px) var(--edge);background:#f8f6f0}
+ .rvpilot h1{font-size:clamp(38px,5vw,82px);max-width:23ch;line-height:1.04;margin:18px 0}
+ .rvpilot p{max-width:62ch;line-height:1.55;margin:14px 0;font-size:clamp(16px,1.22vw,21px)}
+ .rvchoice{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin-top:30px}
+ .rvchoice a{border-top:1px solid #aea89a;padding:16px 0;display:block;text-decoration:none}
+ .rvchoice strong{display:block;font-size:clamp(17px,1.4vw,23px);font-weight:500;margin-bottom:6px}
+ .rvchoice small{color:#625e54;font-size:15px}
+ .rvchoice a:hover strong,.rvpilot a:focus-visible{text-decoration:underline}
+ .rvstudy{background:#eee9df;padding:clamp(30px,4vw,64px) var(--edge)}
+ .rvstudy h2{font-size:clamp(34px,3.8vw,60px);margin:14px 0 24px;line-height:1.08}
+ .rvstudy fieldset{margin:0;padding:0;border:0;min-width:0}
+ .rvstudy label{cursor:pointer;display:inline-block;padding:12px 15px;border:1px solid #aca696;margin:0 5px 8px 0;font-size:15px}
+ .rvstudy input:checked+label{background:#292c25;color:white}
+ .rvstudy input:focus-visible+label{outline:3px solid #916431;outline-offset:2px}
+ .rvscene{display:none;margin-top:16px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4vw;align-items:center}
+ .rvscene figure{position:relative;overflow:hidden;aspect-ratio:2.25;margin:0}
+ .rvscene img{position:absolute;width:201%;height:302%;max-width:none;object-fit:fill}
+ .rvscene h3{font-size:clamp(23px,2.1vw,38px);line-height:1.18;margin:0 0 12px}
+ .rvscene p{font-size:17px;line-height:1.55;margin:0}
+ .rvstudy .rv-links{margin-top:24px;flex-wrap:wrap}
+ ${stages.map((_,i)=>"#step"+i+":checked~.scene"+i+"{display:grid}").join("")}
+ @media(max-width:850px){.rvchoice,.rvscene{grid-template-columns:1fr}.rvchoice a{padding:12px 0}.rvstudy label{padding:11px 9px}.rvpilot .rv-links{flex-wrap:wrap;gap:12px 22px}.rvpilot .button,.rvstudy .button{white-space:normal}}
+ `}</style>
+ <section className="rvpilot"><div className="rvhero-grid"><div>{tag("Renovivo · София")}
+ <h1>Цялостни ремонти и <em>интериорен дизайн</em> в София</h1>
+ <p>Планираме разпределението, описваме работите по помещения и координираме изпълнението до ключ. Можем да работим и по ваш проект.</p>
+ <div className="rv-links">{more("konsultacia","Безплатна консултация","button")}<a href="tel:+359893712919">0893 712 919</a></div><p className="rv-note">Работим и по готов интериорен проект. Обхватът и цената се уточняват за конкретния имот.</p></div><div className="rvhero-visual"><figure className="rvhero-crop"><img src="/edition/stages-sofia.webp" alt="Илюстративна дневна с кухня в компактно градско жилище" style={{left:"-100.6%",top:"-201.65%"}}/><figcaption>AI илюстрация · не изпълнен обект</figcaption></figure><div className="rvhero-caption"><span>От първия оглед до готовите повърхности</span><a href="#repair-stages">Вижте примерните етапи ↓</a></div></div></div>
+ <div className="rvchoice">
+ <a href="/services/finishing-works"><strong>Ново строителство ↗</strong><small>Довършителни работи от шпакловка и замазка</small></a>
+ <a href="/services/apartment-renovation"><strong>Старо жилище ↗</strong><small>Основен ремонт на апартамент и подмяна на инсталации</small></a>
+ <a href="/investitori"><strong>Имот за инвестиция ↗</strong><small>Подготовка за наем или продажба</small></a>
+ </div></section>
+ <ClientScenarios/><Experience/><section className="rvstudy" id="repair-stages">
+ <small>Илюстративна последователност · генерирани изображения, не документиран обект</small>
+ <h2>От шпакловка и замазка <em>до обзаведена дневна.</em></h2>
+ <fieldset><legend className="rv-hidden">Изберете етап от ремонта</legend>
+ {stages.flatMap(([label],i)=>[<input className="rv-hidden" key={"i"+i} id={"step"+i} type="radio" name="study" defaultChecked={i===5}/>,<label key={label} htmlFor={"step"+i}>{label}</label>])}
+ {stages.map(([label,title,body],i)=><div className={"rvscene scene"+i} key={label}><figure><img src="/edition/stages-sofia.webp" alt={"Илюстрация на дневна с кухненски бокс — "+title} style={{left:i%2?"-100.6%":"-0.4%",top:-(Math.floor(i/2)*100.66+0.33)+"%"}}/></figure><div><h3>{title}</h3><p>{body}</p></div></div>)}
+ </fieldset>
+ <p className="rv-note">Примерът обяснява последователността, а не доказва извършени работи. Техническите детайли се съгласуват по конкретен проект.</p><div className="rv-links">{more("budget","Изчислете бюджета","button")}{more("services/interior-design","Индивидуален проект")}</div>
+ </section>
+ <Budget/><Process/><Collection/><section className="wrap rv-client-benefits"><div><h2>Вашият ремонт, <em>ясен по етапи.</em></h2><p>Разгледайте как може да се организира бюджетът, графикът и снимковото досие на ремонта.</p>{more("metra","Пример за проследяване в Metra")}</div><div><h3>Вижте пространството предварително</h3><p>При нужда от интериорен проект разгледайте идеен модел и сравнете решенията за мебели и осветление.</p>{more("model","Виртуални проектни модели")}</div></section><FAQ/><Journal posts={posts}/></>
 }
 function Lounge(){
  const scenes=[
@@ -270,17 +330,17 @@ export function renderEdition(cms:Post[]=[]){
 
    <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="preload" href="/edition/normal-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>
    <link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/><link rel="stylesheet" href="/edition/collection.css"/>
-   {(!slug||slug==="model")&&<><link rel="stylesheet" href="/edition/explore.css"/><script type="module" src="/edition/explore.js"/></>}
+   {(slug==="model")&&<><link rel="stylesheet" href="/edition/explore.css"/><script type="module" src="/edition/explore.js"/></>}
    {slug==="metra"&&<><link rel="stylesheet" href="/edition/portal.css"/><script type="module" src="/edition/portal.js"/></>}
    {slug==="dnevna"&&<><link rel="stylesheet" href="/edition/tour.css"/><script type="module" src="/edition/tour.js"/></>}</head>
    <body id="top" className={slug&&slug!=="dnevna"?"inner":"home"}><Header path={slug}/><main id="main">{slug&&slug!=="dnevna"&&slug!=="model"&&<Trail slug={slug} title={title}/>}{content}</main><Footer path={slug}/></body></html>
   pages.set(slug,"<!doctype html>"+renderToStaticMarkup(body))
  }
  const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
- add("","Цялостни ремонти в София – апартаменти и къщи до ключ","Renovivo проектира интериори и изпълнява цялостни ремонти на апартаменти и къщи в София. 3D разходка, оферта по позиции и проследяване в Metra.",<Home posts={posts}/>)
+ add("","Цялостни ремонти в София – апартаменти и къщи до ключ","Цялостни ремонти и довършителни работи в София. Ново строителство, основен ремонт, интериорен проект, ориентировъчен бюджет и консултация.",<Home posts={posts}/>)
  page("services","Как работим","Какво включва ремонтът до ключ","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Offers/><Scope/><Process full/><Directory/><Coatings compact/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия обсъждаме дали е необходимо и пространствено заснемане.","3d-scanning","Заснемане на обекта")}<FAQ/></>)
  page("budget","Планиране","Цени за цялостен ремонт в София","Изчислете ориентировъчна цена за ремонт с труд и материали според площта и нивото на изпълнение. Вижте пример за апартамент от 80 м².",<><Budget/><section className="prose scope"><h2>Пример за апартамент от 80 м²</h2><p>При ниво „До ключ“ и диапазон 301–500 €/м² бюджетът за 80 м² е от 24 080 до 40 000 € без ДДС. Две бани, подмяна на стари инсталации и сложни детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате сумите, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите. Калкулаторът не определя договорна цена.</p></section>{feature("Оферта","От квадратни метри към точни количества","/edition/M4.webp","В две жилища с еднаква площ може да има различен брой бани, отвори и стени за подготовка. Затова цената на квадратен метър служи за първоначално планиране.","В количествено-стойностната сметка виждате дейност, мерна единица, количество и цена. Сравнете и кои доставки остават за вас.","blog/sravnenie-na-oferti","Как да сравните офертите")}<FAQ/></>)
- page("portfolio","Интериори","Интериори на апартаменти и къщи","Осем жилища от 56 до 310 м² с интерактивен план, 3D разходка и примерен бюджет. Вижте как разпределението променя ежедневието.",<><Interiors all/><Visit/></>)
+ page("portfolio","Опит и проектни идеи","Довършителни работи и интериорни идеи","Практически опит в довършителните работи и отделна колекция от примерни жилища. Проектните изображения не са снимки на реализирани обекти.",<><Experience/><ClientScenarios/><Interiors all/><Visit/></>)
  add("dnevna","Дневна с камина и трапезария · 54 м²","3D разрез на дневна с план на мебелите, инсталациите и осветлението.",<Lounge/>)
  add("model","3D модели на апартаменти и къщи","Изберете жилище, отворете плана и влезте в стаите. Разгледайте как се променя всяко пространство при дневно и вечерно осветление.",<><h1 className="rv-hidden">Виртуална 3D разходка из осем жилища</h1><div id="explore" data-home="01"/><div className="wrap rv-links"><a className="more" href="/razhodka">Още виртуални разходки ↗</a><a className="more" href="/dnevna">План на дневна от 54 м² ↗</a></div></>)
  homes.forEach((h,i)=>add("portfolio/apartment-"+h.area,h.title+" · "+h.area+" м²",h.intro,<Residence index={i}/>))
@@ -294,18 +354,23 @@ export function renderEdition(cms:Post[]=[]){
  const projectGuide=(id:string)=>{
   const old=id==="apartment-renovation"
   const fresh=id==="finishing-works"
-  if(!old&&!fresh&&id!=="microcement"&&id!=="terrazzo")return null
+  if(!old&&!fresh&&!["microcement","terrazzo","stone-carpet"].includes(id))return null
   return <section className="intro">
    <h2>{old?"Как да сравните две оферти за основен ремонт?":fresh?"Какво влиза в довършването до ключ?":"Планирате ремонт на цялото жилище?"}</h2>
    {old?<p>Вземете една стая и сравнете еднакви количества. При смяна на пода проверете дали цената включва сваляне и извозване на настилката, подготовка на основата, монтаж и первази. Поискайте отделна единична цена за изравняване, ако нужната дебелина ще стане ясна след демонтажа. Така ще видите кои разходи остават условни.</p>:fresh?<p>Започнете от описанието на имота в договора със строителя. За кухнята например сравнете готовите контакти и ВиК изводи с плана на шкафовете и уредите. Ако местата съвпадат, предвидете само свързването. При разминаване опишете кои точки се местят и кой възстановява стената. Уточнете отделно дали офертата включва кухнята, уредите и монтажа им.</p>:<p>Преди да изберете покритието, съгласувайте нивото на готовия под с праговете и съседните настилки. При <a href="/services/apartment-renovation">основен ремонт на апартамент</a> това зависи и от слоевете под старата настилка. При <a href="/services/finishing-works">довършване на ново жилище</a> отправната точка е готовата замазка.</p>}
-   {(old||fresh)&&<p>Вижте <a href="/budget">как се формира бюджетът</a> или <a href="/konsultacia">заявете консултация за вашето жилище</a>. Подгответе разпределение, площ и снимки на сегашното състояние, ако разполагате с тях.</p>}
+   {(old||fresh)&&<p>Вижте <a href="/budget">как се формира бюджетът</a> или <a href={old?"/konsultacia?type=old&goal=turnkey#forma":"/konsultacia?type=new&goal=turnkey#forma"}>заявете консултация за вашето жилище</a>. Подгответе разпределение, площ и снимки на сегашното състояние, ако разполагате с тях.</p>}
   </section>
  }
- chapters.forEach(([id,t,s,d,a,b],i)=>id==="interior-design"?page("services/"+id,"Проектиране",t,d,<><Studio full/><Visit/><Interiors/><Portal/></>):isCoating(id)?page("services/"+id,"Специализирани покрития",t,d,<><CoatingDetail id={id}/>{projectGuide(id)}</>):page("services/"+id,"Част от ремонта",id==="finishing-works"?"Довършителни работи в София за ново строителство":t,id==="finishing-works"?"От шпакловка и замазка до готово жилище в София. Вижте как уточняваме корекциите по инсталациите, банята, настилките и монтажа на вратите.":id==="apartment-renovation"?"Цялостен ремонт на апартамент в София от демонтажите до финалните монтажи. Вижте как да сравните оферти и кои разходи зависят от огледа.":d,<>{feature("На огледа","Какво уточняваме",s,a,b,"services","Всички етапи")}<Details id={id}/>{projectGuide(id)}<section className="wrap next">{more("services/"+chapters[(i+1)%chapters.length][0], "Следва · "+chapters[(i+1)%chapters.length][1])}</section></>))
- page("investitori","Инвестиционни имоти","Жилище за продажба или за отдаване","Архитектурни решения, ремонт и управление на изпълнението според предназначението на имота.",<><section className="wrap"><div className="heading"><h2>Две различни <em>задачи.</em></h2></div><div className="prose"><h3>Fix &amp; Flip — подготовка за последваща продажба</h3><p>Оценяваме състоянието, възможностите на разпределението и необходимия обхват. Подбираме решения според целевия купувач, планирания бюджет и срок. Не обещаваме продажна цена или доходност.</p><h3>Buy to Let — подготовка за отдаване под наем</h3><p>Приоритет са функционалността, устойчивите материали, обслужването на инсталациите и разходите за поддръжка. Обзавеждането се съобразява с предполагаемия начин на обитаване.</p><h3>Оценка преди покупката</h3><p>План, снимки, състояние, достъпни документи и инвестиционна цел са основата за предварителна оценка. Скритите дефекти и ограниченията се уточняват при оглед и необходимите проверки. Данъчният режим се проверява със счетоводител преди сделката и авансовите плащания.</p><h3>ДДС при инвестиционни сделки от 2027 г.</h3><p>От 1 януари 2027 г. чл. 97г от ЗДДС въвежда специално основание за регистрация при определени облагаеми доставки на нови сгради, части от тях и недвижими имоти. При приложимост заявлението се подава най-късно седем дни преди данъкът да стане изискуем. Обичайното упражняване на правото на собственост от физически лица не попада автоматично в този режим. Проверете конкретната сделка с данъчен специалист, включително преди авансово плащане.</p><p><a href="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248036">Източник: Държавен вестник, § 25 и § 106 от ЗИД на ЗДДС</a>. Информация към 19.12.2026 г.</p><h3>Една отговорност за договорения резултат</h3><p>Renovivo координира проектантските решения, изпълнението и контрола в рамките на договорения обхват. Нивото на завършеност и критериите за приемане се определят предварително.</p>{more("contact","Заявете оценка на имота","button")}</div></section></>);
+ const serviceLead=(id:string,image:string,primary:string,secondary:string)=>{
+  if(id==="apartment-renovation")return feature("Преди офертата","Какво остава и какво се подменя",image,"Започваме от съществуващото жилище. Описваме демонтажите, проверките на електрическата и ВиК инсталацията, състоянието на основите и елементите, които ще запазите.","Неясните работи след демонтажа се отделят като допускания. Така сравнявате еднакъв обхват и виждате къде е нужен резерв.","konsultacia?type=old&goal=turnkey#forma","Опишете старото жилище")
+  if(id==="finishing-works")return feature("Преди офертата","От шпакловка и замазка до готово жилище",image,"Сравняваме изпълненото от строителя с разпределението, кухнята и избраните настилки. Проверяваме нивата, стените и позициите на електрическите и ВиК изводите.","Корекциите по готовите инсталации се описват отделно от новите работи. Мебелите, уредите и монтажът им се включват само ако са част от договорения обхват.","konsultacia?type=new&goal=turnkey#forma","Опишете новото жилище")
+  return feature("На огледа","Какво уточняваме",image,primary,secondary,"services","Всички етапи")
+ }
+ chapters.forEach(([id,t,s,d,a,b],i)=>id==="interior-design"?page("services/"+id,"Проектиране",t,d,<><Studio full/><Visit/><Interiors/><Portal/></>):isCoating(id)?page("services/"+id,"Специализирани покрития",t,d,<><CoatingDetail id={id}/>{projectGuide(id)}</>):page("services/"+id,"Част от ремонта",id==="finishing-works"?"Довършителни работи в София за ново строителство":t,id==="finishing-works"?"От шпакловка и замазка до готово жилище в София. Вижте как уточняваме корекциите по инсталациите, банята, настилките и монтажа на вратите.":id==="apartment-renovation"?"Цялостен ремонт на апартамент в София от демонтажите до финалните монтажи. Вижте как да сравните оферти и кои разходи зависят от огледа.":d,<>{serviceLead(id,s,a,b)}<Details id={id}/>{projectGuide(id)}<section className="wrap next">{more("services/"+chapters[(i+1)%chapters.length][0], "Следва · "+chapters[(i+1)%chapters.length][1])}</section></>))
+ page("investitori","Инвестиционни имоти","Жилище за продажба или за отдаване","Архитектурни решения, ремонт и управление на изпълнението според предназначението на имота.",<><section className="wrap"><div className="heading"><h2>Две различни <em>задачи.</em></h2></div><div className="prose"><h3>Fix &amp; Flip — подготовка за последваща продажба</h3><p>Оценяваме състоянието, възможностите на разпределението и необходимия обхват. Подбираме решения според целевия купувач, планирания бюджет и срок. Не обещаваме продажна цена или доходност.</p><h3>Buy to Let — подготовка за отдаване под наем</h3><p>Приоритет са функционалността, устойчивите материали, обслужването на инсталациите и разходите за поддръжка. Обзавеждането се съобразява с предполагаемия начин на обитаване.</p><h3>Оценка преди покупката</h3><p>План, снимки, състояние, достъпни документи и инвестиционна цел са основата за предварителна оценка. Скритите дефекти и ограниченията се уточняват при оглед и необходимите проверки. Данъчният режим се проверява със счетоводител преди сделката и авансовите плащания.</p><h3>ДДС при инвестиционни сделки от 2027 г.</h3><p>От 1 януари 2027 г. чл. 97г от ЗДДС въвежда специално основание за регистрация при определени облагаеми доставки на нови сгради, части от тях и недвижими имоти. При приложимост заявлението се подава най-късно седем дни преди данъкът да стане изискуем. Обичайното упражняване на правото на собственост от физически лица не попада автоматично в този режим. Проверете конкретната сделка с данъчен специалист, включително преди авансово плащане.</p><p><a href="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248036">Източник: Държавен вестник, § 25 и § 106 от ЗИД на ЗДДС</a>. Информация към 19.12.2026 г.</p><h3>Една отговорност за договорения резултат</h3><p>Renovivo координира проектантските решения, изпълнението и контрола в рамките на договорения обхват. Нивото на завършеност и критериите за приемане се определят предварително.</p>{more("konsultacia?scenario=investment#forma","Заявете оценка на имота","button")}</div></section></>);
   page("blog","Журнал","Журнал за интериор, строителство и материали","Проектантски решения, технически критерии и практически насоки за жилището.",<Journal all posts={posts}/>)
  posts.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{photo(post.image_url,post.title)}<div className="prose"><BlogContent content={post.content}/>{post.sources?.length?<section aria-label="Технически източници"><h2>Технически източници</h2><ul>{post.sources.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul></section>:null}<p>Планирате ремонт в София? Вижте <a href="/services">етапите на изпълнение до ключ</a> и <a href="/budget">изчислете бюджета за вашето жилище</a>.</p>{more("blog","Обратно към журнала")}</div></article>))
  add("contact","Заявете оглед в София","Свържете се с Renovivo по телефон или имейл за оглед и оферта за цялостен ремонт.",<Contact/>)
- page("privacy","Данни","Поверителност","Как използваме данните, които ни предоставяте при запитване за ремонт или оглед.",<section className="prose"><h2>Запитвания</h2><p>Renovivo използва името, телефона или имейла, населеното място и описанието на ремонта, за да се свърже с вас и да обсъди оглед и оферта. При изпращане през сайта заявката се записва в Supabase, а Resend обслужва известията по имейл.</p><p>При избор на „Подгответе имейл“ текстът остава в браузъра, докато не го копирате или отворите в приложението си за поща. Изпращането става от вашата поща.</p><h2>Технически услуги</h2><p>Сайтът се обслужва от Vercel. За защита на формата от автоматични заявки използваме hCaptcha, която може да обработва IP адрес и данни за браузъра. Вижте <a href="https://www.hcaptcha.com/privacy">политиката на hCaptcha</a> и <a href="https://www.hcaptcha.com/terms">условията за ползване</a>.</p><p>За въпроси, достъп, поправка или изтриване на изпратена информация пишете на {mail}.</p></section>)
+ page("privacy","Данни","Поверителност","Как използваме данните, които ни предоставяте при запитване за ремонт или оглед.",<section className="prose"><h2>Запитвания</h2><p>Renovivo използва името, телефона или имейла, населеното място и описанието на ремонта, за да се свърже с вас и да обсъди оглед и оферта. При изпращане през сайта Resend доставя заявката по имейл до Renovivo. Ако този канал е недостъпен, заявката може да се обработи и запише чрез Supabase.</p><p>При избор на „Подгответе имейл“ текстът остава в браузъра, докато не го копирате или отворите в приложението си за поща. Изпращането става от вашата поща.</p><h2>Технически услуги</h2><p>Сайтът се обслужва от Vercel. За защита на формата от автоматични заявки използваме hCaptcha, която може да обработва IP адрес и данни за браузъра. Вижте <a href="https://www.hcaptcha.com/privacy">политиката на hCaptcha</a> и <a href="https://www.hcaptcha.com/terms">условията за ползване</a>.</p><p>За въпроси, достъп, поправка или изтриване на изпратена информация пишете на {mail}.</p></section>)
  return pages
 }

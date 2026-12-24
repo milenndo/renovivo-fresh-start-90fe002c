@@ -23,7 +23,7 @@ if (portfolioUrls.length !== 13 || expectedPortfolio.some(route => !portfolioUrl
 const portfolioHeadings = new Set();
 const paths=new Set(urls.map(url=>url.pathname));
 const titlesSeen=new Set(), descriptions=new Set(), linked=new Set();
-for (const route of ["/","/model","/dnevna",...[56,78,96,126,148,185,240,310].map(a=>"/portfolio/apartment-"+a),"/budget","/portfolio/apartment-56","/portfolio/apartment-126","/razhodka","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/innovative-coatings","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
+for (const route of ["/","/model","/dnevna",...[56,78,96,126,148,185,240,310].map(a=>"/portfolio/apartment-"+a),"/budget","/portfolio/apartment-56","/portfolio/apartment-126","/razhodka","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/services/specialized-coatings","/konsultacia","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
   if(!paths.has(route))errors.push("Missing "+route);
 }
 if(paths.size!==urls.length)errors.push("Duplicate URL");
@@ -60,7 +60,15 @@ for (const url of urls) {
   checked++;
 }
 for(const path of paths)if(!linked.has(path))errors.push("Orphan "+path);
+// Retired addresses must keep redirecting to a page that exists.
+const redirects=JSON.parse(readFileSync(resolve("vercel.json"),"utf8")).redirects;
+for(const [source,destination] of [["/nov-dizain","/"],["/innovative-coatings","/services/specialized-coatings"],["/services/full-renovation","/services"],["/services/kitchen","/services/custom-furniture"]]){
+  const rule=redirects.find(item=>item.source===source);
+  if(!rule||rule.destination!==destination||rule.permanent!==true||!paths.has(destination)||paths.has(source))errors.push("Redirect "+source);
+}
 const home=readFileSync(resolve(dist,"index.html"),"utf8");
-if(!home.includes("Цялостни ремонти")||!home.includes('id="explore"')||!home.includes('id="estimator"'))errors.push("Homepage missing content");
+if(!home.includes("Цялостни ремонти")||!home.includes('id="estimator"')||!home.includes("/konsultacia"))errors.push("Homepage missing content");
+// The 3D explorer lives on /model since the client-journey release (PR #13).
+if(!readFileSync(resolve(dist,"model/index.html"),"utf8").includes('id="explore"'))errors.push("/model missing 3D explorer");
 if(errors.length){console.error(errors);process.exit(1)}
 console.log("Verified "+checked+" pages, metadata, internal links and images.");
