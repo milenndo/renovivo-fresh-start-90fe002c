@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node --test scripts/seo-check.test.mjs && node scripts/seo-check.mjs --report-only",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seo:check": "node scripts/seo-check.mjs",
+    "test:seo": "node --test scripts/seo-check.test.mjs"
   },
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^1.17.1",

@@ -1,0 +1,14 @@
+# Renovivo SEO release standard v1 — 2026-12-20
+
+Scope: generated public HTML in `dist` is the authoritative build output. Never judge the static site using only the legacy React router or the fallback public sitemap. Keep all canonical URLs on https://www.renovivo.bg. Preserve /nov-dizain redirects, the consultation flow and all calculators. No page publication or production merge without approval.
+
+## Release checklist
+
+1. Run `npm run build` (includes node tests and report-only scan) then `npm run seo:check` (P0 strict). Run `npm run test:seo` independently. No paid dependency, data collection or remote requests.
+2. P0: missing/invalid/duplicate sitemap URL, missing HTML, invalid/missing canonical or title, public noindex, invalid JSON-LD, noindex absent for service/404 HTML, robots root block. Resolve before release. P1: duplicate descriptions/titles, missing/duplicate H1, alt attribute, Open Graph, language, viewport, missing internal targets/local image files. Investigate before release; decorative alt="" is allowed. Report-only on build until first preview and baseline are approved; the strict command is the acceptance gate, not a production deployment policy yet.
+3. Preview: verify HTTP 200 on canonical pages, 301/308 for intentional old URLs, 404 for nonexistent URL, protected preview/noindex and X-Robots-Tag for operational routes. Static gate cannot check response headers, remote resources, rendered DOM, robots group semantics or rich-result eligibility; check these separately. Never add blanket noindex to production or remove authorization controls.
+4. Human QA: titles/descriptions reflect intent, helpful Bulgarian content, non-deceptive claims, real project vs concept clearly labeled, service area/NAP verified; no doorway pages, invented reviews, link buying or keyword stuffing. Schema syntax is not factual verification. Verify actual Google Business Profile and Search Console with authorized access only. Inspect visible CTA and budget/consultation flows on mobile and desktop without submitting forms.
+5. Measure field Core Web Vitals separately from lab; record no data when unavailable. Review organic leads, query/page clicks, impressions and CTR with 28-day comparisons using actual access. SEO and AI discoverability are separate; llms.txt is not a Google ranking guarantee.
+6. Final PR: scope, tests, preview evidence, remaining risks. Never expose private methods or client data.
+
+References: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls ; https://developers.google.com/search/docs/crawling-indexing/301-redirects ; https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics ; https://developers.google.com/search/docs/appearance/structured-data/sd-policies ; https://developers.google.com/search/docs/appearance/core-web-vitals .
