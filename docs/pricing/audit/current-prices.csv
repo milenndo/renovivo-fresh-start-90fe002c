@@ -1,0 +1,59 @@
+﻿value,source,date,scope,tax_status,visibility,evidence_status
+60 €,edition/portal.js:61,2026-12-24,oin('')}${state===1?`<tr><th>${item}<small>1 комплект</small></th><td>60 €</td><td>120 €</td><td>180 €</td></tr>`:,excluded,public,DEMO
+120 €,edition/portal.js:61,2026-12-24,te===1?`<tr><th>${item}<small>1 комплект</small></th><td>60 €</td><td>120 €</td><td>180 €</td></tr>`:''}</tbody><tf,excluded,public,DEMO
+180 €,edition/portal.js:61,2026-12-24,h>${item}<small>1 комплект</small></th><td>60 €</td><td>120 €</td><td>180 €</td></tr>`:''}</tbody><tfoot><tr><th>Об,excluded,public,DEMO
+180 €,edition/portal.js:65,2026-12-24,"телен разход""><div><small>Промяна 01 · ${status}</small><b>${item} · +180 €</b><p>${state===1?'Новата сума е '+mone",excluded,public,DEMO
+60 €,edition/portal.js:65,2026-12-24,без ДДС.':state===2?'Сметката остава '+money(total)+' без ДДС.':'Труд 60 € и материали 120 € без ДДС. При одобрени,excluded,public,DEMO
+120 €,edition/portal.js:65,2026-12-24,=2?'Сметката остава '+money(total)+' без ДДС.':'Труд 60 € и материали 120 € без ДДС. При одобрение общата сума став,excluded,public,DEMO
+180 €,edition/portal.js:66,2026-12-24,"><small>Запис ${j+1}</small><div>${['Отмяна на решение','Одобрение · +180 €','Отказ · без промяна'][e.state]}</div>",UNKNOWN,public,DEMO
+100–300 €/м²,edition/site.tsx:147,2026-12-24,"<fieldset><legend>Ниво на изпълнение</legend>{[[""База"",""100–300 €/м²""],[""До ключ"",""301–500 €/м²""],[""Премиум""",UNKNOWN,public,UNVERIFIED
+301–500 €/м²,edition/site.tsx:147,2026-12-24,"gend>Ниво на изпълнение</legend>{[[""База"",""100–300 €/м²""],[""До ключ"",""301–500 €/м²""],[""Премиум"",""от 500 €/м²""]].map(([labe",UNKNOWN,public,UNVERIFIED
+от 500 €/м²,edition/site.tsx:147,2026-12-24,"gend>{[[""База"",""100–300 €/м²""],[""До ключ"",""301–500 €/м²""],[""Премиум"",""от 500 €/м²""]].map(([label,price],i)=><label key={l",UNKNOWN,public,UNVERIFIED
+24 080 – 40 000 €,edition/site.tsx:149,2026-12-24,"all>Ориентировъчна стойност без ДДС</small><output aria-live=""polite"">24 080 – 40 000 €</output>",excluded,public,UNVERIFIED
+301–500 €/м²,edition/site.tsx:343,2026-12-24,h2>Пример за апартамент от 80 м²</h2><p>При ниво „До ключ“ и диапазон 301–500 €/м² бюджетът за 80 м² е от 24 080 до 40 000,excluded,public,UNVERIFIED
+40 000 €,edition/site.tsx:343,2026-12-24,"во „До ключ“ и диапазон 301–500 €/м² бюджетът за 80 м² е от 24 080 до 40 000 € без ДДС. Две бани, подмяна на стари инс",excluded,public,UNVERIFIED
+от 100 €/м²,index.html:95,2026-12-24,"""priceRange"": ""от 100 €/м²"",",UNKNOWN,noindex_app,UNVERIFIED
+"4,350 - 6,140 €",src/components/home/AIConsultant.tsx:43,2026-12-24,"атни плочки и средна класа санитария, ориентировъчният бюджет е между 4,350 - 6,140 €. Това включва: къртене, хидроизолация,",UNKNOWN,noindex_app,UNVERIFIED
+100 – 300 €/м²,src/components/home/BespokeEstimator.tsx:396,2026-12-24,<td>100 – 300 €/м²</td>,UNKNOWN,noindex_app,UNVERIFIED
+6 500 – 19 500 €,src/components/home/BespokeEstimator.tsx:397,2026-12-24,<td>6 500 – 19 500 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+10 000 – 30 000 €,src/components/home/BespokeEstimator.tsx:398,2026-12-24,<td>10 000 – 30 000 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+301 – 500 €/м²,src/components/home/BespokeEstimator.tsx:403,2026-12-24,<td>301 – 500 €/м²</td>,UNKNOWN,noindex_app,UNVERIFIED
+19 565 – 32 500 €,src/components/home/BespokeEstimator.tsx:404,2026-12-24,<td>19 565 – 32 500 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+30 100 – 50 000 €,src/components/home/BespokeEstimator.tsx:405,2026-12-24,<td>30 100 – 50 000 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+от 500 €/м²,src/components/home/BespokeEstimator.tsx:410,2026-12-24,<td>от 500 €/м²</td>,UNKNOWN,noindex_app,UNVERIFIED
+от 32 500 €,src/components/home/BespokeEstimator.tsx:411,2026-12-24,<td>от 32 500 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+от 50 000 €,src/components/home/BespokeEstimator.tsx:412,2026-12-24,<td>от 50 000 €</td>,UNKNOWN,noindex_app,UNVERIFIED
+4 000–7 000 €,src/content/blog-2026/banya.md:55,2026-12-24,"азличават значително. За начално планиране разглеждайте приблизително 4 000–7 000 € с труд и избрани материали и санитария,",UNKNOWN,public,UNVERIFIED
+от 20 000 €,src/content/blog-2026/podgotovka.md:32,2026-12-24,"ерв според състоянието на жилището. Като пример, при бюджет за работи от 20 000 € резерв 10% е 2 000 €, а общият финансов",UNKNOWN,public,UNVERIFIED
+2 000 €,src/content/blog-2026/podgotovka.md:32,2026-12-24,"жилището. Като пример, при бюджет за работи от 20 000 € резерв 10% е 2 000 €, а общият финансов ресурс е 22 000 €. Т",UNKNOWN,public,UNVERIFIED
+22 000 €,src/content/blog-2026/podgotovka.md:32,2026-12-24,"а работи от 20 000 € резерв 10% е 2 000 €, а общият финансов ресурс е 22 000 €. Това е примерна организация на бюджета",UNKNOWN,public,UNVERIFIED
+380–620 €/м²,src/content/blog-2026/remont-ceni.md:7,2026-12-24,"основен ремонт с труд и материали може да се използва ориентир около 380–620 €/м² жилищна площ. Това е работен диапазон,",UNKNOWN,public,UNVERIFIED
+26 600 €,src/content/blog-2026/remont-ceni.md:9,2026-12-24,При апартамент от 70 м² сметката е 70 × 380 = 26 600 € до 70 × 620 = 43 400 €. Преди да използ,UNKNOWN,public,UNVERIFIED
+43 400 €,src/content/blog-2026/remont-ceni.md:9,2026-12-24,"При апартамент от 70 м² сметката е 70 × 380 = 26 600 € до 70 × 620 = 43 400 €. Преди да използвате тази рамка, изиска",UNKNOWN,public,UNVERIFIED
+8–22 €,src/content/blog-2026/remont-ceni.md:21,2026-12-24,| Къртене на плочки | м² действителна облицовка | 8–22 € |,UNKNOWN,public,UNVERIFIED
+5–25 €,src/content/blog-2026/remont-ceni.md:22,2026-12-24,| Фина шпакловка | м² обработена повърхност | 5–25 € |,UNKNOWN,public,UNVERIFIED
+4–15 €,src/content/blog-2026/remont-ceni.md:23,2026-12-24,| Боядисване | м² обработена повърхност | 4–15 € |,UNKNOWN,public,UNVERIFIED
+35–65 €,src/content/blog-2026/remont-ceni.md:24,2026-12-24,| Лепене на стандартни плочки | м² облицовка | 35–65 € |,UNKNOWN,public,UNVERIFIED
+45–100 €,src/content/blog-2026/remont-ceni.md:25,2026-12-24,| Лепене на голям формат | м² облицовка | 45–100 € |,UNKNOWN,public,UNVERIFIED
+14–33 €,src/content/blog-2026/remont-ceni.md:26,2026-12-24,"| Електрическа точка | брой, с уточнен обхват | 14–33 € |",UNKNOWN,public,UNVERIFIED
+30 €/м²,src/content/blog-2026/remont-ceni.md:40,2026-12-24,"ира 10% са необходими 30 × 1,10 = 33 м². Ако избраният продукт струва 30 €/м², покупката е 33 × 30 = 990 €. Цената от",UNKNOWN,public,UNVERIFIED
+990 €,src/content/blog-2026/remont-ceni.md:40,2026-12-24,"= 33 м². Ако избраният продукт струва 30 €/м², покупката е 33 × 30 = 990 €. Цената от 30 € е пример за аритметикат",UNKNOWN,public,UNVERIFIED
+от 30 €,src/content/blog-2026/remont-ceni.md:40,2026-12-24,"избраният продукт струва 30 €/м², покупката е 33 × 30 = 990 €. Цената от 30 € е пример за аритметиката, не проверена",UNKNOWN,public,UNVERIFIED
+30 000 €,src/content/blog-2026/remont-ceni.md:50,2026-12-24,ярка е отделен резерв от 10–15% върху договорените дейности. При база 30 000 € това са 3 000–4 500 €. Резервът не е ра,UNKNOWN,public,UNVERIFIED
+3 000–4 500 €,src/content/blog-2026/remont-ceni.md:50,2026-12-24,зерв от 10–15% върху договорените дейности. При база 30 000 € това са 3 000–4 500 €. Резервът не е разрешение за автоматичн,UNKNOWN,public,UNVERIFIED
+25 €/м²,src/content/blog-2026/shpaklovka.md:48,2026-12-24,ия за фина шпакловка се разминават значително — приблизително от 5 до 25 €/м² само за труд. Диапазонът не е единна це,UNKNOWN,public,UNVERIFIED
+25 000 €,src/content/blog-2026/staro-stroitelstvo.md:56,2026-12-24,ече неизвестни може да отделите резерв от 15–20%. При договорена база 25 000 € това означава 3 750–5 000 €. Това не е,UNKNOWN,public,UNVERIFIED
+3 750–5 000 €,src/content/blog-2026/staro-stroitelstvo.md:56,2026-12-24,отделите резерв от 15–20%. При договорена база 25 000 € това означава 3 750–5 000 €. Това не е пазарна такса или автоматичн,UNKNOWN,public,UNVERIFIED
+8-13 €/кв.м,src/data/blog-posts-additional.ts:31,2026-12-24,- Шпакловка и боядисване: 8-13 €/кв.м,UNKNOWN,data_file,UNVERIFIED
+15-26 €/кв.м,src/data/blog-posts-additional.ts:32,2026-12-24,- Подмяна на настилки: 15-26 €/кв.м,UNKNOWN,data_file,UNVERIFIED
+10-18 €/кв.м,src/data/blog-posts-additional.ts:33,2026-12-24,- Електрически инсталации: 10-18 €/кв.м,UNKNOWN,data_file,UNVERIFIED
+205-307 €/кв.м,src/data/blog-posts-additional.ts:36,2026-12-24,- Среден клас: 205-307 €/кв.м,UNKNOWN,data_file,UNVERIFIED
+от 100–300 €/м²,src/data/services.ts:67,2026-12-24,"ната инвестиция за цялостен ремонт (труд и материали) в София започва от 100–300 €/м² за базово/инвестиционно ниво, 301–500 €",UNKNOWN,data_file,UNVERIFIED
+301–500 €/м²,src/data/services.ts:67,2026-12-24,"ериали) в София започва от 100–300 €/м² за базово/инвестиционно ниво, 301–500 €/м² за пълно завършване до ключ (Renovivo C",UNKNOWN,data_file,UNVERIFIED
+от 500 €/м²,src/data/services.ts:67,2026-12-24,"о ниво, 301–500 €/м² за пълно завършване до ключ (Renovivo Comfort) и от 500 €/м² за премиум изпълнение с включени мебели",UNKNOWN,data_file,UNVERIFIED
+100–300 €/m²,src/data/services.ts:200,2026-12-24,"""Indicative turnkey budgets (labor + materials) in Sofia range from 100–300 €/m² for our Essential/Investment tier, 301–",UNKNOWN,data_file,UNVERIFIED
+301–500 €/m²,src/data/services.ts:200,2026-12-24,") in Sofia range from 100–300 €/m² for our Essential/Investment tier, 301–500 €/m² for Turnkey Comfort, and 500+ €/m² for",UNKNOWN,data_file,UNVERIFIED
+34 €/кв.м,src/pages/InnovativeCoatings.tsx:59,2026-12-24,"microcement: ""34 €/кв.м"",",UNKNOWN,noindex_app,UNVERIFIED
+68 €/кв.м,src/pages/InnovativeCoatings.tsx:60,2026-12-24,"terrazzo: ""68 €/кв.м"",",UNKNOWN,noindex_app,UNVERIFIED
+49 €/кв.м,src/pages/InnovativeCoatings.tsx:61,2026-12-24,"flakeFloor: ""49 €/кв.м"",",UNKNOWN,noindex_app,UNVERIFIED
+58 €/кв.м,src/pages/InnovativeCoatings.tsx:62,2026-12-24,"stoneCarpet: ""58 €/кв.м""",UNKNOWN,noindex_app,UNVERIFIED
