@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import {existsSync,mkdirSync,readFileSync,statSync} from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer'
+import estimateApi from '../api/estimate.js'
 const site='https://www.renovivo.bg',dist=path.resolve('dist'),shots=process.env.SHOTS
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.json':'application/json','.ico':'image/x-icon'}
 const chrome=process.env.CHROME_PATH||['/usr/bin/google-chrome','/opt/pw-browsers/chromium'].find(existsSync)
@@ -25,6 +26,10 @@ async function open(browser,route,width,answers=[]){
   if(url.protocol==='data:'||url.protocol==='blob:')return request.continue()
   if(url.hostname==='js.hcaptcha.com')return request.respond({contentType:'text/javascript',body:captcha})
   if(url.origin!==site)return request.abort()
+  if(url.pathname==='/api/estimate'){
+   const reply={setHeader(){},status(c){this.code=c;return this},json(b){request.respond({status:this.code,contentType:'application/json',body:JSON.stringify(b)})}}
+   return estimateApi({method:request.method(),headers:{...request.headers(),'content-type':'application/json'},body:JSON.parse(request.postData())},reply)
+  }
   if(url.pathname==='/api/send-inquiry'){
    if(request.method()==='GET')return request.respond({contentType:'application/json',body:'{"ready":true,"sitekey":"stub"}'})
    posts.push(JSON.parse(request.postData()));const [status,body]=answers.shift()
@@ -78,5 +83,28 @@ try{
   if(shots&&name==='accepted')await page.screenshot({path:path.join(shots,'success-'+f.source+'.png')})
   ok(!errors.length,at+': '+errors.join());await page.close()
  }
+ // The pricing concept exists only outside production builds.
+ if(existsSync(path.join(dist,'kalkulator')))await Promise.all([360,768,1440].map(async width=>{
+  const browser=await launch()
+  for(const demo of [false,true]){
+   const {page,errors,posts}=await open(browser,'/kalkulator'+(demo?'?demo=1':''),width,[success]),at='/kalkulator @'+width
+   const snap=async name=>shots&&page.screenshot({path:path.join(shots,'kalkulator-'+name+'-'+width+'.png')})
+   const next=()=>page.click('#cx-next'),panel=()=>page.$eval('#calculator fieldset:not([hidden])',x=>x.dataset.panel)
+   const fits=async()=>ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': overflow')
+   ok(await page.$$eval('#calculator [type=tel],#calculator [type=email]',x=>!x.length),at+': no contact details asked')
+   await next();ok(await page.$eval('#cx-error',x=>x.textContent.length>0)&&await panel()==='1',at+': explains missing answer')
+   await page.click('[name=condition][value=old]');ok(await page.$eval('#cx-systems',x=>!x.hidden),at+': asks about systems in old homes')
+   await page.click('[name=systems][value=unknown]');await fits();if(!demo)await snap('1');await next()
+   ok(await panel()==='2'&&await page.evaluate(()=>document.activeElement.tagName==='LEGEND'),at+': step 2 focused')
+   await page.type('#cx-area','80');await page.click('[data-for=cx-rooms][data-step="1"]');ok(await page.$eval('#cx-rooms',x=>x.value)==='3',at+': stepper')
+   await fits();if(!demo)await snap('2');await next();await page.click('[name=standard][value=medium]');await fits();if(!demo)await snap('3');await next()
+   await page.click('[name=extras][value=kitchen]');await fits();if(!demo)await snap('4');await next()
+   await page.waitForSelector('#cx-result:not([hidden])');await fits();await snap(demo?'demo':'result')
+   const range=await page.$eval('#cx-range',x=>x.textContent)
+   ok(demo?/\d.*€/.test(range):!/\d/.test(range),at+': '+range);ok(await page.$eval('#cx-demo',x=>x.hidden)!==demo,at+': demo label')
+   const href=await page.$eval('#cx-consult',x=>x.getAttribute('href'));ok(!errors.length,at+': '+errors.join());await page.close()
+   if(!demo){const c=await open(browser,href,width,[success]);ok(await c.page.$eval('[name=area]',x=>x.value)==='80'&&await c.page.$eval('#offer-calculator',x=>x.textContent.includes('Среден')&&x.textContent.includes('Кухня')),at+': answers reach the form');if(shots)await(await c.page.$('#offer-calculator')).screenshot({path:path.join(shots,'kalkulator-form-'+width+'.png')});ok(!c.errors.length,c.errors.join());await c.page.close()}
+  }
+ }))
  console.log('Browser gate: '+checks+' checks passed')
 }finally{await Promise.all(browsers.map(b=>b.close()))}

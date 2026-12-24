@@ -1,3 +1,4 @@
+import {fromQuery,describe} from './calculator-options.js';
 // Illustrative planning briefs, not completed projects or market-share estimates.
 export const scenarios=[
  {id:'first-home',label:'Първо собствено жилище',type:'new',goal:'turnkey',area:65,range:'55–70 м²',title:'Двустаен в нова сграда',detail:'От шпакловка и замазка: кухня с вградени уреди, антре с гардероб, пералня и удобен проход към балкона.',priorities:['Съгласуване на кухнята с изводите','Нива на настилките и вратите','Място за съхранение'],service:'/services/finishing-works',palette:['#e8e1d4','#bd9c75','#f9f7ef','#7e8271']},
@@ -11,18 +12,25 @@ const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 export function cleanArea(raw){const n=Number(raw);return typeof raw==='string'&&/^\d{1,4}(?:\.\d{1,2})?$/.test(raw)&&n>=1&&n<=1000?String(n):''}
 export function readContext(search){
  const p=new URLSearchParams(search),s=scenarios.find(x=>x.id===p.get('scenario')),type=p.get('type'),goal=p.get('goal'),level=p.get('level');
+ const calc=fromQuery(p);
  const channel=p.get('src'),source=typeof channel==='string'&&/^(flyer-(mladost|malinova-dolina)|google|instagram|facebook|broker)$/.test(channel)?channel:'';
- return {scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',source};
+ const context={scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',source};
+ // Calculator answers win over scenario defaults: the client has just given them.
+ if(calc)Object.assign(context,{type:{shell:'new',partial:'new',old:'old',unusual:'other'}[calc.condition],goal:context.goal||'turnkey',area:String(calc.area),calc});
+ return context;
 }
 export function makeNotes(fields,context={}){
  const lines=['Източник: /konsultacia'];
  const s=scenarios.find(x=>x.id===context.scenario);
- if(s)lines.push('Вход: '+s.label);
+ // The calculator already holds scenario, level and the exact property type.
+ const calc=context.calc;
+ if(s&&!calc)lines.push('Вход: '+s.label);
  if(context.source&&/^(flyer-(mladost|malinova-dolina)|google|instagram|facebook|broker)$/.test(context.source))lines.push('Маркер на кампания: '+context.source);
- if(own(types,fields.type))lines.push('Имот: '+types[fields.type]);
+ if(own(types,fields.type)&&!(calc&&fields.type===context.type))lines.push('Имот: '+types[fields.type]);
  const area=cleanArea(fields.area);if(area)lines.push('Площ: '+area+' м²');
- if(own(goals,fields.goal))lines.push('Цел: '+goals[fields.goal]);
- if(['0','1','2'].includes(context.level))lines.push('Избрано ниво в калкулатора: '+['База','До ключ','Премиум'][Number(context.level)]);
+ if(own(goals,fields.goal)&&!(calc&&fields.goal==='turnkey'))lines.push('Цел: '+goals[fields.goal]);
+ if(!calc&&['0','1','2'].includes(context.level))lines.push('Избрано ниво в калкулатора: '+['База','До ключ','Премиум'][Number(context.level)]);
+ if(calc)lines.push(...describe(calc));
  lines.push('Описание: '+(String(fields.description||'').trim().slice(0,600)||'Моля, свържете се с мен.'),'Съгласие за обработка на данните за отговор: Да.');
  return lines.join('\n');
 }

@@ -12,6 +12,7 @@ import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
 import {Collection,Offers,Residence} from "./collection"
 import {ClientScenarios} from "./client-scenario-cards"
+import {Calculator} from "./calculator-page"
 import {Coatings,CoatingDetail,isCoating} from "./coatings"
 const projects=existing
 const link=(slug="")=>"/"+slug
@@ -373,4 +374,13 @@ export function renderEdition(cms:Post[]=[]){
  add("contact","Заявете оглед в София","Свържете се с Renovivo по телефон или имейл за оглед и оферта за цялостен ремонт.",<Contact/>)
  page("privacy","Данни","Поверителност","Как използваме данните, които ни предоставяте при запитване за ремонт или оглед.",<section className="prose"><h2>Запитвания</h2><p>Renovivo използва името, телефона или имейла, населеното място и описанието на ремонта, за да се свърже с вас и да обсъди оглед и оферта. При изпращане през сайта Resend доставя заявката по имейл до Renovivo. Ако този канал е недостъпен, заявката може да се обработи и запише чрез Supabase.</p><p>При избор на „Подгответе имейл“ текстът остава в браузъра, докато не го копирате или отворите в приложението си за поща. Изпращането става от вашата поща.</p><h2>Технически услуги</h2><p>Сайтът се обслужва от Vercel. За защита на формата от автоматични заявки използваме hCaptcha, която може да обработва IP адрес и данни за браузъра. Вижте <a href="https://www.hcaptcha.com/privacy">политиката на hCaptcha</a> и <a href="https://www.hcaptcha.com/terms">условията за ползване</a>.</p><p>За въпроси, достъп, поправка или изтриване на изпратена информация пишете на {mail}.</p></section>)
  return pages
+}
+
+// Concept page for the owner's approval: never in the sitemap, never indexed.
+export function renderCalculatorPreview(){
+ const slug="kalkulator",title="Ориентировъчен бюджет за ремонт"
+ const html=renderToStaticMarkup(<html lang="bg"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title+" | Renovivo"}</title><meta name="robots" content="noindex,nofollow"/>
+  <link rel="icon" href="/brand/renovivo-icon-dark.svg"/><link rel="stylesheet" href="/edition/site.css"/><script defer src="/edition/site.js"/><link rel="stylesheet" href="/edition/collection.css"/><link rel="stylesheet" href="/edition/calculator.css"/><script type="module" src="/edition/calculator.js"/></head>
+  <body id="top" className="inner"><Header path={slug}/><main id="main"><Head k="Бюджет" title={title} text="Четири кратки стъпки, около минута. Без регистрация и без телефон."/><Calculator/></main><Footer path={slug}/></body></html>)
+ return "<!doctype html>"+html
 }

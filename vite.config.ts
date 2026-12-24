@@ -56,7 +56,7 @@ function publication(buildEnv: Record<string,string>): Plugin {
         },
       });
       try {
-        const { renderEdition }=await server.ssrLoadModule("/edition/site.tsx");
+        const { renderEdition, renderCalculatorPreview }=await server.ssrLoadModule("/edition/site.tsx");
         const pages:Map<string,string>=renderEdition(posts);
         const entries=[];
         for (const [slug,html] of pages) {
@@ -66,6 +66,11 @@ function publication(buildEnv: Record<string,string>): Plugin {
           fs.mkdirSync(folder,{recursive:true});
           fs.writeFileSync(path.join(folder,"index.html"),html);
           entries.push("  <url><loc>"+canonical+"</loc></url>");
+        }
+        // New pricing concept: preview deployments only, until the owner approves it.
+        if (process.env.VERCEL_ENV !== "production") {
+          fs.mkdirSync("dist/kalkulator",{recursive:true});
+          fs.writeFileSync("dist/kalkulator/index.html",renderCalculatorPreview());
         }
         entries.push("  <url><loc>"+SITE_URL+"/konsultacia</loc></url>");
         fs.writeFileSync("dist/sitemap.xml",['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...entries,'</urlset>',''].join("\n"));
@@ -84,8 +89,8 @@ export default defineConfig(async ({ mode }) => {
   return {
     build: {
       rollupOptions: {
-        input: {portal:path.resolve("edition/portal.js"),explore:path.resolve("edition/explore.js"),walk:path.resolve("edition/walk.js"),index: path.resolve("index.html"), inquiry:path.resolve("edition/inquiry.js"), "offer-inquiry":path.resolve("edition/offer-inquiry.js"), tour: path.resolve("edition/tour.js")},
-        output: {entryFileNames: chunk => ["tour","inquiry","offer-inquiry","walk","portal","explore"].includes(chunk.name) ? "edition/[name].js" : "assets/[name]-[hash].js"},
+        input: {portal:path.resolve("edition/portal.js"),explore:path.resolve("edition/explore.js"),walk:path.resolve("edition/walk.js"),calculator:path.resolve("edition/calculator.js"),index: path.resolve("index.html"), inquiry:path.resolve("edition/inquiry.js"), "offer-inquiry":path.resolve("edition/offer-inquiry.js"), tour: path.resolve("edition/tour.js")},
+        output: {entryFileNames: chunk => ["tour","inquiry","offer-inquiry","walk","portal","explore","calculator"].includes(chunk.name) ? "edition/[name].js" : "assets/[name]-[hash].js"},
       }
     },
     server: {
