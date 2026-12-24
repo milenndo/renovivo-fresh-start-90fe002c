@@ -10,9 +10,11 @@ const site='https://www.renovivo.bg',dist=path.resolve('dist'),shots=process.env
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.json':'application/json','.ico':'image/x-icon'}
 const chrome=process.env.CHROME_PATH||['/usr/bin/google-chrome','/opt/pw-browsers/chromium'].find(existsSync)
 const captcha=`window.hcaptcha={o:null,render(id,o){this.o=o;return 0},reset(){},solve(){this.o.callback('stub-token')}};window[new URL(document.currentScript.src).searchParams.get('onload')]()`
-const browser=await puppeteer.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
+// One browser per width: tabs of a shared browser block each other's screenshots.
+const browsers=[]
+const launch=async()=>{const b=await puppeteer.launch({executablePath:chrome,headless:true,protocolTimeout:30000,args:['--no-sandbox','--disable-dev-shm-usage']});browsers.push(b);return b}
 let checks=0;const ok=(value,message)=>{assert.ok(value,message);checks++}
-async function open(route,width,answers=[]){
+async function open(browser,route,width,answers=[]){
  const page=await browser.newPage(),errors=[],posts=[]
  page.on('pageerror',e=>errors.push(e.message))
  await page.setViewport({width,height:800,isMobile:width<800,hasTouch:width<800})
@@ -39,8 +41,8 @@ async function open(route,width,answers=[]){
 }
 try{
  if(shots)mkdirSync(shots,{recursive:true})
- await Promise.all([360,390,768,1440].map(async width=>{for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/portfolio','/budget','/contact','/konsultacia','/blog']){
-  const {page,errors}=await open(route,width),at=route+' @'+width
+ await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/portfolio','/budget','/contact','/konsultacia','/blog']){
+  const {page,errors}=await open(browser,route,width),at=route+' @'+width
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': horizontal overflow '+await page.evaluate(()=>document.documentElement.scrollWidth))
   ok(await page.$$eval('h1',x=>x.length)===1,at+': one H1')
   if(shots&&width!==768)await page.screenshot({path:path.join(shots,(route.slice(1).replaceAll('/','-')||'home')+'-'+width+'.png')})
@@ -56,13 +58,13 @@ try{
   }
   ok(!errors.length,at+': '+errors.join());await page.close()
  }}))
- const reference='1a2b3c4d-0000-4000-8000-000000000000',success=[200,{success:true,emailSent:true,reference}]
+ const browser=await launch(),reference='1a2b3c4d-0000-4000-8000-000000000000',success=[200,{success:true,emailSent:true,reference}]
  const forms={
   '/konsultacia?type=old&goal=turnkey&area=80':{send:'#offer-submit',status:'#offer-result',draft:'#offer-draft',source:'consultation',fill:async p=>{await p.type('[name=name]','Тест');await p.type('[name=phone]','0880000000');await p.$eval('[name=consent]',x=>x.click())}},
   '/contact':{send:'#send',status:'#status',draft:'#draft',source:'contact',fill:async p=>{await p.type('[name=person]','Тест');await p.type('[name=reply]','test@example.com');await p.type('[name=place]','София');await p.type('[name=plan]','Проверка')}},
  }
  for(const [route,f] of Object.entries(forms))for(const [name,answers] of [['accepted',[success]],['captcha retry',[[422,{error:'CAPTCHA'}],success]],['mail refused',[[502,{error:'MAIL_REJECTED',reference}]]]]){
-  const at=route+' '+name,{page,errors,posts}=await open(route,390,answers)
+  const at=route+' '+name,{page,errors,posts}=await open(browser,route,390,answers)
   await page.waitForFunction(()=>window.hcaptcha?.o);await f.fill(page)
   ok(await page.$eval(f.send,x=>x.disabled),at+': blocked before CAPTCHA')
   const state=()=>page.$eval(f.status,x=>({state:x.dataset.state,text:x.textContent}))
@@ -77,4 +79,4 @@ try{
   ok(!errors.length,at+': '+errors.join());await page.close()
  }
  console.log('Browser gate: '+checks+' checks passed')
-}finally{await browser.close()}
+}finally{await Promise.all(browsers.map(b=>b.close()))}
