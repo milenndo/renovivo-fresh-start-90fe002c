@@ -1,5 +1,5 @@
 import {HCAPTCHA_SITE_KEY} from '../src/lib/captcha'
-import { getDeliveryConfig, submitInquiry } from './inquiry-delivery'
+import { getDeliveryConfig, submitInquiry, referenceText, captchaRefused } from './inquiry-delivery'
 const $=s=>document.querySelector(s)
 const form=$('#request'),send=$('#send'),status=$('#status'),draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
 const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
@@ -73,8 +73,9 @@ form.onsubmit=async e=>{
   const response=await result.json()
   if(!result.ok||response.success!==true){const error=new Error('Unconfirmed');error.httpStatus=result.status;throw error}
   completed=true
-  if(response.emailSent===true){fields.forEach(f=>f.value='');show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo. Благодарим ви!','success',true)}else{prepare(data);show('Получихме отговор от системата, но изпращането на известие по имейл не е потвърдено. Изпратете копие по имейл или се обадете.','error',true)}
+  if(response.emailSent===true){fields.forEach(f=>f.value='');show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo.'+referenceText(response)+' Благодарим ви!','success',true)}else{prepare(data);show('Получихме отговор от системата, но изпращането на известие по имейл не е потвърдено. Изпратете копие по имейл или се обадете.','error',true)}
  }catch(error){
+  if(config.direct&&captchaRefused(error)){show('Проверката за сигурност изтече или не беше приета. Запитването не е изпратено — потвърдете проверката отново.','error',true);return}
   completed=true;prepare(data);show('Не получихме потвърждение за изпращането.'+(Number.isInteger(error?.httpStatus)?' Код: '+error.httpStatus+'.':'')+' Изпратете текста от своята поща или се обадете.','error',true)
  }finally{
   busy=false;token='';$('#email').disabled=false
