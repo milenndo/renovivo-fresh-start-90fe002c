@@ -44,17 +44,16 @@
 
 ## 6. Приемни проверки
 ```bash
-npm ci            # при нови зависимости
+npm ci                    # при нови зависимости
 npm run lint
-npm run build     # включва prerender
-node scripts/verify-prerender.mjs
-# с работещ локален сървър (npm run dev / preview на :8080):
-node scripts/verify-portfolio.mjs
+npm run build             # тестове + build + SEO + съдържание; същото изпълнява Vercel
+npm run verify:browser    # след build: мобилна навигация и форми в Chrome
+npm run smoke:production  # само четене, срещу живия сайт
 ```
 Преглед на живо: Playwright/Chromium локално, mobile 390px и desktop 1440px.
 
 ## 7. Технически карта
-Vite + React + TypeScript + Tailwind + shadcn/ui; Supabase (БД, edge функции); хостинг Vercel (`vercel.json`) + Lovable; CI: `.github/workflows/prerender-deploy.yml`. Маршрути: `vite.config.ts` (`staticRoutes`, `portfolioRoutes`, `localBlogRoutes`). Данни: `src/data/{services,portfolioProjects,apartmentLayouts,blog-*}.ts`.
+Vite + React + TypeScript + Tailwind + shadcn/ui; Supabase (БД, edge функции); хостинг Vercel (`vercel.json`) + Lovable; CI: `.github/workflows/prerender-deploy.yml`. **Публичният сайт се генерира от `edition/site.tsx`**; React приложението в `src/pages` е само на `/_app.html` (неиндексирано). Форми: `edition/*inquiry*.js` → `api/send-inquiry.js`. Данни: `src/data/{services,portfolioProjects,apartmentLayouts,blog-*}.ts`.
 
 ## 8. Отворени въпроси (изискват решение на собственика)
 - `docs/RENOVIVO_LIGHT_ARCHITECTURE_DIRECTION_V1.md` има "Цени" в навигацията, а `.lovable/plan.md` казва "без цени". До решение: **без числа за цени**; страница/калкулатор само като ориентир.
