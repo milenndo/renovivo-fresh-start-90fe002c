@@ -8,7 +8,7 @@ import {chapters,steps,questions} from "./content"
 
 import {Seo,Trail} from "./seo"
 import {Scope,Details} from "./scope"
-import {bathCounts,budget,never,standardNotes,standards,table,works} from "./budget"
+import {bathCounts,defaults,extras,items,lines,money,never,standardNotes,standards,table,total,works} from "./budget"
 import {additions,Studio,Visit,Portal} from "./studio"
 import {homes} from "./homes.js"
 import {Collection,Offers,Residence} from "./collection"
@@ -141,15 +141,19 @@ function FAQ(){
  return <section className="split faq">{tag("Чести въпроси")}<div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 }
 function Budget(){
- const first=works[2]
- return <section className="split budget" id="estimator"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта, изберете вида ремонт, броя бани и стандарта. Ще видите условна сума за труд и материали.</p>
- <p>Сумата събира отделните дейности за жилище с тази площ и брой бани. При повече от три бани смятаме след оглед. Точната цена даваме след оглед и замер, с оферта по позиции.</p></div>
- <div className="calc" data-budget={JSON.stringify({...table,works,standardNotes})}><label htmlFor="area">Площ на жилището в м²</label><input id="area" type="number" inputMode="decimal" min="20" max="300" step="any" defaultValue="80" required/>
+ const first=works[1],start=lines(80,first.id,1,1,defaults[1])
+ return <section className="split budget" id="estimator"><div>{tag("Цена на ремонта")}<h2>Първи ориентир<br/><em>за бюджета.</em></h2><p>Въведете площта, изберете вида ремонт, броя бани и стандарта. Ще видите в какви граници се движи сумата за цялото жилище.</p>
+ <p>Сумата покрива довършителните работи до поставени ключове, контакти и осветителни тела. Мебелите и електроуредите са отделни пера. Включвате ги, ако искате напълно обзаведен дом, и виждате колко струва всяко от тях.</p>
+ <p>При повече от три бани смятаме след оглед. Точната цена даваме след оглед и замер, с оферта по позиции.</p></div>
+ <div className="calc" data-budget={JSON.stringify({...table,works,standardNotes,defaults})}><label htmlFor="area">Площ на жилището в м²</label><input id="area" type="number" inputMode="decimal" min="20" max="300" step="any" defaultValue="80" required/>
  <fieldset><legend>Вид ремонт</legend>{works.map(w=><label key={w.id}><input type="radio" name="work" value={w.id} defaultChecked={w===first}/>{w.label}</label>)}</fieldset>
- <fieldset id="bathField"><legend>Бани и тоалетни</legend><div className="calc-row">{bathCounts.map(n=><label key={n}><input type="radio" name="baths" value={n} defaultChecked={n===1}/>{n}</label>)}</div></fieldset>
+ <fieldset><legend>Бани и тоалетни</legend><div className="calc-row">{bathCounts.map(n=><label key={n}><input type="radio" name="baths" value={n} defaultChecked={n===1}/>{n}</label>)}</div></fieldset>
  <fieldset><legend>Стандарт на изпълнение</legend>{standards.map((label,i)=><label key={label}><input type="radio" name="level" value={i} defaultChecked={i===1}/>{label}</label>)}</fieldset>
- <div className="calc-scope" aria-live="polite"><p><b>Стандарт:</b> <span id="levelNote">{standardNotes[1]}</span></p><p><b>Влиза:</b> <span id="workIn">{first.included}</span></p><p><b>Не влиза:</b> <span id="workOut">{first.excluded}</span></p><p>{never}</p></div>
- <small>Условен бюджет, не оферта</small><output aria-live="polite">{budget(80,first.id,1)}</output>
+ {extras.map(x=><fieldset key={x.legend}><legend>{x.legend}</legend>{x.items.map(o=><label key={o.id}><input type="checkbox" name={o.id} value="1" defaultChecked={defaults[1].includes(o.id)}/>{o.label}</label>)}</fieldset>)}
+ <div className="calc-scope" aria-live="polite"><p><b>Стандарт:</b> <span id="levelNote">{standardNotes[1]}</span></p><p><b>Влиза:</b> <span id="workIn">{first.included}</span></p><p><b>Не влиза:</b> {never}</p></div>
+ <small>Условен бюджет, не оферта</small><output aria-live="polite">{money(total(start))}</output>
+ <dl className="calc-sums"><div><dt>Довършителни работи, труд и материали</dt><dd data-sum="works">{money(start[0]!)}</dd></div>{items.map((x,k)=><div key={x.id} hidden={!start[k+1]}><dt>{x.label}</dt><dd data-sum={x.id}>{start[k+1]&&money(start[k+1]!)}</dd></div>)}</dl>
+ <p className="calc-note">Кухнята и гардеробите са сметнати за обичайна дължина според площта. Диваните, масите, леглата и уредите са по цени в магазините към декември 2026 г.</p>
  {more("konsultacia","Обсъдете бюджета","button")}</div></section>
 }
 function Journal({all=false,posts=articles}){
