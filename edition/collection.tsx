@@ -6,7 +6,7 @@ export function Cover(){
  return <section className="rv-cover">
  <picture><img src="/edition/sofia.webp" alt="Дневна с камина и трапезария с изглед към планината" {...{fetchpriority:'high'}}/></picture>
  <div><div className="tag">Интериорен дизайн и цялостни ремонти в София</div>
- <h1>Проектираме.<br/>Изграждаме.<br/><em>Предаваме до ключ.</em></h1>
+ <h1>Проектираме.<br/>Изграждаме.<br/><em>Предаваме готов дом.</em></h1>
  <p>Разпределението, материалите и строителното изпълнение се решават като един проект. Виждате пространството в 3D преди ремонта и проследявате договорения бюджет и напредъка.</p>
  <div className="rv-links"><a className="button" href="/konsultacia">Безплатна ориентировъчна оферта <Up/></a><a href="/model?home=01">Разгледайте в 3D <Up/></a></div><p style={{fontSize:"14px",margin:"14px 0 0",maxWidth:"48ch"}}>Разберете какво да предвидите за ремонта до 48 часа. Без ангажимент да работите с нас.</p></div>
  <aside><a href="#build">↓ &nbsp; Етапи на ремонта</a><a href="/dnevna">Дневна 54 м² · проектна концепция <Up/></a></aside></section>
@@ -29,7 +29,7 @@ export function Build(){return <section id="build" aria-label="Етапи на �
 const offers=[
  ['Проектиране','Получавате разпределение, интериорна концепция и работни чертежи. Решаваме къде ще са осветлението, контактите и мебелите преди ремонта.','Имам нужда от проект','design'],
  ['Изпълнение','Имате готов проект. Сверяваме го с жилището, изготвяме количествена сметка и поемаме координацията на изпълнението и доставките.','Имам готов проект','build'],
- ['Цялостна услуга','От първия оглед до предаването един ръководител координира проекта и ремонта. В Metra виждате графика, снимките и всяка промяна в цената.','Искам ремонт до ключ','all']
+ ['Цялостна услуга','От първия оглед до предаването един ръководител координира проекта и ремонта. В Metra виждате графика, снимките и всяка промяна в цената.','Искам цялостен ремонт','all']
 ]
 export function Offers(){return <section className="wrap" id="offers"><div className="tag">Работа с Renovivo</div><h2>Проект, изпълнение <em>или и двете.</em></h2><div className="rv-offers">{offers.map(([t,d,l,k],i)=><article key={k}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a className="more" href={'/konsultacia?goal='+({design:'design',build:'execution',all:'design-build'}[k]||'turnkey')+'#forma'}>{l} <Up/></a></article>)}</div></section>}
 export function Collection({all=false}){
@@ -60,7 +60,7 @@ export function Residence({index}:{index:number}){
  {h.rooms.map((r,i)=><text key={i} x={r.x+r.w/2} y={r.z+r.d/2+.1} textAnchor="middle" fill="#373029" fontSize={Math.min(.5,h.width/26)}>{i+1}</text>)}</svg></a>
  <a className="more" href={model+'&stage=plan'}>Подробен план <Up/></a><p>Палитра и материали</p><div className="rv-colors">{Object.values(h.colors).map((c,i)=><i key={i} style={{background:String(c)}}/>)}</div><p>{h.materials.join(' · ')}</p></div>
  <div><p>Изберете стая, за да видите какво проверяваме на място.</p>{h.rooms.map((r,i)=><details key={r.id} open={i===0}><summary>{i+1}. {r.title} · {fmt(r.area)} м²</summary><p>{r.description} {r.check}</p><a className="more" href={model+'&room='+r.id}>Влезте в стаята <Up/></a></details>)}<p>Концепцията показва стила и материалите, не изпълнен обект. Размерите и позициите са ориентировъчни и се уточняват след заснемане.</p></div></section>
- <section className="wrap rv-cost"><div className="tag">Примерна сметка · {h.area} м²</div><h2>{fmt(h.area*(index<4?400:600))} € <em>без ДДС</em></h2><p>Пример за труд и материали при {index<4?400:600} €/м², без уреди и обзавеждане. Вижте сумите по дейности в Metra и как едно ваше решение променя общия бюджет.</p>
- <div className="rv-links"><a className="button" href={'/metra?home='+h.id}>Бюджет и график <Up/></a><a className="more" href={'/budget?area='+h.area+'&level='+(index<4?1:2)+'#estimator'}>Променете площта</a><a className="more" href={'/konsultacia?area='+h.area+'&goal=design-build#forma'}>Обсъдете подобен проект</a></div></section>
+ <section className="wrap rv-cost"><div className="tag">Бюджет · {h.area} м²</div><h2>Колко струва <em>подобен ремонт?</em></h2><p>Изчислете условен бюджет за тази площ според вида ремонт и стандарта. В Metra вижте пример как се следят сумите по дейности.</p>
+ <div className="rv-links"><a className="button" href={'/metra?home='+h.id}>Бюджет и график <Up/></a><a className="more" href={'/budget?area='+h.area+'&work=new&level='+(index<4?1:2)+'#estimator'}>Изчислете бюджета</a><a className="more" href={'/konsultacia?area='+h.area+'&goal=design-build#forma'}>Обсъдете подобен проект</a></div></section>
  <div className="wrap rv-links"><a href="/portfolio">← Всички интериори</a><a href={path(next.area)}>Следва · {next.title} <Up/></a></div></>
 }

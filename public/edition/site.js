@@ -25,19 +25,19 @@
  })
  const calc=$('.calc')
  if(calc){
-  const area=$('#area'),out=$('output'),cta=$('.calc a')
-  const selectedSize=Number(new URLSearchParams(location.search).get("area"))
-  if(selectedSize>0&&selectedSize<=100000)area.value=selectedSize
-  const level=new URLSearchParams(location.search).get('level')
-  if(['0','1','2'].includes(level))all('.calc input[type=radio]')[Number(level)].checked=true
+  const {areas,sums,works,standardNotes}=JSON.parse(calc.dataset.budget),query=new URLSearchParams(location.search)
+  const area=$('#area'),out=$('output'),cta=$('.calc a'),pick=name=>$('.calc [name='+name+']:checked').value
+  const size=Number(query.get('area'));if(size>0)area.value=size
+  for(const name of ['work','level'])all('.calc [name='+name+']').forEach(r=>{if(r.value===query.get(name))r.checked=true})
   function recalc(){
-   const size=area.valueAsNumber,level=Number($('.calc :checked').value)
-   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/konsultacia#forma';return}
-   document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
-   // Conditional budget in EUR per m2 for each level; not an offer.
-   const sum=Math.max(500,Math.round(size*[200,400,600][level]/500)*500)
-   out.textContent='около '+new Intl.NumberFormat('fr-FR').format(sum)+' €'
-   cta.href='/konsultacia?area='+encodeURIComponent(size)+'&level='+level+'#forma'
+   const size=area.valueAsNumber,kind=pick('work'),level=pick('level'),work=works.find(w=>w.id===kind)
+   $('#levelNote').textContent=standardNotes[level];$('#workIn').textContent=work.included;$('#workOut').textContent=work.excluded
+   const valid=size>0&&size<=1000
+   cta.href='/konsultacia?'+(valid?'area='+size+'&':'')+'work='+kind+'&level='+level+(kind==='refresh'?'':'&type='+(kind==='new'?'new':'old')+'&goal=turnkey')+'#forma'
+   if(!area.validity.valid){out.textContent=valid?'Смятаме след оглед':'Въведете площта';return}
+   const i=Math.max(1,areas.findIndex(a=>a>=size)),row=sums[kind][level]
+   const sum=row[i-1]+(row[i]-row[i-1])*(size-areas[i-1])/(areas[i]-areas[i-1])
+   out.textContent='около '+new Intl.NumberFormat('fr-FR').format(Math.round(sum/500)*500)+' €'
   }
   calc.addEventListener('input',recalc);recalc()
  }
