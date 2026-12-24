@@ -23,7 +23,6 @@
   all('[data-screen]').forEach((r,j)=>r.hidden=i!==j)
   all('.report').forEach((r,j)=>r.hidden=i!==j)
  })
- const format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n)
  const calc=$('.calc')
  if(calc){
   const area=$('#area'),out=$('output'),cta=$('.calc a')
@@ -35,8 +34,9 @@
    const size=area.valueAsNumber,level=Number($('.calc :checked').value)
    if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/konsultacia#forma';return}
    document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
-   const [low,high]=[[100,300],[301,500],[500,0]][level]
-   out.textContent=(high?format(size*low)+' – '+format(size*high):'от '+format(size*low))+' €'
+   // Conditional budget in EUR per m2 for each level; not an offer.
+   const sum=Math.max(500,Math.round(size*[200,400,600][level]/500)*500)
+   out.textContent='около '+new Intl.NumberFormat('fr-FR').format(sum)+' €'
    cta.href='/konsultacia?area='+encodeURIComponent(size)+'&level='+level+'#forma'
   }
   calc.addEventListener('input',recalc);recalc()
