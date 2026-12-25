@@ -21,7 +21,7 @@ function Room({id,label}:{id:string,label?:boolean}){
  const s=at(id)
  return <section className={"e-room e-"+id} id={id} data-plan={s.plan}><Photo img={s.img} alt={s.alt} tall={s.tall} label={label}/><div className="t"><h2>{s.title}</h2><p>{s.text}</p></div></section>
 }
-const materials=[["flow","Камък с вишнева жила","стената с огъня, островът, банята"],["smoked","Опушен дъб","шкафовете, стълбата, библиотеката"],["lime","Светъл варовик","подът на долния етаж"],["cherry","Вишнев лак","нишата на входа, масата в дневната"],["petrol","Петролен плат","тихият хол, стаята горе"]]
+const materials=[["flow","Камък с вишнева жила","стената с огъня, островът, банята"],["smoked","Опушен дъб","шкафовете, стълбата, библиотеката"],["lime","Светъл варовик","подът на входа, кухнята и дневната"],["cherry","Вишнев лак","нишата на входа, масата в дневната"],["petrol","Петролен плат","тихият хол, стаята горе"]]
 
 export function Edna(){
  return <div className="edna">
@@ -44,7 +44,7 @@ export function Edna(){
   <Room id="staya-sys-styklen-ygyl"/>
   <Room id="banya-gore"/>
  </div>
- <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><span className="where" aria-live="off"/>{light}</div></aside>
+ <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><p><span className="where" aria-live="off"/><small>Компютърно изображение</small></p>{light}</div></aside>
  <section className="e-stuff"><h2>Пет материала <em>за двата етажа</em></h2><ul>{materials.map(([k,name,where])=><li key={k} className={"m-"+k}><strong>{name}</strong><span>{where}</span></li>)}</ul></section>
  <section className="e-model" id="model">
   <div className="t"><h2>Разгледайте го <em>отвсякъде</em></h2><p hidden>Завъртете модела и изберете стая.</p></div>

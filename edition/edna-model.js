@@ -116,15 +116,20 @@ export async function start(box,{calm}){
  const titles={entry:"Вход",kitchen:"Кухня",cinema:"Тих хол",master:"Спалня",mbath:"Баня",living:"Дневна",gallery:"Галерия",roomA:"Стая с ъглов прозорец",roomB:"Стая със стъклен ъгъл",bath2:"Баня горе"}
  const title=id=>titles[id]||small[id].title
  function pick(id){
+  // при затваряне от клавиатурата фокусът се връща на бутона на стаята
+  if(!id&&card.contains(document.activeElement))picks.querySelector(`[data-id=${room}]`)?.focus({preventScroll:true})
   picks.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)))
   card.hidden=!id;card.replaceChildren()
   if(!id){go(view==="low"||view==="up"?"open":view);return}
   const s=info(id),add=(tag,props,parent=card)=>{const el=Object.assign(document.createElement(tag),props);parent.append(el);return el}
   if(s.img)add("img",{src:`/edna/${s.img}-s.webp`,alt:s.alt,width:800,height:533,decoding:"async"})
-  add("h3",{textContent:title(id)});add("p",{textContent:s.text})
-  if(s.go)add("a",{className:"more",href:"#"+s.go,textContent:"Вижте кадъра"})
+  const text=add("div",{})
+  add("h3",{textContent:title(id)},text);add("p",{textContent:s.text},text)
+  if(s.go)add("a",{className:"more",href:"#"+s.go,textContent:"Вижте кадъра"},text)
   const x=add("button",{type:"button",className:"x",textContent:"×"});x.setAttribute("aria-label","Затворете стаята");x.onclick=()=>pick("")
   go(plan.rooms[id].fl===1?"low":"up",id)
+  // на телефон картата е под модела: показваме двете заедно
+  if(innerWidth<=760)stage.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})
  }
  order.forEach(id=>{const b=document.createElement("button");b.type="button";b.dataset.id=id;b.textContent=title(id);b.setAttribute("aria-pressed","false");b.onclick=()=>pick(b.getAttribute("aria-pressed")==="true"?"":id);picks.append(b)})
  const ray=new Raycaster(),floor=new Plane(new Vector3(0,1,0)),hit=new Vector3()
@@ -147,6 +152,7 @@ export async function start(box,{calm}){
  const nudge=(a,b)=>{const s=new Spherical().setFromVector3(camera.position.clone().sub(orbit.target));s.theta+=a;s.phi=Math.min(orbit.maxPolarAngle,Math.max(orbit.minPolarAngle,s.phi+b));camera.position.copy(orbit.target).add(new Vector3().setFromSpherical(s));orbit.update();paint()}
  const zoom=k=>{turn=null;const d=camera.position.clone().sub(orbit.target);d.setLength(Math.min(90,Math.max(9,d.length()*k)));camera.position.copy(orbit.target).add(d);orbit.update();paint()}
  canvas.addEventListener("keydown",e=>{const k={ArrowLeft:[-.18,0],ArrowRight:[.18,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){e.preventDefault();nudge(...k)}else if(e.key==="+"||e.key==="=")zoom(.85);else if(e.key==="-")zoom(1.18)})
+ box.addEventListener("keydown",e=>{if(e.key==="Escape"&&room)pick("")})
  box.querySelectorAll("[data-view]").forEach(b=>{b.onclick=()=>{if(room)pick("");go(b.dataset.view)}})
  box.querySelectorAll("[data-zoom]").forEach(b=>{b.onclick=()=>zoom(b.dataset.zoom==="1"?.82:1.22)})
  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();stage.classList.remove("live");say("Моделът спря. Презаредете страницата, за да го видите отново.")})

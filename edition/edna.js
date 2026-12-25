@@ -171,6 +171,6 @@ const box=$(".e-model")
 const load=new IntersectionObserver(([e])=>{
  if(!e.isIntersecting)return
  load.disconnect()
- import("./edna-model.js").then(m=>m.start(box,{calm:calm.matches})).catch(()=>{$(".wait",box).textContent="Моделът не може да се покаже на това устройство. Кадрите по-горе показват всички стаи."})
+ import("./edna-model.js").then(m=>m.start(box,{calm:calm.matches})).catch(()=>{$(".wait",box).textContent="Моделът не може да се покаже на това устройство. Кадрите по-горе показват основните стаи."})
 },{rootMargin:"500px 0px"})
 load.observe(box)
