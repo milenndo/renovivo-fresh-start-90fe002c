@@ -41,7 +41,7 @@ async function open(browser,route,width,answers=[]){
 }
 try{
  if(shots)mkdirSync(shots,{recursive:true})
- await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/portfolio','/budget','/contact','/konsultacia','/blog']){
+ await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/portfolio','/edna-linia','/budget','/contact','/konsultacia','/blog']){
   const {page,errors}=await open(browser,route,width),at=route+' @'+width
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': horizontal overflow '+await page.evaluate(()=>document.documentElement.scrollWidth))
   ok(await page.$$eval('h1',x=>x.length)===1,at+': one H1')
