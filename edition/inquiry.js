@@ -1,9 +1,10 @@
 import {HCAPTCHA_SITE_KEY} from '../src/lib/captcha'
 import { getDeliveryConfig, submitInquiry, referenceText, captchaRefused } from './inquiry-delivery'
+import {track} from './events.js'
 const $=s=>document.querySelector(s)
 const form=$('#request'),send=$('#send'),status=$('#status'),draft=$('#draft'),body=$('#draft textarea'),notice=$('#draft p')
-const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['База','До ключ','Премиум'][q.get('level')]
-if(area>=1&&area<=100000&&level)form.elements.plan.value='Планирам цялостен ремонт на '+area+' м². Интересувам се от ниво „'+level+'“. '
+const q=new URLSearchParams(location.search),area=Number(q.get('area')),level=['Базов','Среден','Signature'][q.get('level')]
+if(area>=1&&area<=100000&&level)form.elements.plan.value='Планирам цялостен ремонт на '+area+' м². Интересувам се от стандарт „'+level+'“. '
 const service=new Map([['design','Интересувам се от интериорен проект. '],['build','Имам готов проект и търся екип за изпълнението му. '],['all','Планирам цялостен ремонт с интериорен проект. ']]).get(q.get('service'))
 if(service)form.elements.plan.value=service+([56,78,96,126,148,185,240,310].includes(Number(q.get('ref')))?'Харесах интериора на жилището от '+Number(q.get('ref'))+' м². ':'')
 const endpoint=import.meta.env.VITE_SUPABASE_URL
@@ -13,6 +14,7 @@ let config={direct:false,sitekey:HCAPTCHA_SITE_KEY,legacy:{}},enabled=false
 let token='',busy=false,widget,completed=false,resetting=false
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 const fields=['person','reply','place','plan'].map(n=>form.elements[n])
+form.addEventListener('input',()=>track('consultation_start',{form:'contact'}),{once:true})
 const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/
 function values(){
  const [name,reply,place,plan]=fields.map(f=>f.value.trim())
@@ -73,6 +75,7 @@ form.onsubmit=async e=>{
   const response=await result.json()
   if(!result.ok||response.success!==true){const error=new Error('Unconfirmed');error.httpStatus=result.status;throw error}
   completed=true
+  track('lead_submit_success',{form:'contact'})
   if(response.emailSent===true){fields.forEach(f=>f.value='');show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo.'+referenceText(response)+' Благодарим ви!','success',true)}else{prepare(data);show('Получихме отговор от системата, но изпращането на известие по имейл не е потвърдено. Изпратете копие по имейл или се обадете.','error',true)}
  }catch(error){
   if(config.direct&&captchaRefused(error)){show('Проверката за сигурност изтече или не беше приета. Запитването не е изпратено — потвърдете проверката отново.','error',true);return}

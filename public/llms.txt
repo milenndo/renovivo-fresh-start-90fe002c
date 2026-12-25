@@ -1,6 +1,24 @@
 # Renovivo
 
-> Интериорен дизайн, 3D проектиране, цялостни ремонти на апартаменти и къщи и довършителни работи до ключ в София и околностите. Оферта след оглед, организация на работата и проследяване в Metra.
+> Изпълнител на цялостни ремонти на апартаменти и къщи и на довършителни работи в София и околностите. Оферта след оглед, писмен договор и проследяване на работата в Metra. Към ремонта може да се добави интериорен проект.
+
+## Ремонти и довършителни работи
+
+- [Безплатна ориентировъчна оферта за ремонт](https://www.renovivo.bg/konsultacia) — диапазон в EUR по снимки и описание до 48 часа; точна цена след оглед и замер.
+
+- [Цялостни ремонти в София](https://www.renovivo.bg/)
+- [Обхват и етапи на ремонта](https://www.renovivo.bg/services)
+- [Основен ремонт на апартамент](https://www.renovivo.bg/services/apartment-renovation)
+- [Цялостен ремонт на къща](https://www.renovivo.bg/services/house-renovation)
+- [Довършване на ново жилище](https://www.renovivo.bg/services/finishing-works)
+- [Специализирани декоративни покрития](https://www.renovivo.bg/services/specialized-coatings)
+- [Ремонт на баня](https://www.renovivo.bg/services/bathroom)
+- [Бюджет за ремонт](https://www.renovivo.bg/budget) — четири въпроса за жилището; точна цена след оглед.
+- [Досие на ремонта в Metra](https://www.renovivo.bg/metra)
+- [Нашата работа и интериорни концепции](https://www.renovivo.bg/portfolio) — опит в довършителните работи; интериорите са концепции, не реализирани обекти.
+- [Практични статии](https://www.renovivo.bg/blog)
+- [Заявка за оглед](https://www.renovivo.bg/contact) — +359 89 371 29 19, office@renovivo.bg
+- [Карта на сайта](https://www.renovivo.bg/sitemap.xml)
 
 ## Интериорно проектиране
 
@@ -8,21 +26,3 @@
 - [Виртуална разходка](https://www.renovivo.bg/razhodka)
 - [Дневна с камина и трапезария](https://www.renovivo.bg/dnevna)
 - [Концепция „Шест метра“](https://www.renovivo.bg/edna-linia) — мезонет на две нива; компютърни изображения, не е изпълнен обект.
-
-## Услуги и цени
-
-- [Безплатна ориентировъчна оферта за ремонт](https://www.renovivo.bg/konsultacia) — диапазон в EUR по снимки и описание до 48 часа; точна цена след оглед и замер.
-
-- [Цялостни ремонти в София](https://www.renovivo.bg/)
-- [Обхват и етапи на ремонта до ключ](https://www.renovivo.bg/services)
-- [Основен ремонт на апартамент](https://www.renovivo.bg/services/apartment-renovation)
-- [Цялостен ремонт на къща](https://www.renovivo.bg/services/house-renovation)
-- [Довършване на ново жилище](https://www.renovivo.bg/services/finishing-works)
-- [Специализирани декоративни покрития](https://www.renovivo.bg/services/specialized-coatings)
-- [Ремонт на баня](https://www.renovivo.bg/services/bathroom)
-- [Цени и калкулатор](https://www.renovivo.bg/budget) — ориентировъчни стойности за труд и материали без ДДС.
-- [Досие на ремонта в Metra](https://www.renovivo.bg/metra)
-- [Интериорни концепции](https://www.renovivo.bg/portfolio) — авторски проектни концепции, не реализирани обекти.
-- [Практични статии](https://www.renovivo.bg/blog)
-- [Заявка за оглед](https://www.renovivo.bg/contact) — +359 89 371 29 19, office@renovivo.bg
-- [Карта на сайта](https://www.renovivo.bg/sitemap.xml)

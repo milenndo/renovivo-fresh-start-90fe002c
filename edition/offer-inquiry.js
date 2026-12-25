@@ -1,6 +1,8 @@
 import { HCAPTCHA_SITE_KEY } from '../src/lib/captcha'
 import { getDeliveryConfig, submitInquiry, referenceText, captchaRefused } from './inquiry-delivery'
 import {readContext,makeNotes} from './client-scenarios.js'
+import {describe,toQuery} from './calculator-options.js'
+import {track} from './events.js'
 const $=id=>document.getElementById(id)
 const form=$('offer-form'), send=$('offer-submit'), fallback=$('offer-fallback'), status=$('offer-result'), draft=$('offer-draft'), message=$('offer-message'), mail=$('offer-mail'), copyStatus=$('offer-copy-status')
 const endpoint=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -10,6 +12,8 @@ let token='', widget, busy=false, completed=false, resetting=false
 const editable=new Set(['name','phone','email','description','consent','type','area','goal'])
 const context=readContext(location.search)
 for(const field of ['type','area','goal'])if(form.elements[field]&&context[field])form.elements[field].value=context[field]
+if(context.calc){const note=document.createElement('p'),edit=document.createElement('a');note.className='of-demo';note.id='offer-calculator';edit.href='/budget?'+toQuery(context.calc)+'#estimator';edit.textContent='Променете ги';note.append('От калкулатора: '+describe(context.calc).join(' · ')+'. Ще ги получим заедно със запитването. ',edit);form.querySelector('.rv-project-fields').before(note)}
+form.addEventListener('input',()=>track('consultation_start',{form:'consultation'}),{once:true})
 function show(text,state='info',focus=false){status.textContent=text;status.dataset.state=state;status.style.cssText='padding:14px;margin:12px 0;border:1px solid currentColor;border-radius:8px;font-weight:600;line-height:1.5;color:'+(state==='success'?'#166534':state==='error'?'#9a3412':'#27261f')+';background:'+(state==='success'?'#f0fdf4':state==='error'?'#fff7ed':'#f8f6f0');if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 function refreshLabel(){send.textContent=busy?'Изпращаме…':completed?(status.dataset.state==='success'?'Запитването е изпратено':'Изпращането не е потвърдено'):'Изпратете запитването'}
 function refresh(){send.disabled=!(enabled&&token&&!busy&&!completed);fallback.disabled=busy;refreshLabel()}
@@ -46,6 +50,7 @@ form.addEventListener('submit',async e=>{
   const result=await response.json()
   if(!response.ok||result.success!==true){const error=new Error('Unconfirmed');error.httpStatus=response.status;throw error}
   completed=true
+  track('lead_submit_success',{form:'consultation'})
   if(result.emailSent===true){
    show('Запитването е прието. Пощенската услуга потвърди изпращането на известие до Renovivo.'+referenceText(result)+' Благодарим ви!','success',true)
   }else{

@@ -1,0 +1,65 @@
+production_72421b5,construction_first,action,place_or_change
+/,/,запазен,нова подредба; калкулаторът е преместен на /budget
+/services,/services,запазен,"основно меню; трите входа, обхват, стандарти, процес"
+/budget,/budget,запазен,калкулатор в 4 стъпки; основно меню
+/portfolio,/portfolio,запазен,основно меню „Нашата работа“; опитът е отделен от концепциите
+/edna-linia,/edna-linia,запазен,"футър, начална и „Нашата работа“"
+/dnevna,/dnevna,запазен,без промяна в структурата
+/model,/model,запазен,футър
+/portfolio/apartment-56,/portfolio/apartment-56,запазен,без промяна в структурата
+/portfolio/apartment-78,/portfolio/apartment-78,запазен,без промяна в структурата
+/portfolio/apartment-96,/portfolio/apartment-96,запазен,без промяна в структурата
+/portfolio/apartment-126,/portfolio/apartment-126,запазен,без промяна в структурата
+/portfolio/apartment-148,/portfolio/apartment-148,запазен,без промяна в структурата
+/portfolio/apartment-185,/portfolio/apartment-185,запазен,без промяна в структурата
+/portfolio/apartment-240,/portfolio/apartment-240,запазен,без промяна в структурата
+/portfolio/apartment-310,/portfolio/apartment-310,запазен,без промяна в структурата
+/portfolio/apartment-01,/portfolio/apartment-01,запазен,без промяна в структурата
+/portfolio/apartment-02,/portfolio/apartment-02,запазен,без промяна в структурата
+/portfolio/apartment-03,/portfolio/apartment-03,запазен,без промяна в структурата
+/portfolio/apartment-04,/portfolio/apartment-04,запазен,без промяна в структурата
+/portfolio/apartment-05,/portfolio/apartment-05,запазен,без промяна в структурата
+/about,/about,запазен,"основно меню; изпълнител, стандарти, Metra"
+/metra,/metra,запазен,футър и кратка секция на началната
+/3d-scanning,/3d-scanning,запазен,футър и „Нашата работа“
+/services/specialized-coatings,/services/specialized-coatings,запазен,футър и „Услуги“
+/razhodka,/razhodka,запазен,без промяна в структурата
+/services/interior-design,/services/interior-design,запазен,футър и „Услуги“ на началната
+/services/apartment-renovation,/services/apartment-renovation,запазен,карта „Основен ремонт“
+/services/house-renovation,/services/house-renovation,запазен,без промяна в структурата
+/services/smart-installations,/services/smart-installations,запазен,без промяна в структурата
+/services/drywall-construction,/services/drywall-construction,запазен,без промяна в структурата
+/services/windows-doors,/services/windows-doors,запазен,без промяна в структурата
+/services/finishing-works,/services/finishing-works,запазен,карта „Ново жилище“
+/services/doors-installation,/services/doors-installation,запазен,без промяна в структурата
+/services/custom-furniture,/services/custom-furniture,запазен,без промяна в структурата
+/services/bathroom,/services/bathroom,запазен,без промяна в структурата
+/services/microcement,/services/microcement,запазен,без промяна в структурата
+/services/terrazzo,/services/terrazzo,запазен,без промяна в структурата
+/services/stone-carpet,/services/stone-carpet,запазен,без промяна в структурата
+/services/flake-floor,/services/flake-floor,запазен,без промяна в структурата
+/services/decorative-plaster,/services/decorative-plaster,запазен,без промяна в структурата
+/investitori,/investitori,запазен,футър
+/blog,/blog,запазен,футър и връзки от темите за качество
+/blog/ravninnost-i-finish,/blog/ravninnost-i-finish,запазен,без промяна в структурата
+/blog/parket-i-granitogres-prehod,/blog/parket-i-granitogres-prehod,запазен,без промяна в структурата
+/blog/zvukoizolacia-na-zhilishte,/blog/zvukoizolacia-na-zhilishte,запазен,без промяна в структурата
+/blog/kompaktno-zhilishte-sahranenie,/blog/kompaktno-zhilishte-sahranenie,запазен,без промяна в структурата
+/blog/sravnenie-na-oferti,/blog/sravnenie-na-oferti,запазен,без промяна в структурата
+/blog/dosie-na-remonta,/blog/dosie-na-remonta,запазен,без промяна в структурата
+/blog/osnoven-remont-apartament-sofia-ceni-2026,/blog/osnoven-remont-apartament-sofia-ceni-2026,запазен,без промяна в структурата
+/blog/remont-banya-stapki-vik-hidroizolatsiya,/blog/remont-banya-stapki-vik-hidroizolatsiya,запазен,без промяна в структурата
+/blog/remont-staro-stroitelstvo-panel-epk-sofia,/blog/remont-staro-stroitelstvo-panel-epk-sofia,запазен,без промяна в структурата
+/blog/podgotovka-zhilishte-remont-cheklist,/blog/podgotovka-zhilishte-remont-cheklist,запазен,без промяна в структурата
+/blog/shpaklovka-izravnyavane-steni-kachestvo,/blog/shpaklovka-izravnyavane-steni-kachestvo,запазен,без промяна в структурата
+/blog/kak-da-planirate-remont-step-by-step-2026,/blog/kak-da-planirate-remont-step-by-step-2026,запазен,без промяна в структурата
+/blog/mikrociment-moderno-reshenie-steni-podove,/blog/mikrociment-moderno-reshenie-steni-podove,запазен,без промяна в структурата
+/contact,/contact,запазен,меню на телефон и футър
+/privacy,/privacy,запазен,без промяна в структурата
+/konsultacia,/konsultacia,запазен,основен бутон; приема отговорите от калкулатора
+/nov-dizain,/,301 запазено,съществуващо пренасочване
+/nov-dizain/:path+,/:path+,301 запазено,съществуващо пренасочване
+/innovative-coatings,/services/specialized-coatings,301 запазено,съществуващо пренасочване
+/services/full-renovation,/services,301 запазено,съществуващо пренасочване
+/services/kitchen,/services/custom-furniture,301 запазено,съществуващо пренасочване
+/bezplatna-oferta,/konsultacia,rewrite запазен,съществуващо правило

@@ -23,24 +23,8 @@
   all('[data-screen]').forEach((r,j)=>r.hidden=i!==j)
   all('.report').forEach((r,j)=>r.hidden=i!==j)
  })
- const format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n)
- const calc=$('.calc')
- if(calc){
-  const area=$('#area'),out=$('output'),cta=$('.calc a')
-  const selectedSize=Number(new URLSearchParams(location.search).get("area"))
-  if(selectedSize>0&&selectedSize<=100000)area.value=selectedSize
-  const level=new URLSearchParams(location.search).get('level')
-  if(['0','1','2'].includes(level))all('.calc input[type=radio]')[Number(level)].checked=true
-  function recalc(){
-   const size=area.valueAsNumber,level=Number($('.calc :checked').value)
-   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/konsultacia#forma';return}
-   document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
-   const [low,high]=[[100,300],[301,500],[500,0]][level]
-   out.textContent=(high?format(size*low)+' – '+format(size*high):'от '+format(size*low))+' €'
-   cta.href='/konsultacia?area='+encodeURIComponent(size)+'&level='+level+'#forma'
-  }
-  calc.addEventListener('input',recalc);recalc()
- }
+ // Kept in the page, see edition/events.js. No visitor data.
+ if(location.pathname.startsWith('/services/'))(window.dataLayer=window.dataLayer||[]).push({event:'service_view',service:location.pathname.slice(10)})
  const pins=all('[data-pin]'),decisions=all('[data-decision]')
  function focusDecision(i){
    pins.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))

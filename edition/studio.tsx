@@ -41,7 +41,7 @@ export function Visit({full=false}){
  <div className="walkframe"><img src="/studio/model.webp" width="1250" height="840" alt="Общ модел на жилището с обозначени помещения"/><button className="button" data-loadwalk="">Отворете 3D модела ↗︎</button></div>
  <div className="walknote"><small>Отделен демонстрационен модел</small><p>Изберете стая от модела или включете „Обиколка“. В режим „Свободно“ плъзнете за оглед и докоснете пода за придвижване. На компютър можете да използвате стрелките.</p><a className="more" href="/services/interior-design">Интериорен проект ↗︎</a></div></section>
  return <section className="visittease"><div><span className="tag">Виртуална разходка</span><h2>Минете през <em>стаите.</em></h2><p>Застанете на входа. Вижте какво се открива към дневната и как се стига до кухнята. В триизмерния модел можем да обсъдим проходите и мебелите още преди ремонта.</p><a href="/razhodka" className="button">Започнете разходката ↗︎</a></div>
- <a href="/razhodka" aria-label="Разгледайте триизмерното жилище"><img width="1250" height="840" src="/studio/model.webp" loading="lazy" alt="Модел на апартамент с две спални"/><small>Демонстрационен модел</small></a></section>
+ <a href="/razhodka"><img width="1250" height="840" src="/studio/model.webp" loading="lazy" alt="Виртуална разходка в модел на апартамент с две спални"/><small>Демонстрационен модел</small></a></section>
 }
 export function Portal({full=false}){
  const tabs=[
