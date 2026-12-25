@@ -2,36 +2,12 @@ import {homes} from "./homes.js"
 const Up=()=> <svg className="rv-arrow" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" strokeWidth="1.25"/></svg>
 const src=(id:string,i=0)=>'/gallery/'+id+'-'+i+'.webp'
 const path=(a:number)=>'/portfolio/apartment-'+a
-export function Cover(){
- return <section className="rv-cover">
- <picture><img src="/edition/sofia.webp" alt="Дневна с камина и трапезария с изглед към планината" {...{fetchpriority:'high'}}/></picture>
- <div><div className="tag">Интериорен дизайн и цялостни ремонти в София</div>
- <h1>Проектираме.<br/>Изграждаме.<br/><em>Предаваме готов дом.</em></h1>
- <p>Разпределението, материалите и строителното изпълнение се решават като един проект. Виждате пространството в 3D преди ремонта и проследявате договорения бюджет и напредъка.</p>
- <div className="rv-links"><a className="button" href="/konsultacia">Безплатна ориентировъчна оферта <Up/></a><a href="/model?home=01">Разгледайте в 3D <Up/></a></div><p style={{fontSize:"14px",margin:"14px 0 0",maxWidth:"48ch"}}>Разберете какво да предвидите за ремонта до 48 часа. Без ангажимент да работите с нас.</p></div>
- <aside><a href="#build">↓ &nbsp; Етапи на ремонта</a><a href="/dnevna">Дневна 54 м² · проектна концепция <Up/></a></aside></section>
-}
-const steps=[
- ['Разпределение','Измерваме жилището. С кръгла маса и пейка под прозореца оставяме свободен път до лоджията.'],
- ['Стени и отвори','Съгласуваме отварянето на вратите, местата за вграждане на шкафове и геометрията на повърхностите преди довършителните работи.'],
- ['Инсталации','Съгласуваме контактите с кухненския проект и водните изводи със санитарните прибори. Снимаме трасетата преди затваряне.'],
- ['Тавани','Съобразяваме конструкцията с осветлението и местата, до които ще е нужен достъп за обслужване.'],
- ['Настилки','Съгласуваме нивата по общата дебелина на подовите слоеве. Проверяваме къде се срещат настилките при затворена врата и какви фуги изисква избраната система. Подбираме паркет, гранитогрес, камък и други покрития според натоварването, поддръжката и проекта.'],
- ['Обзавеждане','Сверяваме размерите на кухнята на място. Монтираме мебелите и проверяваме всеки механизъм.'],
- ['Готовият дом','Минаваме заедно през стаите и описваме последните корекции. В досието остават плановете и снимките на скритите работи.']
-]
 export function Build(){return <section id="build" aria-label="Етапи на цялостния ремонт">
  <div className="rv-stage"><div id="explore" data-home="01" data-scroll="true" aria-hidden="true"/>
  <div className="rv-story"><div className="tag">Двустаен · 56 м²</div>
  {steps.map(([t,d],i)=><div hidden={i!==0} data-step={i} key={t}><h2>{t}</h2><p>{d}</p></div>)}
  <div className="rv-ticks">{steps.map(([t],i)=><button type="button" key={t} aria-label={t} aria-pressed={i===0} data-jump={i}>0{i+1}</button>)}</div>
  <div className="rv-links"><a className="more" href="/model?home=01">Влезте в 3D модела <Up/></a><a className="more" href="#offers">Напред ↓</a></div></div></div></section>}
-const offers=[
- ['Проектиране','Получавате разпределение, интериорна концепция и работни чертежи. Решаваме къде ще са осветлението, контактите и мебелите преди ремонта.','Имам нужда от проект','design'],
- ['Изпълнение','Имате готов проект. Сверяваме го с жилището, изготвяме количествена сметка и поемаме координацията на изпълнението и доставките.','Имам готов проект','build'],
- ['Цялостна услуга','От първия оглед до предаването един ръководител координира проекта и ремонта. В Metra виждате графика, снимките и всяка промяна в цената.','Искам цялостен ремонт','all']
-]
-export function Offers(){return <section className="wrap" id="offers"><div className="tag">Работа с Renovivo</div><h2>Проект, изпълнение <em>или и двете.</em></h2><div className="rv-offers">{offers.map(([t,d,l,k],i)=><article key={k}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><a className="more" href={'/konsultacia?goal='+({design:'design',build:'execution',all:'design-build'}[k]||'turnkey')+'#forma'}>{l} <Up/></a></article>)}</div></section>}
 export function Collection({all=false}){
  const primary=homes.filter(h=>['01','02'].includes(h.id))
  const archive=homes.filter(h=>!['01','02'].includes(h.id))

@@ -2,7 +2,7 @@ const root="https://www.renovivo.bg/"
 const business={"@id":root+"#organization"}
 const website={"@id":root+"#website"}
 const city={"@type":"City",name:"София"}
-const parents:Record<string,string>={services:"Услуги",portfolio:"Интериори",blog:"Журнал"}
+const parents:Record<string,string>={services:"Услуги",portfolio:"Нашата работа",blog:"Журнал"}
 function trail(slug:string,title:string){
  const prefix=slug.split("/")[0]
  return [["","Начало"],...(slug.includes("/")?[[prefix,parents[prefix]]]:slug==="edna-linia"?[["portfolio",parents.portfolio]]:[]),[slug,slug==="edna-linia"?"Шест метра":title]]

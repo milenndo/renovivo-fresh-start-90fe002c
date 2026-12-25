@@ -17,7 +17,7 @@ img,svg{display:block;max-width:100%}
 .skip{position:absolute;z-index:9;top:-150px;background:white;padding:15px}
 .skip:focus{top:0}
 ::selection{background:#d7c3a9;color:#231f1c}
-header,nav,.logo,.outline,.button,.more,.bar,.heroBottom,.heroBottom>a,.switch,.heading,.closing,footer aside,.tabs,.calc label,.tag{display:flex;align-items:center}
+header,nav,.logo,.outline,.button,.more,.bar,.heroBottom,.heroBottom>a,.switch,.heading,.closing,footer aside,.tabs,.tag{display:flex;align-items:center}
 header,.heroBottom,.bar,.heading,.closing,footer aside,.tabs{justify-content:space-between}
 header{height:100px;padding:0 4.5vw;position:relative;z-index:5;border-bottom:1px solid var(--line);font-size:14px}
 .home header{position:absolute;inset:0 0 auto;color:white;border-color:#fff5}
@@ -70,7 +70,7 @@ strong{font-weight:580;color:var(--ink)}
 .split>*,.rooms>div>*{min-width:0}
 figure{position:relative;overflow:hidden;background:#d9d3c7;aspect-ratio:1.42}
 figure img,article img{width:100%;height:100%;object-fit:cover}
-figcaption{position:absolute;bottom:10px;right:12px;font-size:9px;color:white;padding:3px 7px;background:#211e19b8;letter-spacing:.09em}
+figcaption{position:absolute;bottom:10px;right:12px;font-size:12px;color:white;padding:4px 9px;background:#211e19cc;letter-spacing:.02em;text-transform:none}
 .portrait{aspect-ratio:4/5}
 details{border-bottom:1px solid var(--line);padding:0 0 1px}
 summary{list-style:none;display:flex;align-items:center;gap:18px;font-size:clamp(18px,1.42vw,26px);padding:22px 0;line-height:1.35}
@@ -101,18 +101,14 @@ details p{margin:0 0 18px;font-size:16px}
 .gallery .bar{margin:24px 0 8px;gap:15px}
 .gallery .arrow{width:30px;height:30px}
 .budget,.feature,.closing{background:var(--sand)}
-.calc-row{display:flex}.calc-row label{flex:1}
-.calc-scope{font-size:14px;line-height:1.6;margin-bottom:26px}.calc-scope p{margin:0 0 8px}.calc-sums{margin:14px 0 18px;font-size:14px;line-height:1.5}.calc-sums div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px;padding:9px 0;border-top:1px solid #d6d0c3}.calc-sums div[hidden],.calc-sums[hidden]{display:none}.calc-sums dd{margin:0;font-weight:500;white-space:nowrap}.calc-note{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 22px}
-.calc{padding:clamp(22px,3.8vw,68px);background:var(--paper)}
-.calc>label,legend{font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:none;color:var(--muted)}
-#area{font-size:32px;max-width:100%;display:block;width:100%;border-bottom:1px solid var(--line);margin:4px 0 23px;font-variant-numeric:tabular-nums}
+legend{font-size:13px;font-weight:500;letter-spacing:.03em;text-transform:none;color:var(--muted)}
 fieldset{margin-bottom:28px}
 fieldset label{gap:12px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
 fieldset label span{margin-left:auto;font-size:14px}
-input[type=radio],.calc input[type=checkbox]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--brown)}
+input[type=radio]{flex:none;width:17px;height:17px;margin:0;accent-color:var(--brown)}
 output{display:block;font:500 clamp(30px,3vw,66px)/1.15 Cormorant,serif;letter-spacing:-.04em;margin:10px 0 26px}
 .faq{grid-template-columns:1fr 2fr;align-items:start;border-bottom:1px solid var(--line)}
-.faq .tag{padding-top:26px}
+.faq h2{margin:14px 0 0}
 .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:65px 2.8vw}
 .stories small{display:block;margin:24px 0 12px}
 .stories h3{font-size:clamp(26px,2.2vw,52px)}
@@ -185,7 +181,6 @@ footer{grid-template-columns:1fr 1fr;gap:40px}
 .rooms>div:nth-child(even) figure{order:0}
 .portrait,.gallery a:nth-child(even) figure{aspect-ratio:1.4}
 .gallery a:nth-child(even){margin:0}
-.faq .tag{padding:0}
 .closing,.heading{align-items:flex-start;flex-direction:column}
 .process h2,.feature h2{margin-top:20px}
 .report p{min-height:0}
@@ -225,10 +220,6 @@ footer div:first-child,footer div:nth-child(2){grid-column:span 2}
 footer .more{white-space:normal;font-size:13px}
 footer aside{font-size:11px}
 footer p{margin:0}
-.calc{padding:19px}
-.calc label{font-size:14px;gap:7px}
-.calc label span{font-size:12px}
-.calc small{letter-spacing:.05em}
 .sample{padding:18px}
 .sample small{font-size:9px}
 .tabs button{font-size:12px}
@@ -241,7 +232,7 @@ article>figure{aspect-ratio:1.35}
 summary{gap:10px}
 }
 @media(max-width:355px){header .outline .arrow{display:none}.switch i{width:15px}.switch{gap:6px}}
-#levelHint{font-size:14px;margin:-8px 0 24px;min-height:3.3em} .intro{scroll-margin:20px}
+.intro{scroll-margin:20px}
 .expand{display:block;position:relative;cursor:zoom-in;overflow:hidden}
 .expand img{width:100%;height:auto}
 .expand span{position:absolute;bottom:12px;left:12px;color:white;font-size:11px;background:#1f1b18bf;padding:3px 8px}

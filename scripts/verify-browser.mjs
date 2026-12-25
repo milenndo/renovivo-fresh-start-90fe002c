@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import {existsSync,mkdirSync,readFileSync,statSync} from 'node:fs'
 import path from 'node:path'
 import puppeteer from 'puppeteer'
+import estimateApi from '../api/estimate.js'
 const site='https://www.renovivo.bg',dist=path.resolve('dist'),shots=process.env.SHOTS
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.json':'application/json','.ico':'image/x-icon'}
 const chrome=process.env.CHROME_PATH||['/usr/bin/google-chrome','/opt/pw-browsers/chromium'].find(existsSync)
@@ -13,6 +14,9 @@ const captcha=`window.hcaptcha={o:null,render(id,o){this.o=o;return 0},reset(){}
 // One browser per width: tabs of a shared browser block each other's screenshots.
 const browsers=[]
 const launch=async()=>{const b=await puppeteer.launch({executablePath:chrome,headless:true,protocolTimeout:30000,args:['--no-sandbox','--disable-dev-shm-usage']});browsers.push(b);return b}
+// The real server function, called in this process. `stage` is the Vercel environment it believes it runs in.
+let stage='production'
+const priceApi=body=>{process.env.VERCEL_ENV=stage;return new Promise(done=>{const res={setHeader(){},status(c){this.code=c;return this},json(b){done([this.code,b])}};estimateApi({method:'POST',headers:{'content-type':'application/json'},body},res)})}
 let checks=0;const ok=(value,message)=>{assert.ok(value,message);checks++}
 async function open(browser,route,width,answers=[]){
  const page=await browser.newPage(),errors=[],posts=[]
@@ -30,6 +34,7 @@ async function open(browser,route,width,answers=[]){
    posts.push(JSON.parse(request.postData()));const [status,body]=answers.shift()
    return request.respond({status,contentType:'application/json',body:JSON.stringify(body)})
   }
+  if(url.pathname==='/api/estimate')return void priceApi(JSON.parse(request.postData())).then(([status,body])=>request.respond({status,contentType:'application/json',body:JSON.stringify(body)}))
   let file=path.join(dist,decodeURIComponent(url.pathname))
   if(!file.startsWith(dist))return request.abort()
   if(existsSync(file)&&statSync(file).isDirectory())file=path.join(file,'index.html')
@@ -41,7 +46,7 @@ async function open(browser,route,width,answers=[]){
 }
 try{
  if(shots)mkdirSync(shots,{recursive:true})
- await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/portfolio','/edna-linia','/budget','/contact','/konsultacia','/blog']){
+ await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/services/interior-design','/portfolio','/edna-linia','/budget','/about','/metra','/investitori','/3d-scanning','/model','/contact','/konsultacia','/blog']){
   const {page,errors}=await open(browser,route,width),at=route+' @'+width
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': horizontal overflow '+await page.evaluate(()=>document.documentElement.scrollWidth))
   ok(await page.$$eval('h1',x=>x.length)===1,at+': one H1')
@@ -78,5 +83,43 @@ try{
   if(shots&&name==='accepted')await page.screenshot({path:path.join(shots,'success-'+f.source+'.png')})
   ok(!errors.length,at+': '+errors.join());await page.close()
  }
+ // Calculator: four steps by keyboard and touch, honest result, answers carried to the enquiry.
+ const events=p=>p.evaluate(()=>window.dataLayer||[])
+ for(const [env,width] of [['production',390],['preview',390],['preview',1440]]){
+  stage=env;const at='/budget '+env+' @'+width,{page,errors,posts}=await open(browser,'/budget',width,[success])
+  const text=id=>page.$eval(id,x=>x.textContent),click=id=>page.$eval(id,x=>x.click()),shown=id=>page.$eval(id,x=>!!x.getClientRects().length)
+  const nextStep=async()=>click('#cx-next'),shot=async name=>{if(shots)await page.screenshot({path:path.join(shots,'calc-'+env+'-'+width+'-'+name+'.png'),fullPage:true})}
+  await nextStep();ok((await text('#cx-error')).includes('състоянието'),at+': step 1 needs an answer')
+  await page.focus('[name=condition][value=old]');await page.keyboard.press('Space');await shot('1');await page.keyboard.press('Enter')
+  ok((await text('#cx-now')).includes('2 от 4'),at+': Enter moves on')
+  await nextStep();ok((await text('#cx-error')).includes('20 и 400'),at+': area is required')
+  await page.type('#cx-area','0');await nextStep();ok(await shown('#cx-area'),at+': zero area refused');await page.$eval('#cx-area',x=>x.value='')
+  await click('[data-area="90"]');ok(await page.$eval('#cx-area',x=>x.value)==='90'&&await page.$eval('#cx-rooms',x=>x.value)==='3',at+': home type fills the numbers')
+  await page.$eval('#cx-area',x=>x.value='');await page.type('#cx-area','80');await click('[data-for=cx-baths][data-step="1"]');await shot('2');await nextStep()
+  ok((await text('#cx-now')).includes('3 от 4'),at+': step 3');await click('[name=standard][value=medium]');await shot('3');await nextStep()
+  await click('[value=cabinets]');await click('[value=heating]');await shot('4');await nextStep()
+  await page.waitForFunction(()=>!document.getElementById('cx-result').hidden)
+  const range=await text('#cx-range'),result=await text('#cx-result');await shot('result')
+  if(env==='production')ok(!/€|EUR/.test(result)&&(await text('#cx-next')).includes('обхвата')&&!await shown('#cx-draft')&&result.includes('Плочки'),at+': scope without any sum')
+  else ok(/^от [\d\s]+ до [\d\s]+ €$/.test(range)&&await shown('#cx-draft')&&/Подово отопление\s*уточнява се отделно/.test(result),at+': labelled range '+range)
+  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': no overflow in the result')
+  const seen=await events(page);ok(seen.map(e=>e.event).join()==='calculator_start,calculator_complete'&&seen[1].result===(env==='production'?'consultation':'range'),at+': events '+JSON.stringify(seen))
+  const href=await page.$eval('#cx-consult',x=>x.href);await page.close()
+  if(width===390){
+   const c=await open(browser,href.replace(site,''),width,[success]);await c.page.waitForFunction(()=>window.hcaptcha?.o)
+   const note=await c.page.$eval('#offer-calculator',x=>x.textContent);ok(note.includes('Старо жилище')&&note.includes('Среден')&&!/€/.test(note),at+': answers shown in the form')
+   await forms['/konsultacia?type=old&goal=turnkey&area=80'].fill(c.page);await c.page.evaluate(()=>hcaptcha.solve());await c.page.$eval('#offer-submit',x=>x.click())
+   await c.page.waitForFunction(()=>document.querySelector('#offer-result').dataset.state==='success')
+   ok(['80 м²','Стандарт: Среден','бани и тоалетни: 2','Подово отопление'].every(t=>c.posts[0].message.includes(t)),at+': answers sent with the enquiry')
+   const sent=await events(c.page);ok(sent.map(e=>e.event).join()==='consultation_start,lead_submit_success'&&!/Тест|0880/.test(JSON.stringify(sent)),at+': events without personal data')
+   const back=await c.page.$eval('#offer-calculator a',x=>x.getAttribute('href'));await c.page.close()
+   const b=await open(browser,back,width);ok(await b.page.$eval('#cx-area',x=>x.value)==='80'&&await b.page.$eval('[value=heating]',x=>x.checked),at+': answers can be changed');await b.page.close()
+  }
+  ok(!errors.length&&!posts.length,at+': '+errors.join())
+ }
+ // Light demo: a wall that is only smooth shows its waves when the lamp grazes it, a flat one does not.
+ {const {page,errors}=await open(browser,'/',390);const spread=()=>page.$$eval('[data-wall]',c=>c.map(x=>{const d=x.getContext('2d').getImageData(0,170,480,1).data,v=[];for(let i=0;i<d.length;i+=4)v.push(d[i]);let t=0;for(let i=8;i<v.length;i++)t+=Math.abs(v[i]-v[i-8]);return t}))
+  const set=v=>page.$eval('#lamp',(x,v)=>{x.value=v;x.dispatchEvent(new Event('input'))},v).then(()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))))
+  await set(100);const [wavy,flat]=await spread();await set(0);const [front]=await spread();ok(wavy>flat*2&&wavy>front*2,'light demo '+[wavy,flat,front]);ok((await page.$eval('#lamp',x=>x.getAttribute('aria-valuetext'))).includes('срещу'),'light demo speaks its position');ok(!errors.length,errors.join());await page.close()}
  console.log('Browser gate: '+checks+' checks passed')
 }finally{await Promise.all(browsers.map(b=>b.close()))}

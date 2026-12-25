@@ -25,8 +25,9 @@ export function quantify(input,index,table=coefficients){
  const g=geometry(input,index,table),{condition,systems}=input;
  const old=condition==='old',partial=condition==='partial';
  // Full replacement only when asked for; "unknown" adds it to the high scenario alone.
+ // "new" keeps the building's risers and panel, but every route follows the client's layout.
  const replace=old&&(systems==='replace'||systems==='unknown'&&index===2);
  const state={old,partial,shell:condition==='shell',replace,remaining:partial?g.c.partialRemaining:1,
-  moved:kind=>g.c[kind+'Moved'+(old?'Old':partial?'Partial':'Shell')],has:key=>input.extras.includes(key)};
+  moved:kind=>systems==='new'?1:g.c[kind+'Moved'+(old?'Old':partial?'Partial':'Shell')],has:key=>input.extras.includes(key)};
  return operations.filter(op=>!op.derived).map(op=>({operation_id:op.id,wbs:op.wbs,name:op.name,unit:op.unit,quantity:round(op.quantity(g,state)),rule:op.rule,provenance:'MODEL '+COEFFICIENTS_VERSION})).filter(line=>line.quantity>0);
 }
