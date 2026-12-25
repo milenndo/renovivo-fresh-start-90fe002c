@@ -26,7 +26,7 @@ export const renovationProject01 = {
   id:"apartment-01",
   number:"01",
   title:t("Апартамент с повече светлина и по-малко излишни детайли","An apartment with more light and fewer distractions"),
-  shortTitle:t("Светъл градски апартамент","Light-filled city apartment"),
+  shortTitle:t("Двустаен, 73 м²","Light-filled city apartment"),
   status:t("Интериорна концепция · визуален пример","Interior concept · illustrative example"),
   category:t("Цялостен ремонт на апартамент","Complete apartment renovation"),
   typology:t("Примерен двустаен апартамент","Illustrative one-bedroom apartment"),

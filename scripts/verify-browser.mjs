@@ -46,7 +46,7 @@ async function open(browser,route,width,answers=[]){
 }
 try{
  if(shots)mkdirSync(shots,{recursive:true})
- await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/services/interior-design','/portfolio','/edna-linia','/budget','/about','/metra','/investitori','/3d-scanning','/model','/contact','/konsultacia','/blog']){
+ await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/services/interior-design','/portfolio','/mezonet','/kak-rabotim','/portfolio/tristaen-75','/budget','/about','/metra','/investitori','/3d-scanning','/model','/contact','/konsultacia','/blog']){
   const {page,errors}=await open(browser,route,width),at=route+' @'+width
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': horizontal overflow '+await page.evaluate(()=>document.documentElement.scrollWidth))
   ok(await page.$$eval('h1',x=>x.length)===1,at+': one H1')
@@ -63,6 +63,19 @@ try{
   }
   ok(!errors.length,at+': '+errors.join());await page.close()
  }}))
+ // The example project: opens by itself, turns pages both ways, shows a room and comes back to the plan.
+ for(const width of [390,1440]){
+  const {page,errors}=await open(await launch(),'/',width),at='book @'+width,now=()=>page.$eval('.bk-sheet',x=>x.dataset.page)
+  await page.$eval('.bk-desk',x=>x.scrollIntoView({block:'center',behavior:'instant'}))
+  await page.waitForFunction(()=>document.querySelector('.bk-cover').hidden&&document.querySelector('.bk-sheet[data-ready]'))
+  ok(await now()==='today',at+': opens on the first page')
+  const go=async(selector,name)=>{await page.$eval(selector,x=>x.click());await page.waitForFunction(n=>document.querySelector('.bk-sheet').dataset.page===n&&!document.querySelector('.bk-leaf')&&document.querySelector('.bk-sheet[data-ready]'),{},name)}
+  await go('.bk-bar [data-step="1"]','new');await go('.bk-bar [data-step="-1"]','today');await go('[data-go="5"]','home')
+  await page.$eval('[data-text=home] [data-pick=kitchen]',x=>x.click())
+  await page.waitForFunction(()=>{const i=document.querySelector('.bk-room:not([hidden]) img');return i&&i.complete&&i.naturalWidth>0})
+  await page.$eval('.bk-back',x=>x.click());ok(await page.$eval('.bk-room',x=>x.hidden),at+': back to the plan')
+  ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': no overflow');ok(!errors.length,at+': '+errors.join());await page.close()
+ }
  const browser=await launch(),reference='1a2b3c4d-0000-4000-8000-000000000000',success=[200,{success:true,emailSent:true,reference}]
  const forms={
   '/konsultacia?type=old&goal=turnkey&area=80':{send:'#offer-submit',status:'#offer-result',draft:'#offer-draft',source:'consultation',fill:async p=>{await p.type('[name=name]','Тест');await p.type('[name=phone]','0880000000');await p.$eval('[name=consent]',x=>x.click())}},

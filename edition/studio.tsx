@@ -25,7 +25,7 @@ export function Studio({full=false}){
  return <section className="studio"><div className="concept">
  <div className="pinphoto"><img src="/studio/56-0.webp" width="768" height="512" loading="lazy" alt="Дневна с кухненска линия и пейка до прозореца"/>
  {points.map(([label,,,x,y],i)=><button type="button" aria-label={label} key={label} data-pin={i} style={{left:x+"%",top:y+"%"}} aria-pressed={i===0}>{i+1}</button>)}<small>Проектна концепция</small></div>
- <div><span className="tag">Интериорно проектиране</span><h2>От идеята <em>до чертежа.</em></h2>
+ <div><span className="tag">Интериорно проектиране</span><h2>Какво съдържа <em>проектът.</em></h2>
  <p>Проектираме целия интериор и планираме ремонта по него. Изберете точка в дневната, за да видите как едно решение променя работата на обекта.</p>
  <div className="decisions">{points.map(([label,title,text],i)=><details key={label} open={i===0} data-decision={i}><summary><small>0{i+1}</small>{label}</summary><p><strong>{title}</strong> {text}</p></details>)}</div>
  <a className="more" href={full?"/portfolio/apartment-56":"/services/interior-design"}>{full?"Вижте целия апартамент":"Какво включва проектът"} ↗︎</a></div>
@@ -40,7 +40,7 @@ export function Visit({full=false}){
  if(full)return <section className="walkpage">
  <div className="walkframe"><img src="/studio/model.webp" width="1250" height="840" alt="Общ модел на жилището с обозначени помещения"/><button className="button" data-loadwalk="">Отворете 3D модела ↗︎</button></div>
  <div className="walknote"><small>Отделен демонстрационен модел</small><p>Изберете стая от модела или включете „Обиколка“. В режим „Свободно“ плъзнете за оглед и докоснете пода за придвижване. На компютър можете да използвате стрелките.</p><a className="more" href="/services/interior-design">Интериорен проект ↗︎</a></div></section>
- return <section className="visittease"><div><span className="tag">Виртуална разходка</span><h2>Минете през <em>стаите.</em></h2><p>Застанете на входа. Вижте какво се открива към дневната и как се стига до кухнята. В триизмерния модел можем да обсъдим проходите и мебелите още преди ремонта.</p><a href="/razhodka" className="button">Започнете разходката ↗︎</a></div>
+ return <section className="visittease"><div><span className="tag">Виртуална разходка</span><h2>3D <em>разходка.</em></h2><p>Застанете на входа. Проверете видимостта към дневната и прохода към кухнята. В триизмерния модел можем да обсъдим проходите и мебелите още преди ремонта.</p><a href="/razhodka" className="button">Започнете разходката ↗︎</a></div>
  <a href="/razhodka"><img width="1250" height="840" src="/studio/model.webp" loading="lazy" alt="Виртуална разходка в модел на апартамент с две спални"/><small>Демонстрационен модел</small></a></section>
 }
 export function Portal({full=false}){
@@ -49,7 +49,7 @@ export function Portal({full=false}){
  ["Срокове","timeline","Какво предстои?","Преди монтажа на кухнята трябва да са готови стените и подът. На графика виждате кои етапи са приети и кога е планиран следващият."],
  ["Отчети","reports","Какво е проверено?","В отчета за дневната виждате кога сме сверили мястото на пендела с масата, преди да завършим тавана."]
  ]
- return <section className="portal"><div><span className="tag">Metra  /  Клиентски портал</span><h2>Вашият ремонт <em>отблизо.</em></h2>
+ return <section className="portal"><div><span className="tag">Metra  /  Клиентски портал</span><h2>Клиентски <em>екрани.</em></h2>
  <p>Отворете клиентските екрани за двустайния апартамент от 56 м². Сменете изгледа, за да проследите едно решение от проекта до отчета.</p>
  <div className="tabs">{tabs.map(([t],i)=><button key={t} data-report={i} aria-pressed={!i}>{t}</button>)}</div>
  <div aria-live="polite">{tabs.map(([t,,q,a],i)=><div className="report" hidden={!!i} key={t}><h3>{q}</h3><p>{a}</p></div>)}</div>
