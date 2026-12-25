@@ -5,7 +5,7 @@ const city={"@type":"City",name:"София"}
 const parents:Record<string,string>={services:"Услуги",portfolio:"Интериори",blog:"Журнал"}
 function trail(slug:string,title:string){
  const prefix=slug.split("/")[0]
- return [["","Начало"],...(slug.includes("/")?[[prefix,parents[prefix]]]:slug==="edna-linia"?[["portfolio",parents.portfolio]]:[]),[slug,slug==="edna-linia"?"Една линия":title]]
+ return [["","Начало"],...(slug.includes("/")?[[prefix,parents[prefix]]]:slug==="edna-linia"?[["portfolio",parents.portfolio]]:[]),[slug,slug==="edna-linia"?"Шест метра":title]]
 }
 export function Trail({slug,title}:{slug:string,title:string}){
  return <div className="trail" role="navigation" aria-label="Път до страницата">{trail(slug,title).map(([path,label])=>path===slug?<span key={path} aria-current="page">{label}</span>:<a key={path} href={"/"+path}>{label}</a>)}</div>

@@ -1,4 +1,4 @@
-import {Scene,PerspectiveCamera,WebGLRenderer,Mesh,MeshBasicMaterial,TextureLoader,SRGBColorSpace,LinearMipmapLinearFilter,Vector2,Vector3,Raycaster,Plane,Shape,ShapeGeometry,BufferGeometry,BufferAttribute,CatmullRomCurve3,TubeGeometry,CanvasTexture,PlaneGeometry,Group,DoubleSide,Spherical} from "three"
+import {Scene,PerspectiveCamera,WebGLRenderer,Mesh,MeshBasicMaterial,TextureLoader,SRGBColorSpace,LinearMipmapLinearFilter,Vector2,Vector3,Raycaster,Plane,Shape,ShapeGeometry,BufferGeometry,BufferAttribute,CanvasTexture,PlaneGeometry,Group,DoubleSide,Spherical} from "three"
 import {OrbitControls} from "three/examples/jsm/controls/OrbitControls.js"
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js"
 import {MeshoptDecoder} from "three/examples/jsm/libs/meshopt_decoder.module.js"
@@ -40,17 +40,6 @@ export async function start(box,{calm}){
  const ground=new Mesh(new PlaneGeometry(512/21,512/21),new MeshBasicMaterial({map:new CanvasTexture(paper),transparent:true,opacity:.3,depthWrite:false}))
  ground.rotation.x=-Math.PI/2;ground.position.y=-.34;scene.add(ground)
 
- /* линията: долният ѝ край стои при долния етаж, горният се качва с горния */
- const cherry=new MeshBasicMaterial({color:CHERRY}),loop=plan.line.loop,line=new Mesh(new BufferGeometry(),cherry)
- const tube=(pts,n)=>new TubeGeometry(new CatmullRomCurve3(pts,false,"catmullrom",.5),n,.032,8)
- const flat=["hall","cross"].map(k=>{const m=new Mesh(tube(plan.line[k].map(p=>at(p[0],p[1],p[2]/100)),4),cherry);scene.add(m);return m})
- scene.add(line)
- function stretch(lift,base){
-  const a=loop[0][2],b=loop.at(-1)[2]
-  line.geometry.dispose()
-  line.geometry=tube(loop.map(p=>at(p[0],p[1],p[2]/100+lift*(base+(1-base)*ease(Math.min(1,Math.max(0,(p[2]-a)/(b-a))))))),220)
- }
-
  /* избрана стая */
  const mark=new Mesh(new BufferGeometry(),new MeshBasicMaterial({color:CHERRY,transparent:true,opacity:.34,side:DoubleSide,depthWrite:false}));mark.visible=false;scene.add(mark)
  const hover=mark.clone();hover.material=mark.material.clone();hover.material.opacity=.2;scene.add(hover)
@@ -71,8 +60,7 @@ export async function start(box,{calm}){
  function paint(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;renderer.render(scene,camera)})}}
  function apply(){
   group.gore.position.y=now.lift*LIFT;fade(group.gore,now.up);fade(group.dolu,now.low);fade(group.sreda,now.low*now.up*Math.max(0,1-now.lift*5))
-  flat.forEach(m=>{m.visible=now.low>.5});line.visible=true;ground.material.opacity=.3*now.low
-  stretch(now.lift*LIFT,now.base)
+  ground.material.opacity=.3*now.low
   for(const m of [mark,hover])if(m.visible)m.position.y=level(plan.rooms[m.userData.id].fl)+.03
  }
  const bounds=(v,id)=>{
