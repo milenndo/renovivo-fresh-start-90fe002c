@@ -499,17 +499,17 @@ const ServiceDetail = () => {
                         </span>
                       </li>
                     </ul>
-                    <Link
-                      to="/#estimator"
+                    <a
+                      href="/budget"
                       className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
                     >
                       <Calculator className="h-4 w-4" />
                       <span>
                         {isEn
-                          ? "Calculate indicative budget (100–500+ €/m²)"
-                          : "Сметнете ориентировъчен бюджет (100–500+ €/м²)"}
+                          ? "Describe your renovation in four steps"
+                          : "Опишете ремонта в четири стъпки"}
                       </span>
-                    </Link>
+                    </a>
                   </CardContent>
                 </Card>
 

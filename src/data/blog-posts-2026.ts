@@ -7,10 +7,10 @@ import plaster from '@/content/blog-2026/shpaklovka.md?raw';
 const articles = [
   {
     slug: 'osnoven-remont-apartament-sofia-ceni-2026',
-    title: 'Колко струва основен ремонт на апартамент в София през 2026 г.? Актуални цени за труд и материали',
-    meta_title: 'Основен ремонт в София: цени за 2026 г. | Renovivo',
-    excerpt: 'Пазарни ориентири за труд и материали, примерна сметка за 70 м² и разходите, които да проверите преди основен ремонт на апартамент в София.',
-    category: 'съвети', tags: ['ремонт на апартамент', 'цени 2026', 'София', 'бюджет'],
+    title: 'От какво зависи цената на основен ремонт на апартамент в София',
+    meta_title: 'Цена на основен ремонт в София: от какво зависи | Renovivo',
+    excerpt: 'Състоянието, обхватът и материалите определят цената на основния ремонт. Вижте какво да поискате в офертата, за да сравнявате еднакви неща.',
+    category: 'съвети', tags: ['ремонт на апартамент', 'оферта', 'София', 'бюджет'],
     image_url: '/images/blog/2026/remont-ceni.webp',
     image_alt: 'Подготвен за довършване апартамент с материали и работна маса', content: prices,
   },
@@ -59,7 +59,7 @@ export const renovationPosts2026 = articles.map((post, index) => ({
   meta_description: post.excerpt,
   reading_time: Math.max(3, Math.ceil(post.content.split(/\s+/).length / 180)),
   created_at: `2026-11-12T08:0${4 - index}:00+02:00`,
-  updated_at: '2026-11-12T09:00:00+02:00',
+  updated_at: '2026-12-25T16:30:00+02:00',
   is_published: true,
   image_caption: 'Проектен пример, генериран с AI. Не представя конкретен изпълнен обект.',
 }));

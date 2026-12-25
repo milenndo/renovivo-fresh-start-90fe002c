@@ -362,20 +362,20 @@ const VirtualTours = () => {
 
 
 
-      {/* Pricing Section */}
+      {/* Packages Section */}
       <section className="py-24 bg-gradient-to-b from-slate-950 to-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <Badge variant="outline" className="mb-4 px-4 py-2 border-primary/30 text-primary">
-              {language === 'bg' ? 'Ценообразуване' : 'Pricing'}
+              {language === 'bg' ? 'Пакети' : 'Packages'}
             </Badge>
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               {language === 'bg' ? 'Изберете пакет' : 'Choose a Package'}
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               {language === 'bg' 
-                ? 'Гъвкави решения за всеки проект. Цените са без ДДС.'
-                : 'Flexible solutions for every project. Prices are VAT exclusive.'}
+                ? 'Изберете какво ви трябва. Цената получавате след запитване.'
+                : 'Choose what you need. You receive a price after an enquiry.'}
             </p>
           </div>
 
@@ -388,10 +388,6 @@ const VirtualTours = () => {
                   <p className="text-muted-foreground text-sm mb-6">
                     {language === 'bg' ? 'За малки пространства' : 'For small spaces'}
                   </p>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-5xl font-bold text-primary">1.5</span>
-                    <span className="text-xl text-muted-foreground">€/m²</span>
-                  </div>
                 </div>
                 
                 <ul className="space-y-4 mb-8">
@@ -435,10 +431,6 @@ const VirtualTours = () => {
                   <p className="text-muted-foreground text-sm mb-6">
                     {language === 'bg' ? 'За професионалисти' : 'For professionals'}
                   </p>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-5xl font-bold text-primary">2.5</span>
-                    <span className="text-xl text-muted-foreground">€/m²</span>
-                  </div>
                 </div>
                 
                 <ul className="space-y-4 mb-8">
@@ -481,10 +473,6 @@ const VirtualTours = () => {
                   <p className="text-muted-foreground text-sm mb-6">
                     {language === 'bg' ? 'Пълен пакет' : 'Full package'}
                   </p>
-                  <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-5xl font-bold text-primary">4</span>
-                    <span className="text-xl text-muted-foreground">€/m²</span>
-                  </div>
                 </div>
                 
                 <ul className="space-y-4 mb-8">
@@ -533,8 +521,8 @@ const VirtualTours = () => {
                   </h4>
                   <p className="text-muted-foreground text-sm">
                     {language === 'bg' 
-                      ? 'Цената е по договаряне. Свържете се с нас за индивидуална оферта.'
-                      : 'Price is negotiable. Contact us for a custom quote.'}
+                      ? 'Свържете се с нас за индивидуална оферта.'
+                      : 'Contact us for a custom quote.'}
                   </p>
                 </div>
                 <Button size="sm" variant="outline" asChild>

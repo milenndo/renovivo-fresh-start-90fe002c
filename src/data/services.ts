@@ -64,7 +64,7 @@ const serviceFAQsBG: Record<string, { question: string; answer: string }[]> = {
     {
       question: "Колко струва цялостен ремонт в София през 2026 г.?",
       answer:
-        "Ориентировъчната инвестиция за цялостен ремонт (труд и материали) в София започва от 100–300 €/м² за базово/инвестиционно ниво, 301–500 €/м² за пълно завършване (Renovivo Comfort) и от 500 €/м² за премиум изпълнение с включени мебели по поръчка. Точната фиксирана цена се определя с детайлна КСС оферта след безплатен оглед.",
+        "Цената зависи от площта, състоянието на жилището, инсталациите, баните и избраните материали. Не публикуваме цена на квадратен метър, защото без оглед тя подвежда. Изпратете запитване със снимки и площ и ще получите оферта за вашето жилище.",
     },
     {
       question: "Трябва ли да присъствам на обекта и да координирам майсторите?",
@@ -197,7 +197,7 @@ const serviceFAQsEN: Record<string, { question: string; answer: string }[]> = {
     {
       question: "How much does a turnkey apartment renovation in Sofia cost in 2026?",
       answer:
-        "Indicative turnkey budgets (labor + materials) in Sofia range from 100–300 €/m² for our Essential/Investment tier, 301–500 €/m² for Turnkey Comfort, and 500+ €/m² for Bespoke Premium including custom furniture. Exact fixed pricing is provided via an itemized Bill of Quantities (BOQ) after a free site inspection.",
+        "The price depends on the area, the condition of the home, the installations, the bathrooms and the materials you choose. We do not publish a rate per square metre, because without a visit it is misleading. Send an enquiry with photos and the area to receive a quote for your home.",
     },
     {
       question: "Can I manage my Sofia property renovation remotely?",
