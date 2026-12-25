@@ -30,7 +30,7 @@ export function Seo({slug,title,description,photo,created_at,updated_at}:Meta){
    breadcrumb:slug?{"@id":url+"#breadcrumb"}:undefined,mainEntity:service||blog?{"@id":url+"#main"}:undefined}
  ]
  if(slug)graph.push({"@type":"BreadcrumbList","@id":url+"#breadcrumb",itemListElement:trail(slug,title).map(([path,name],i)=>({"@type":"ListItem",position:i+1,name,item:root+path}))})
- if(service)graph.push({"@type":"Service","@id":url+"#main",name:title,url,description,image,provider:business,areaServed:city,serviceType:slug==="services"?"Ремонт до ключ":title})
+ if(service)graph.push({"@type":"Service","@id":url+"#main",name:title,url,description,image,provider:business,areaServed:city,serviceType:slug==="services"?"Цялостен ремонт":title})
  if(blog)graph.push({"@type":"BlogPosting","@id":url+"#main",mainEntityOfPage:{"@id":url+"#page"},headline:title,description,image,author:business,publisher:business,inLanguage:"bg-BG",datePublished:created_at,dateModified:updated_at})
  return <>
  <title>{name}</title><meta name="description" content={description}/>

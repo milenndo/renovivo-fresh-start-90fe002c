@@ -6,13 +6,15 @@ export const scenarios=[
  {id:'investment',label:'Инвестиционно жилище',type:'new',goal:'investment',area:58,range:'45–70 м²',title:'Компактен имот за отдаване',detail:'Устойчиви, лесни за обслужване материали, функционална кухня и бюджет според целевия наемател. Без обещание за доходност.',priorities:['Обхват и общ бюджет','Лесна поддръжка','Срок и готовност за ползване'],service:'/investitori',palette:['#f0e9dd','#b59975','#a4a99a','#676661']}
 ];
 export const types={new:'Ново строителство — шпакловка и замазка',finished:'Ново строителство — завършено',old:'Старо жилище',other:'Друг имот'};
-export const goals={turnkey:'Цялостен ремонт до ключ','design-build':'Интериорен проект и изпълнение',execution:'Изпълнение по готов проект',investment:'Подготовка за наем или продажба',design:'Интериорен проект',control:'Инвеститорски контрол'};
+export const goals={turnkey:'Цялостен ремонт','design-build':'Интериорен проект и изпълнение',execution:'Изпълнение по готов проект',investment:'Подготовка за наем или продажба',design:'Интериорен проект',control:'Инвеститорски контрол'};
+const works={new:'Довършване на ново жилище',full:'Основен ремонт'};
+const extras={cabinets:'кухня и гардероби',loose:'диван, маси и легла',appliances:'електроуреди'};
 const own=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 export function cleanArea(raw){const n=Number(raw);return typeof raw==='string'&&/^\d{1,4}(?:\.\d{1,2})?$/.test(raw)&&n>=1&&n<=1000?String(n):''}
 export function readContext(search){
  const p=new URLSearchParams(search),s=scenarios.find(x=>x.id===p.get('scenario')),type=p.get('type'),goal=p.get('goal'),level=p.get('level');
  const channel=p.get('src'),source=typeof channel==='string'&&/^(flyer-(mladost|malinova-dolina)|google|instagram|facebook|broker)$/.test(channel)?channel:'';
- return {scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',source};
+ return {scenario:s?.id||'',type:own(types,type)?type:s?.type||'',goal:own(goals,goal)?goal:s?.goal||'',area:cleanArea(p.get('area'))||String(s?.area||''),level:['0','1','2'].includes(level)?level:'',work:own(works,p.get('work'))?p.get('work'):'',baths:['1','2','3'].includes(p.get('baths'))?p.get('baths'):'',extras:Object.keys(extras).filter(k=>p.get(k)==='1'),source};
 }
 export function makeNotes(fields,context={}){
  const lines=['Източник: /konsultacia'];
@@ -22,7 +24,10 @@ export function makeNotes(fields,context={}){
  if(own(types,fields.type))lines.push('Имот: '+types[fields.type]);
  const area=cleanArea(fields.area);if(area)lines.push('Площ: '+area+' м²');
  if(own(goals,fields.goal))lines.push('Цел: '+goals[fields.goal]);
- if(['0','1','2'].includes(context.level))lines.push('Избрано ниво в калкулатора: '+['База','До ключ','Премиум'][Number(context.level)]);
+ if(own(works,context.work))lines.push('Вид ремонт: '+works[context.work]);
+ if(['1','2','3'].includes(context.baths))lines.push('Бани и тоалетни: '+context.baths);
+ if(['0','1','2'].includes(context.level))lines.push('Стандарт: '+['Базов','Стандарт','Signature'][Number(context.level)]);
+ const chosen=Object.keys(extras).filter(k=>context.extras?.includes(k)).map(k=>extras[k]);if(chosen.length)lines.push('Обзавеждане: '+chosen.join(', '));
  lines.push('Описание: '+(String(fields.description||'').trim().slice(0,600)||'Моля, свържете се с мен.'),'Съгласие за обработка на данните за отговор: Да.');
  return lines.join('\n');
 }

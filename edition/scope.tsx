@@ -1,12 +1,12 @@
 export function Scope(){
  return <section className="prose scope">
- <h2>Какво означава „до ключ“ в офертата?</h2>
+ <h2>Какво точно влиза в офертата?</h2>
  <p>Преди да определим цена, описваме как искате да получите всяка стая. За кухнята например има разлика между готови изводи за уредите и монтирана кухня с работещи уреди. Записваме кой поръчва мебелите, кой ги монтира и кога трябва да пристигнат.</p>
  <h3>Старо или ново строителство</h3>
  <p>При <a href="/services/apartment-renovation">основен ремонт на апартамент</a> започваме с демонтажите и проверката на съществуващите инсталации. При <a href="/services/finishing-works">довършване на ново жилище</a> проверяваме какво е изпълнил строителят и какво трябва да се промени по проекта. При <a href="/services/house-renovation">ремонт на къща</a> планираме връзките между етажите.</p>
  <h3>От чертежа до приемането</h3>
  <p>Сверяваме <a href="/services/interior-design">разпределението</a> с ВиК изводите, контактите и осветлението. След проверката на скритите работи преминаваме към <a href="/services/bathroom">банята</a>, стените, таваните и настилките. Завършваме с договорените монтажи и преглед на всяко помещение заедно с вас.</p>
- <p>Вижте <a href="/budget">ценовите диапазони за труд и материали</a> и <a href="/blog/sravnenie-na-oferti">как да сравните две оферти</a> по количества и обхват.</p></section>
+ <p>Вижте <a href="/budget">от какво зависи цената</a> и <a href="/blog/sravnenie-na-oferti">как да сравните две оферти</a> по количества и обхват.</p></section>
 }
 export function Details({id}:{id:string}){
  const detail:Record<string,JSX.Element>={
@@ -28,5 +28,5 @@ export function Details({id}:{id:string}){
  <p>В офертата отделяме подготовката, покритията и монтажа на санитарията. Вижте <a href="/blog/remont-banya-stapki-vik-hidroizolatsiya">етапите при ремонт на баня</a> и вариант за <a href="/services/microcement">покритие с микроцимент</a>.</p></>
  }
  const consultation=id==="apartment-renovation"?"/konsultacia?type=old&goal=turnkey#forma":id==="finishing-works"?"/konsultacia?type=new&goal=turnkey#forma":"/konsultacia?goal=turnkey#forma"
- return <section className="prose scope">{detail[id]}<p>Планирате цялостен ремонт в София? <a href="/budget">Изчислете ориентировъчен бюджет</a> или <a href={consultation}>заявете консултация</a> за оферта по позиции.</p></section>
+ return <section className="prose scope">{detail[id]}<p>Планирате цялостен ремонт в София? <a href="/budget">Изчислете условен бюджет</a> или <a href={consultation}>заявете консултация</a> за оферта по позиции.</p></section>
 }

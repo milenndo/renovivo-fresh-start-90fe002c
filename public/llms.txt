@@ -1,6 +1,6 @@
 # Renovivo
 
-> Интериорен дизайн, 3D проектиране, цялостни ремонти на апартаменти и къщи и довършителни работи до ключ в София и околностите. Оферта след оглед, организация на работата и проследяване в Metra.
+> Интериорен дизайн, 3D проектиране, цялостни ремонти на апартаменти и къщи и довършителни работи в София и околностите. Оферта след оглед, организация на работата и проследяване в Metra.
 
 ## Интериорно проектиране
 
@@ -14,13 +14,13 @@
 - [Безплатна ориентировъчна оферта за ремонт](https://www.renovivo.bg/konsultacia) — диапазон в EUR по снимки и описание до 48 часа; точна цена след оглед и замер.
 
 - [Цялостни ремонти в София](https://www.renovivo.bg/)
-- [Обхват и етапи на ремонта до ключ](https://www.renovivo.bg/services)
+- [Обхват и етапи на ремонта](https://www.renovivo.bg/services)
 - [Основен ремонт на апартамент](https://www.renovivo.bg/services/apartment-renovation)
 - [Цялостен ремонт на къща](https://www.renovivo.bg/services/house-renovation)
 - [Довършване на ново жилище](https://www.renovivo.bg/services/finishing-works)
 - [Специализирани декоративни покрития](https://www.renovivo.bg/services/specialized-coatings)
 - [Ремонт на баня](https://www.renovivo.bg/services/bathroom)
-- [Цени и калкулатор](https://www.renovivo.bg/budget) — ориентировъчни стойности за труд и материали без ДДС.
+- [Бюджет за ремонт](https://www.renovivo.bg/budget) — условен бюджет за ремонт и довършителни дейности; точна цена след оглед.
 - [Досие на ремонта в Metra](https://www.renovivo.bg/metra)
 - [Интериорни концепции](https://www.renovivo.bg/portfolio) — авторски проектни концепции, не реализирани обекти.
 - [Практични статии](https://www.renovivo.bg/blog)

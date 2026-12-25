@@ -6,7 +6,7 @@
  * навън излиза само крайният диапазон.
  */
 
-export type PresetId = "full" | "refresh" | "bath" | "kitchen";
+export type PresetId = "full" | "new" | "bath" | "kitchen";
 export type TierIndex = 0 | 1 | 2;
 
 export interface EstimateInput {
@@ -39,7 +39,7 @@ interface Op {
 }
 
 const OPS: Op[] = [
-  { c: "prep", q: "A", l: 4.2423, m: 2.0363, p: ["full", "refresh", "kitchen"] },
+  { c: "prep", q: "A", l: 4.2423, m: 2.0363, p: ["full", "new", "kitchen"] },
   { c: "demo", q: "A", l: 9.3331, m: 0.0, p: ["full", "kitchen"] },
   { c: "demo", q: "TW", l: 11.8785, m: 0.0, p: ["full", "bath", "kitchen"] },
   { c: "demo", q: "PLUMB", l: 20.3632, m: 0.0, p: ["full", "bath", "kitchen"] },
@@ -47,50 +47,50 @@ const OPS: Op[] = [
   { c: "demo", q: "DOORS", l: 30.5448, m: 0.0, p: ["full", "kitchen"] },
   { c: "demo", q: "BATH", l: 93.3314, m: 0.0, p: ["full", "bath", "kitchen"] },
   { c: "demo", q: "A", l: 10.1816, m: 4.2423, p: ["full", "kitchen"] },
-  { c: "plumb", q: "PLUMB", l: 27.151, m: 0.0, p: ["full", "bath", "kitchen"] },
-  { c: "plumb", q: "PLUMB", l: 78.059, m: 54.3019, p: ["full", "kitchen"] },
-  { c: "plumb", q: "PLUMB", l: 64.4835, m: 33.9387, p: ["full", "kitchen"] },
-  { c: "plumb", q: "BATH", l: 37.3326, m: 30.5448, p: ["full", "kitchen"] },
-  { c: "plumb", q: "PLUMB", l: 23.7571, m: 10.1816, p: ["full", "bath", "kitchen"] },
-  { c: "plumb", q: "ONE", l: 118.7854, m: 0.0, p: ["full", "kitchen"] },
-  { c: "elec", q: "ELEC3", l: 11.7088, m: 0.0, p: ["full", "kitchen"] },
-  { c: "elec", q: "ELEC", l: 27.151, m: 18.6663, p: ["full", "kitchen"] },
-  { c: "elec", q: "ELEC", l: 8.4847, m: 3.7333, p: ["full", "kitchen"] },
-  { c: "elec", q: "ELEC3", l: 9.3331, m: 4.0726, p: ["full", "kitchen"] },
+  { c: "plumb", q: "PLUMB", l: 27.151, m: 0.0, p: ["full", "new", "bath", "kitchen"] },
+  { c: "plumb", q: "PLUMB", l: 78.059, m: 54.3019, p: ["full", "new", "kitchen"] },
+  { c: "plumb", q: "PLUMB", l: 64.4835, m: 33.9387, p: ["full", "new", "kitchen"] },
+  { c: "plumb", q: "BATH", l: 37.3326, m: 30.5448, p: ["full", "new", "kitchen"] },
+  { c: "plumb", q: "PLUMB", l: 23.7571, m: 10.1816, p: ["full", "new", "bath", "kitchen"] },
+  { c: "plumb", q: "ONE", l: 118.7854, m: 0.0, p: ["full", "new", "kitchen"] },
+  { c: "elec", q: "ELEC3", l: 11.7088, m: 0.0, p: ["full", "new", "kitchen"] },
+  { c: "elec", q: "ELEC", l: 27.151, m: 18.6663, p: ["full", "new", "kitchen"] },
+  { c: "elec", q: "ELEC", l: 8.4847, m: 3.7333, p: ["full", "new", "kitchen"] },
+  { c: "elec", q: "ELEC3", l: 9.3331, m: 4.0726, p: ["full", "new", "kitchen"] },
   { c: "elec", q: "ONE", l: 305.4482, m: 373.3256, p: ["full", "kitchen"] },
-  { c: "elec", q: "ELEC", l: 11.1998, m: 11.8785, p: ["full", "kitchen"] },
-  { c: "elec", q: "LIGHT", l: 37.3326, m: 110.3007, p: ["full", "kitchen"] },
-  { c: "hydro", q: "WP", l: 23.7571, m: 15.2724, p: ["full", "bath", "kitchen"] },
-  { c: "hydro", q: "WPB", l: 10.1816, m: 6.7877, p: ["full", "bath", "kitchen"] },
-  { c: "hydro", q: "ONE", l: 101.8161, m: 0.0, p: ["full", "bath", "kitchen"] },
-  { c: "plaster", q: "WALL", l: 20.3632, m: 8.4847, p: ["full", "refresh"] },
-  { c: "plaster", q: "WALL", l: 12.727, m: 5.0908, p: ["full", "refresh"] },
-  { c: "plaster", q: "CEIL", l: 14.4239, m: 5.0908, p: ["full", "refresh"] },
-  { c: "plaster", q: "WC", l: 2.3757, m: 2.0363, p: ["full", "refresh"] },
+  { c: "elec", q: "ELEC", l: 11.1998, m: 11.8785, p: ["full", "new", "kitchen"] },
+  { c: "elec", q: "LIGHT", l: 37.3326, m: 110.3007, p: ["full", "new", "kitchen"] },
+  { c: "hydro", q: "WP", l: 23.7571, m: 15.2724, p: ["full", "new", "bath", "kitchen"] },
+  { c: "hydro", q: "WPB", l: 10.1816, m: 6.7877, p: ["full", "new", "bath", "kitchen"] },
+  { c: "hydro", q: "ONE", l: 101.8161, m: 0.0, p: ["full", "new", "bath", "kitchen"] },
+  { c: "plaster", q: "WALL", l: 20.3632, m: 8.4847, p: ["full"] },
+  { c: "plaster", q: "WALL", l: 12.727, m: 5.0908, p: ["full", "new"] },
+  { c: "plaster", q: "CEIL", l: 14.4239, m: 5.0908, p: ["full", "new"] },
+  { c: "plaster", q: "WC", l: 2.3757, m: 2.0363, p: ["full", "new"] },
   { c: "screed", q: "A", l: 22.0601, m: 11.8785, p: ["full"] },
-  { c: "screed", q: "TF", l: 27.151, m: 13.5755, p: ["full", "bath"] },
-  { c: "tile", q: "TW", l: 33.9387, m: 44.1203, p: ["full", "bath", "kitchen"] },
-  { c: "tile", q: "TF", l: 30.5448, m: 47.5142, p: ["full", "bath", "kitchen"] },
-  { c: "tile", q: "PERIM2", l: 6.7877, m: 3.3939, p: ["full", "kitchen"] },
-  { c: "floor", q: "FIN", l: 18.6663, m: 40.7264, p: ["full"] },
-  { c: "floor", q: "PERIM", l: 7.6362, m: 8.4847, p: ["full"] },
-  { c: "paint", q: "WC", l: 7.6362, m: 4.2423, p: ["full", "refresh"] },
-  { c: "carp", q: "DOORS", l: 93.3314, m: 458.1723, p: ["full"] },
-  { c: "sanit", q: "BATH", l: 144.2394, m: 492.111, p: ["full", "bath", "kitchen"] },
-  { c: "sanit", q: "BATH", l: 110.3007, m: 390.2949, p: ["full", "bath", "kitchen"] },
-  { c: "sanit", q: "BATH", l: 203.6321, m: 729.6818, p: ["full", "bath", "kitchen"] },
-  { c: "sanit", q: "BATH", l: 76.362, m: 101.8161, p: ["full", "bath", "kitchen"] },
-  { c: "final", q: "A", l: 10.1816, m: 3.3939, p: ["full", "refresh", "kitchen"] },
-  { c: "final", q: "A", l: 6.7877, m: 1.3575, p: ["full", "refresh", "kitchen"] },
-  { c: "final", q: "ONE", l: 203.6321, m: 0.0, p: ["full", "refresh", "kitchen"] },
-  { c: "final", q: "ONE", l: 152.7241, m: 0.0, p: ["full", "refresh", "kitchen"] },
+  { c: "screed", q: "TF", l: 27.151, m: 13.5755, p: ["full", "new", "bath"] },
+  { c: "tile", q: "TW", l: 33.9387, m: 44.1203, p: ["full", "new", "bath", "kitchen"] },
+  { c: "tile", q: "TF", l: 30.5448, m: 47.5142, p: ["full", "new", "bath", "kitchen"] },
+  { c: "tile", q: "PERIM2", l: 6.7877, m: 3.3939, p: ["full", "new", "kitchen"] },
+  { c: "floor", q: "FIN", l: 18.6663, m: 40.7264, p: ["full", "new"] },
+  { c: "floor", q: "PERIM", l: 7.6362, m: 8.4847, p: ["full", "new"] },
+  { c: "paint", q: "WC", l: 7.6362, m: 4.2423, p: ["full", "new"] },
+  { c: "carp", q: "DOORS", l: 93.3314, m: 458.1723, p: ["full", "new"] },
+  { c: "sanit", q: "BATH", l: 144.2394, m: 492.111, p: ["full", "new", "bath", "kitchen"] },
+  { c: "sanit", q: "BATH", l: 110.3007, m: 390.2949, p: ["full", "new", "bath", "kitchen"] },
+  { c: "sanit", q: "BATH", l: 203.6321, m: 729.6818, p: ["full", "new", "bath", "kitchen"] },
+  { c: "sanit", q: "BATH", l: 76.362, m: 101.8161, p: ["full", "new", "bath", "kitchen"] },
+  { c: "final", q: "A", l: 10.1816, m: 3.3939, p: ["full", "new", "kitchen"] },
+  { c: "final", q: "A", l: 6.7877, m: 1.3575, p: ["full", "new", "kitchen"] },
+  { c: "final", q: "ONE", l: 203.6321, m: 0.0, p: ["full", "new", "kitchen"] },
+  { c: "final", q: "ONE", l: 152.7241, m: 0.0, p: ["full", "new", "kitchen"] },
 ];
 
 /** Коефициенти по ниво на изпълнение: [труд, материал] */
 const TIER_FACTOR: [number, number][] = [
-  [0.88, 0.72], // Стандарт
-  [1.0, 1.0],   // Премиум
-  [1.22, 1.85], // Сигнатура
+  [0.88, 0.72], // Базов
+  [1.0, 1.0],   // Стандарт
+  [1.22, 1.85], // Signature
 ];
 
 const DAY_FACTOR = [1, 1.18, 1.45];

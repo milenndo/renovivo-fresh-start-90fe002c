@@ -23,23 +23,37 @@
   all('[data-screen]').forEach((r,j)=>r.hidden=i!==j)
   all('.report').forEach((r,j)=>r.hidden=i!==j)
  })
- const format=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n)
  const calc=$('.calc')
  if(calc){
-  const area=$('#area'),out=$('output'),cta=$('.calc a')
-  const selectedSize=Number(new URLSearchParams(location.search).get("area"))
-  if(selectedSize>0&&selectedSize<=100000)area.value=selectedSize
-  const level=new URLSearchParams(location.search).get('level')
-  if(['0','1','2'].includes(level))all('.calc input[type=radio]')[Number(level)].checked=true
-  function recalc(){
-   const size=area.valueAsNumber,level=Number($('.calc :checked').value)
-   if(!area.validity.valid){out.textContent='Въведете валидна площ';cta.href='/konsultacia#forma';return}
-   document.getElementById("levelHint").textContent=["За базови работи, когато голяма част от съществуващото може да се запази.","За цялостно изпълнение до готови за ползване помещения.","За индивидуални детайли, специални покрития и по-сложна координация."][level]
-   const [low,high]=[[100,300],[301,500],[500,0]][level]
-   out.textContent=(high?format(size*low)+' – '+format(size*high):'от '+format(size*low))+' €'
-   cta.href='/konsultacia?area='+encodeURIComponent(size)+'&level='+level+'#forma'
+  const {areas,sums,extra,works,standardNotes,defaults}=JSON.parse(calc.dataset.budget),query=new URLSearchParams(location.search)
+  const area=$('#area'),out=$('output'),cta=$('.calc a'),pick=name=>$('.calc [name='+name+']:checked').value,boxes=all('.calc [type=checkbox]')
+  const size=Number(query.get('area'));if(size>0)area.value=size
+  for(const name of ['work','baths','level'])all('.calc [name='+name+']').forEach(r=>{if(r.value===query.get(name))r.checked=true})
+  let chosen=boxes.some(b=>query.has(b.name))
+  if(chosen)boxes.forEach(b=>b.checked=query.get(b.name)==='1')
+  const number=n=>new Intl.NumberFormat('fr-FR').format(n),money=([low,high])=>'от '+number(low)+' до '+number(high)+' €'
+  function between(row,size){
+   const i=Math.max(1,areas.findIndex(a=>a>=size)),t=(size-areas[i-1])/(areas[i]-areas[i-1])
+   return [0,1].map(k=>Math.round((row[i-1][k]+(row[i][k]-row[i-1][k])*t)/500)*500)
   }
-  calc.addEventListener('input',recalc);recalc()
+  function recalc(){
+   const size=area.valueAsNumber,kind=pick('work'),level=pick('level'),baths=pick('baths'),known=area.validity.valid,valid=size>0&&size<=1000
+   // Базов стига до мебелите; от Стандарт нагоре мебелите по поръчка са включени, докато клиентът не избере друго.
+   if(!chosen)boxes.forEach(b=>b.checked=defaults[level].includes(b.name))
+   $('#levelNote').textContent=standardNotes[level];$('#workIn').textContent=works.find(w=>w.id===kind).included
+   cta.href='/konsultacia?'+(valid?'area='+size+'&':'')+'work='+kind+'&level='+level+'&baths='+baths+boxes.map(b=>'&'+b.name+'='+(b.checked?1:0)).join('')+'&type='+(kind==='new'?'new':'old')+'&goal=turnkey#forma'
+   $('.calc-sums').hidden=!known
+   if(!known){out.textContent=valid?'Смятаме след оглед':'Въведете площта';return}
+   const total=between(sums[kind][level][baths-1],size)
+   $('[data-sum=works]').textContent=money(total)
+   boxes.forEach(b=>{
+    const cell=$('[data-sum='+b.name+']');cell.parentNode.hidden=!b.checked
+    if(!b.checked)return
+    const part=between(extra[b.name][level],size);cell.textContent=money(part);total[0]+=part[0];total[1]+=part[1]
+   })
+   out.textContent=money(total)
+  }
+  calc.addEventListener('input',e=>{if(e.target.type==='checkbox')chosen=true;recalc()});recalc()
  }
  const pins=all('[data-pin]'),decisions=all('[data-decision]')
  function focusDecision(i){
