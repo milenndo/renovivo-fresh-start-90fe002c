@@ -16,13 +16,13 @@ function Room({id,label}:{id:string,label?:boolean}){
  const s=at(id)
  return <section className={"e-room e-"+id} id={id} data-plan={s.plan}><Photo img={s.img} alt={s.alt} tall={s.tall} label={label}/><div className="t"><h2>{s.title}</h2><p>{s.text}</p></div></section>
 }
-const materials=[["flow","Камък с вишнева жила","стената с огъня, островът, банята"],["smoked","Опушен дъб","шкафовете, стълбата, библиотеката"],["lime","Светъл варовик","подът на входа, кухнята и дневната"],["cherry","Вишнев лак","нишата на входа, масата в дневната"],["petrol","Петролен плат","тихият хол, стаята горе"]]
+const materials=[["flow","Камък с вишнева жила","стената с камината, островът, банята"],["smoked","Опушен дъб","шкафовете, стълбата, библиотеката"],["lime","Светъл варовик","подът на входа, кухнята и дневната"],["cherry","Вишнев лак","нишата на входа, масата в дневната"],["petrol","Петролен плат","втора дневна, стаята горе"]]
 
 export function Edna(){
  return <div className="edna">
  <section className="e-hero" data-plan="entry">
-  <div className="t"><div className="tag">Концепция, върху която работим</div><h1>Шест <em>метра</em></h1>
-  <p>Толкова висока е дневната в този мезонет. Разгледайте двата етажа стая по стая, на дневна и на вечерна светлина.</p>{light}</div>
+  <div className="t"><div className="tag">Примерен проект</div><h1>Мезонет <em>на две нива</em></h1>
+  <p>Дневната е висока шест метра. Разгледайте помещенията на двете нива при дневно и вечерно осветление.</p>{light}</div>
   <Photo img="hero" alt="Дневна, висока два етажа, с каменна стена и стълба" tall first label/>
  </section>
  <div className="e-way">
@@ -49,13 +49,8 @@ export function Edna(){
   <div className="picks" role="group" aria-label="Стаи"/>
   <div className="card" aria-live="polite" hidden/>
  </section>
- <section className="e-next"><h2>Докъде <em>сме стигнали</em></h2><div><p>Апартаментът е истински, а проектът още не е изпълнен. Всички кадри и моделът са компютърни изображения.</p>
-  <ol><li><strong>Готово.</strong> Разпределение, материали, осветление и мебели за двата етажа.</li><li><strong>Предстои.</strong> Точно заснемане на място и проверка на конструкцията от инженер.</li><li><strong>След това.</strong> Мостри на материалите и чертежи за изпълнение.</li></ol>
+ <section className="e-next"><h2>Така <em>работим</em></h2><div><p>Това е примерен проект, не изпълнен обект. Всички кадри и моделът са компютърни изображения.</p>
+  <ol><li><strong>Планиране.</strong> Измерване на място и проверка на конструкцията от инженер.</li><li><strong>Проектиране.</strong> Разпределение, материали, осветление и мебели за двата етажа.</li><li><strong>Изпълнение и предаване.</strong> Започват след одобрен проект.</li></ol>
   <a className="more" href="/portfolio">Още интериорни идеи {arrow}</a></div></section>
  </div>
-}
-/** Карта към концепцията: за началната страница и за „Опит и идеи“. */
-export function EdnaTeaser(){
- return <section className="e-teaser"><a href="/edna-linia" className="e-pic"><picture><source media="(max-width:760px)" srcSet="/edna/obratno-s.webp"/><img src="/edna/obratno.webp" width="1920" height="1280" alt="Дневна на два етажа с библиотека и стълба" loading="lazy" decoding="async"/></picture><span>{chip}</span></a>
- <div><div className="tag">Концепция, върху която работим</div><h2>Шест <em>метра</em></h2><p>Толкова висока е дневната в този мезонет. Разгледайте двата етажа стая по стая, на дневна и на вечерна светлина.</p><a className="more" href="/edna-linia">Разгледайте мезонета {arrow}</a></div></section>
 }

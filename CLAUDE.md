@@ -21,6 +21,12 @@
 5. Структурирани данни само за фактически потвърдена информация.
 6. Светъл дизайн (виж `docs/RENOVIVO_LIGHT_ARCHITECTURE_DIRECTION_V1.md`): без злато/бронз, метални градиенти, черно-жълто; без агресивни анимации и pop-up-и.
 
+7. **Ред на работа пред клиента** (решение на собственика, 25 декември 2026): 1 планиране, 2 проектиране, 3 изпълнение, 4 предаване. Посланието е „прецизно планиране и проектиране“; изпълнението започва след одобрен проект.
+8. **Без имена:** никъде на сайта, в хранилището и в PR няма имена или номера на сгради, адреси, имена на апартаменти, възложители и кодове на обекти. Жилището се описва само с вид и площ, например „Тристаен, 75 м²“.
+9. **Първо стойност, после покана:** началният екран не иска нищо. Поканата за запитване идва след всяко обяснение. Телефонът е само в „Контакти“ и на страницата с формата.
+
+10. **Език на проектант, без клишета** (решение на собственика, 25 декември 2026): заглавията назовават съдържанието с професионален термин, а изреченията съдържат факт, размер, материал или действие. Така: „Планиране на контакти и ключове според индивидуалните ви нужди“, „Функционално разпределение според ежедневието ви“. Не така: „Планът става дом“, „Контактите са там, където ги ползвате“, „Книгата на дома“, „от голи стени до дом“. Без метафори, одухотворяване на предмети, игра на думи и имена на стилове.
+
 ## 3. Защитени зони (не се пипат без изрично одобрение)
 - `src/integrations/supabase/*`, `.env`, `supabase/config.toml`, `supabase/migrations/*`
 - `supabase/functions/*` (чат, имейли, MCP), RLS, `src/pages/Admin.tsx`, `src/hooks/useAdminAuth.ts`, `src/lib/mcp/*`
@@ -55,7 +61,7 @@ npm run smoke:production  # само четене, срещу живия сай�
 Преглед на живо: Playwright/Chromium локално, mobile 390px и desktop 1440px.
 
 ## 7. Технически карта
-Vite + React + TypeScript + Tailwind + shadcn/ui; Supabase (БД, edge функции); хостинг Vercel (`vercel.json`) + Lovable; CI: `.github/workflows/prerender-deploy.yml`. **Публичният сайт се генерира от `edition/site.tsx`**; React приложението в `src/pages` е само на `/_app.html` (неиндексирано). Начална: `edition/home.tsx` + `public/edition/construction.css`. Калкулатор: `edition/calculator*` → `api/estimate.js` → `pricing/*`. Форми: `edition/*inquiry*.js` → `api/send-inquiry.js`. Данни: `src/data/{services,portfolioProjects,apartmentLayouts,blog-*}.ts`.
+Vite + React + TypeScript + Tailwind + shadcn/ui; Supabase (БД, edge функции); хостинг Vercel (`vercel.json`) + Lovable; CI: `.github/workflows/prerender-deploy.yml`. **Публичният сайт се генерира от `edition/site.tsx`**; React приложението в `src/pages` е само на `/_app.html` (неиндексирано). Примерен проект на началната: `edition/book.tsx` + `public/edition/book.{js,css}`. Начална: `edition/home.tsx` + `public/edition/construction.css`. Калкулатор: `edition/calculator*` → `api/estimate.js` → `pricing/*`. Форми: `edition/*inquiry*.js` → `api/send-inquiry.js`. Данни: `src/data/{services,portfolioProjects,apartmentLayouts,blog-*}.ts`.
 
 ## 8. Отворени въпроси (изискват решение на собственика)
 - Ценови каталог, данъчен режим и целеви марж (`docs/pricing/OWNER-DECISIONS.md`) са нужни само за вътрешни оферти. Публичният сайт не показва суми.

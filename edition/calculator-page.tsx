@@ -27,7 +27,7 @@ export function Calculator(){
   </fieldset>
   <p className="cx-error" id="cx-error" role="alert"/>
   <div className="cx-actions"><button type="button" className="more" id="cx-back" hidden>Назад</button><button type="submit" className="button" id="cx-next">Напред</button></div>
-  <noscript><p>За ориентировъчен бюджет се обадете на <a href="tel:+359893712919">+359 89 371 29 19</a> или <a href="/konsultacia">опишете жилището</a>.</p></noscript>
+  <noscript><p>За ориентировъчен бюджет <a href="/konsultacia#forma">опишете жилището във формата</a>.</p></noscript>
  </form>
  <div id="cx-result" hidden>
   <p className="cx-draft" id="cx-draft" hidden>Непотвърдени цени · само за преглед. Сумите не са публична цена на Renovivo.</p>

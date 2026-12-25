@@ -18,13 +18,13 @@ let checked = 0;
 const errors = [];
 const expectedPortfolio = Array.from({ length: 5 }, (_, index) => `/portfolio/apartment-${String(index + 1).padStart(2, "0")}`);
 const portfolioUrls = urls.filter(url => url.pathname.startsWith("/portfolio/"));
-if (portfolioUrls.length !== 13 || expectedPortfolio.some(route => !portfolioUrls.some(url => url.pathname === route))) {
-  errors.push("Sitemap must include exactly 13 interiors");
+if (portfolioUrls.length !== 14 || expectedPortfolio.some(route => !portfolioUrls.some(url => url.pathname === route))) {
+  errors.push("Sitemap must include exactly 14 interiors");
 }
 const portfolioHeadings = new Set();
 const paths=new Set(urls.map(url=>url.pathname));
 const titlesSeen=new Set(), descriptions=new Set(), linked=new Set();
-for (const route of ["/","/model","/dnevna",...[56,78,96,126,148,185,240,310].map(a=>"/portfolio/apartment-"+a),"/budget","/portfolio/apartment-56","/portfolio/apartment-126","/razhodka","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/services/specialized-coatings","/konsultacia","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
+for (const route of ["/","/model","/dnevna","/kak-rabotim","/mezonet","/portfolio/tristaen-75",...[56,78,96,126,148,185,240,310].map(a=>"/portfolio/apartment-"+a),"/budget","/portfolio/apartment-56","/portfolio/apartment-126","/razhodka","/metra","/privacy","/blog","/about","/portfolio","/contact","/3d-scanning","/services/specialized-coatings","/konsultacia","/services",...Array.from(localBlog,slug=>"/blog/"+slug),..."interior-design apartment-renovation house-renovation finishing-works bathroom drywall-construction custom-furniture windows-doors doors-installation microcement terrazzo flake-floor stone-carpet smart-installations".split(" ").map(slug=>"/services/"+slug)]) {
   if(!paths.has(route))errors.push("Missing "+route);
 }
 if(paths.size!==urls.length)errors.push("Duplicate URL");
@@ -69,7 +69,7 @@ for (const url of urls) {
 for(const path of paths)if(!linked.has(path))errors.push("Orphan "+path);
 // Retired addresses must keep redirecting to a page that exists.
 const redirects=JSON.parse(readFileSync(resolve("vercel.json"),"utf8")).redirects;
-for(const [source,destination] of [["/nov-dizain","/"],["/innovative-coatings","/services/specialized-coatings"],["/services/full-renovation","/services"],["/services/kitchen","/services/custom-furniture"]]){
+for(const [source,destination] of [["/nov-dizain","/"],["/edna-linia","/mezonet"],["/innovative-coatings","/services/specialized-coatings"],["/services/full-renovation","/services"],["/services/kitchen","/services/custom-furniture"]]){
   const rule=redirects.find(item=>item.source===source);
   if(!rule||rule.destination!==destination||rule.permanent!==true||!paths.has(destination)||paths.has(source))errors.push("Redirect "+source);
 }

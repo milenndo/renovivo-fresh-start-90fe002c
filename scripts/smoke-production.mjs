@@ -16,7 +16,7 @@ if(expected){
 }
 async function round(){
  critical.length=attention.length=0
- const must={'/':'/konsultacia','/services':'','/services/apartment-renovation':'','/services/finishing-works':'','/portfolio':'','/budget':'id="estimator"','/contact':'id="request"','/konsultacia':'id="offer-form"','/bezplatna-oferta':'id="offer-form"'}
+ const must={'/':'/konsultacia','/services':'','/services/apartment-renovation':'','/services/finishing-works':'','/portfolio':'','/kak-rabotim':'','/portfolio/tristaen-75':'','/mezonet':'','/budget':'id="estimator"','/contact':'id="request"','/konsultacia':'id="offer-form"','/bezplatna-oferta':'id="offer-form"'}
  const page=async(route,marker)=>{try{
   const r=await get(route),html=await r.text(),canonical=route==='/bezplatna-oferta'?'/konsultacia':route
   if(r.status!==200)return critical.push(route+' HTTP '+r.status)

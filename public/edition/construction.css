@@ -65,7 +65,7 @@ footer .cf-secondary{gap:8px;font-size:14px}
 .cf-standards>div p{font-size:16px;margin:12px 0 0}
 
 .cf-steps{padding:0 var(--edge) var(--gap)}
-.cf-steps ol{list-style:none;margin:clamp(28px,3.4vw,56px) 0 34px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.2vw}
+.cf-steps ol{list-style:none;margin:clamp(28px,3.4vw,56px) 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.2vw}
 .cf-steps li{border-top:1px solid var(--brown);padding-top:16px}
 .cf-steps small{color:var(--brown);font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:0}
 .cf-steps h3{font-size:clamp(25px,1.95vw,42px);margin-top:8px}
@@ -111,3 +111,6 @@ footer .cf-secondary{gap:8px;font-size:14px}
 .cf-work dd a{white-space:normal}
 .cf-budget .button{width:100%}
 }
+.hm-ask-link{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;font-weight:500;border-bottom:1px solid;min-height:0;padding:4px 0}
+header nav+.hm-ask-link{margin-left:0}
+@media(max-width:1050px){header nav+.hm-ask-link{margin-left:auto;margin-right:22px}}
