@@ -134,7 +134,9 @@ test('private catalogue is read from the environment value; damaged data is no d
 test('small samples stay NOT_VALIDATED',()=>{assert.equal(validationStatus([]),'NOT_VALIDATED');assert.equal(validationStatus([{role:'calibration'},{role:'validation'},{role:'validation'}]),'NOT_VALIDATED');assert.equal(compareQuantities([{operation_id:'PNT-01',quantity:110}],{'PNT-01':100})[0].relative,.1)})
 
 const {default:handler}=await import('../api/estimate.js')
-async function call(body,env={},headers={},method='POST'){
+async function call(body,extra={},headers={},method='POST'){
+ // The build itself runs on Vercel, so its own environment must not decide a test.
+ const env={VERCEL_ENV:'',RENOVIVO_PRICING_PUBLIC:'',RENOVIVO_PRICING_CATALOG:'',...extra}
  const old={...process.env},log=console.log,logs=[];Object.assign(process.env,env);console.log=x=>logs.push(x)
  const res={setHeader(){},status(c){this.code=c;return this},json(b){this.body=b;return this}}
  try{await handler({method,headers:{'content-type':'application/json','content-length':'200',...headers},body},res)}finally{console.log=log;for(const k of Object.keys(env))old[k]===undefined?delete process.env[k]:process.env[k]=old[k]}
