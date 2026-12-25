@@ -1,4 +1,4 @@
-/* Концепция „Една линия“ */
+/* Концепция „Шест метра“ */
 .edna{--cherry:#8c1d2c;--pad:0px;position:relative;overflow:clip}
 .edna section{position:relative}
 .edna h2{margin:0 0 18px;font-size:clamp(38px,4.2vw,80px)}
@@ -8,12 +8,7 @@
 .edna figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .edna figure>.eve{opacity:0;transition:opacity .55s ease}
 .edna.night figure>.eve.on{opacity:1}
-.edna figure>svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
-.edna figure path,.e-line path{stroke:var(--cherry);stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
-.edna figure path{transition:opacity .55s}
-.edna.night figure path{opacity:0!important}
 .edna figcaption,.e-teaser .e-pic span{position:absolute;z-index:2;right:14px;bottom:14px;background:#26251fcc;color:#fff;padding:6px 10px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;line-height:1.5;margin:0}
-.e-line{position:absolute;z-index:0;overflow:visible;pointer-events:none;max-width:none}
 /* начало */
 .e-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(980px,calc(100svh - 172px))}
 .e-hero .t{position:relative;z-index:1;padding:40px clamp(24px,4vw,80px) 40px var(--edge)}
@@ -56,7 +51,6 @@
 .e-map .e-light button{min-width:76px;padding:0 10px}
 .e-map polygon{fill:#e7e1d5;transition:fill .3s}
 .e-map polygon.here{fill:#d9b3b3}
-.e-map polyline{fill:none;stroke:var(--cherry);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
 /* материали */
 .e-stuff{padding:clamp(110px,13vw,230px) var(--edge) 0}
 .e-stuff ul{list-style:none;margin:clamp(30px,3.6vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 0}
@@ -107,7 +101,6 @@
 .e-teaser h2{margin:24px 0 16px}
 @media(max-width:760px){
  .edna{--pad:26px}
- .edna figure path,.e-line path{stroke-width:1.8px}
  .edna h2{margin-bottom:10px}
  .e-hero{display:block;min-height:0}
  .e-hero .t{padding:16px var(--edge) 34px}

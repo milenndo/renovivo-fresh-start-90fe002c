@@ -1,17 +1,12 @@
 import {stops} from "./edna-text.js"
-import ways from "./edna-ways.json"
 
 type Stop={id:string,plan:string,img:string,title:string,text:string,alt:string,tall?:boolean}
-type Way={h:number,s:number[][][]}
 const arrow=<svg className="arrow" width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 5.5h20m-5-4 5 4-5 4"/></svg>
 const chip="Компютърно изображение · не е изпълнен обект"
-const curve=(points:number[][])=>"M"+points.map(p=>p.join(" ")).join("L")
 
 function Photo({img,alt,tall,first,label}:{img:string,alt:string,tall?:boolean,first?:boolean,label?:boolean}){
- const way=(ways as Record<string,Way>)[img]
  return <figure className={tall?"tall":undefined} data-way={img}>
   <picture><source media="(max-width:760px)" srcSet={"/edna/"+img+"-s.webp"}/><img src={"/edna/"+img+".webp"} width={tall?1600:1920} height={tall?2000:1280} alt={alt} loading={first?"eager":"lazy"} decoding="async"/></picture>
-  {way&&<svg viewBox={`0 0 1000 ${way.h}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">{way.s.map((s,i)=><path key={i} d={curve(s)}/>)}</svg>}
   {label&&<figcaption>{chip}</figcaption>}
  </figure>
 }
@@ -26,9 +21,9 @@ const materials=[["flow","Камък с вишнева жила","стената
 export function Edna(){
  return <div className="edna">
  <section className="e-hero" data-plan="entry">
-  <div className="t"><div className="tag">Концепция, върху която работим</div><h1>Една <em>линия</em></h1>
-  <p>Мезонет с дневна, висока шест метра. Светеща линия тръгва от входната врата, минава през дневната и се качва на горния етаж. Следвайте я.</p>{light}</div>
-  <Photo img="hero" alt="Дневна, висока два етажа, със светеща линия, каменна стена и стълба" tall first label/>
+  <div className="t"><div className="tag">Концепция, върху която работим</div><h1>Шест <em>метра</em></h1>
+  <p>Толкова висока е дневната в този мезонет. Разгледайте двата етажа стая по стая, на дневна и на вечерна светлина.</p>{light}</div>
+  <Photo img="hero" alt="Дневна, висока два етажа, с каменна стена и стълба" tall first label/>
  </section>
  <div className="e-way">
   <Room id="vhod"/>
@@ -48,7 +43,7 @@ export function Edna(){
  <section className="e-stuff"><h2>Пет материала <em>за двата етажа</em></h2><ul>{materials.map(([k,name,where])=><li key={k} className={"m-"+k}><strong>{name}</strong><span>{where}</span></li>)}</ul></section>
  <section className="e-model" id="model">
   <div className="t"><h2>Разгледайте го <em>отвсякъде</em></h2><p hidden>Завъртете модела и изберете стая.</p></div>
-  <div className="stage"><img src="/edna/model.webp" alt="Модел на двата етажа без тавани, свързани със светещата линия" width="1600" height="1000" loading="lazy" decoding="async"/><p className="wait" role="status"/></div>
+  <div className="stage"><img src="/edna/model.webp" alt="Модел на двата етажа без тавани" width="1600" height="1000" loading="lazy" decoding="async"/><p className="wait" role="status"/></div>
   <div className="controls" hidden><div className="floors" role="group" aria-label="Етажи"><button type="button" data-view="open" aria-pressed="true">Двата етажа</button><button type="button" data-view="low" aria-pressed="false">Долен</button><button type="button" data-view="up" aria-pressed="false">Горен</button><button type="button" data-view="shut" aria-pressed="false">Събран</button></div>
   <div className="zoom" role="group" aria-label="Мащаб"><button type="button" data-zoom="1" aria-label="Приближете">+</button><button type="button" data-zoom="-1" aria-label="Отдалечете">−</button></div></div>
   <div className="picks" role="group" aria-label="Стаи"/>
@@ -61,6 +56,6 @@ export function Edna(){
 }
 /** Карта към концепцията: за началната страница и за „Опит и идеи“. */
 export function EdnaTeaser(){
- return <section className="e-teaser"><a href="/edna-linia" className="e-pic"><picture><source media="(max-width:760px)" srcSet="/edna/obratno-s.webp"/><img src="/edna/obratno.webp" width="1920" height="1280" alt="Дневна на два етажа със светеща линия, библиотека и стълба" loading="lazy" decoding="async"/></picture><span>{chip}</span></a>
- <div><div className="tag">Концепция, върху която работим</div><h2>Една <em>линия</em></h2><p>Мезонет с дневна, висока шест метра. Една светеща линия води от вратата до горния етаж. Минете по нея, стая по стая.</p><a className="more" href="/edna-linia">Следвайте линията {arrow}</a></div></section>
+ return <section className="e-teaser"><a href="/edna-linia" className="e-pic"><picture><source media="(max-width:760px)" srcSet="/edna/obratno-s.webp"/><img src="/edna/obratno.webp" width="1920" height="1280" alt="Дневна на два етажа с библиотека и стълба" loading="lazy" decoding="async"/></picture><span>{chip}</span></a>
+ <div><div className="tag">Концепция, върху която работим</div><h2>Шест <em>метра</em></h2><p>Толкова висока е дневната в този мезонет. Разгледайте двата етажа стая по стая, на дневна и на вечерна светлина.</p><a className="more" href="/edna-linia">Разгледайте мезонета {arrow}</a></div></section>
 }
