@@ -1,6 +1,7 @@
 // Read-only check of the live site after a deployment. It never sends an
 // enquiry: the two POST probes are refused before the mail provider is called.
 // Exit codes: 0 healthy, 1 needs attention, 2 critical regression (site broken).
+import {findPrices} from './public-prices.mjs'
 const base=(process.env.SMOKE_BASE||'https://www.renovivo.bg').replace(/\/$/,'')
 const expected=(process.env.EXPECT_RELEASE||'').slice(0,12),wait=Number(process.env.WAIT_SECONDS||0)*1000
 const pause=ms=>new Promise(r=>setTimeout(r,ms))
@@ -34,9 +35,11 @@ async function round(){
   (async()=>{try{
    const urls=[...(await (await get('/sitemap.xml')).text()).matchAll(/<loc>https:\/\/www\.renovivo\.bg([^<]*)<\/loc>/g)].map(m=>m[1]||'/')
    if(urls.length<50)critical.push('sitemap '+urls.length+' URLs')
-   const bad=(await Promise.all(urls.map(async u=>(await get(u,{method:'HEAD'})).status===200?'':u))).filter(Boolean)
+   const priced=[]
+   const bad=(await Promise.all(urls.map(async u=>{const r=await get(u),html=await r.text();if(findPrices(html).length)priced.push(u);return r.status===200?'':u}))).filter(Boolean)
+   if(priced.length)attention.push('pages with a price: '+priced.slice(0,8).join(' '))
    if(bad.length)(bad.length>5?critical:attention).push('sitemap not 200: '+bad.slice(0,8).join(' '))
-   console.log('Sitemap: '+(urls.length-bad.length)+'/'+urls.length+' URLs return 200')
+   console.log('Sitemap: '+(urls.length-bad.length)+'/'+urls.length+' URLs return 200, '+priced.length+' show a price')
   }catch(e){attention.push('sitemap '+e.name)}})(),
   (async()=>{try{
    const s=await status();if(!s.ready)attention.push('mail or CAPTCHA configuration is not ready')

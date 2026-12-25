@@ -106,13 +106,12 @@
 @media(max-width:530px){
 #clientDemo table,#clientDemo tbody,#clientDemo tfoot{display:block}
 #clientDemo thead{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
-#clientDemo table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:var(--mt-border);padding:12px 0}
+#clientDemo table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:var(--mt-border);padding:12px 0}
 #clientDemo table tr th{grid-column:1/-1;font-size:14px;font-weight:600;line-height:1.35;padding:0 0 7px;display:flex;align-items:start;gap:8px;justify-content:space-between;border:0}
 #clientDemo table tr th small{font-size:11px;white-space:nowrap;margin-top:3px}
 #clientDemo table tr td{text-align:left;font-size:14px;padding:0;border:0}
-#clientDemo table td:before{display:block;color:var(--mt-gray);font-size:11px;content:"Труд";font-weight:400}
-#clientDemo table td:nth-child(3):before{content:"Материали"}
-#clientDemo table td:nth-child(4):before{content:"Общо"}
+#clientDemo table td:before{display:block;color:var(--mt-gray);font-size:11px;content:"Измерва се в";font-weight:400}
+#clientDemo table td:nth-child(3):before{content:"Състояние"}
 #clientDemo table td:last-child{text-align:right;font-weight:600}
 }
 #clientDemo summary{padding:0}

@@ -77,7 +77,7 @@ export function Steps(){
   <ol>{steps.map(([t,d],i)=><li key={t}><small>{num(i)}</small><h3>{t}</h3><p>{d}</p></li>)}</ol>{more("services","Какво влиза в ремонта")}</section>
 }
 export function BudgetCall(){
- return <section className="cf-budget"><div><h2>Какъв бюджет <em>да предвидите?</em></h2><p>{showsSums?"Четири кратки стъпки, без телефон и имейл. Точната цена идва след оглед.":"Опишете ремонта в четири кратки стъпки и вижте какво влиза в него. Сумата даваме след разговор и оглед."}</p></div>{more("budget",showsSums?"Изчислете бюджета":"Опишете ремонта","button")}</section>
+ return <section className="cf-budget"><div>{showsSums?<h2>Какъв бюджет <em>да предвидите?</em></h2>:<h2>Искате цена <em>за вашия ремонт?</em></h2>}<p>{showsSums?"Четири кратки стъпки, без телефон и имейл. Точната цена идва след оглед.":"Опишете жилището в четири кратки стъпки и изпратете запитване. Цената получавате от нас след разговор и оглед."}</p></div>{more("budget",showsSums?"Изчислете бюджета":"Опишете ремонта","button")}</section>
 }
 export function MetraShort(){
  return <section className="cf-metra"><div><h2>Ремонтът ви <em>на едно място.</em></h2><p>В Metra се събират графикът, снимките и решенията по жилището. Снимките на скритите трасета остават при вас и след предаването.</p>{more("metra","Разгледайте примерен ремонт")}</div>

@@ -81,14 +81,15 @@ export const copy = {
     nav: l("Стъпки на процеса", "Process steps"), // new
   },
   calc: {
-    eyebrow: l("ПЛАНИРАНЕ НА БЮДЖЕТА", "PLAN YOUR BUDGET"), // existing
-    h2a: l("Започнете с ориентир.", "Begin with an estimate."), // existing
-    h2b: l("Продължете с точна оферта.", "Continue with a precise quote."), // existing
+    eyebrow: l("ВАШИЯТ РЕМОНТ", "YOUR RENOVATION"),
+    h2a: l("Започнете с обхвата.", "Begin with the scope."),
+    h2b: l("Продължете с точна оферта.", "Continue with a precise quote."),
     text: l(
-      "Посочете типа проект, площта и желаното ниво на завършване. Калкулаторът дава предварителен диапазон, който уточняваме след оглед и избор на материали.",
-      "Choose the project type, the area and the desired finishing level. The calculator gives a preliminary range that we confirm after a visit and material selection.",
-    ), // V1 §5
-    under: l("Резултатът е информативен и не представлява договорна оферта.", "The result is indicative and is not a contractual quotation."), // V1 §5
+      "Посочете състоянието на жилището, площта и желаното ниво на завършване.",
+      "Choose the condition of the home, the area and the desired finishing level.",
+    ),
+    under: l("Цената получавате след запитване и оглед.", "You receive the price after an enquiry and a visit."),
+    cta: l("Опишете ремонта", "Describe your renovation"),
   },
   detail: {
     eyebrow: l("ДЕТАЙЛЪТ ИМА ЗНАЧЕНИЕ", "DETAILS MATTER"), // existing

@@ -53,13 +53,6 @@ const comparisonData = [
     terrazzo: "7-10 дни",
     flakeFloor: "2-3 дни",
     stoneCarpet: "1-2 дни"
-  },
-  {
-    feature: "Ориентировъчна цена",
-    microcement: "34 €/кв.м",
-    terrazzo: "68 €/кв.м",
-    flakeFloor: "49 €/кв.м",
-    stoneCarpet: "58 €/кв.м"
   }
 ];
 

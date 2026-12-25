@@ -1,5 +1,6 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
+import { findPrices } from "./public-prices.mjs";
 
 const dist = resolve("dist");
 const sitemap = readFileSync(resolve(dist, "sitemap.xml"), "utf8");
@@ -78,5 +79,10 @@ if(home.includes('id="estimator"'))errors.push("The calculator belongs to /budge
 if(!readFileSync(resolve(dist,"budget/index.html"),"utf8").includes('id="estimator"'))errors.push("/budget missing calculator");
 // The 3D explorer lives on /model since the client-journey release (PR #13).
 if(!readFileSync(resolve(dist,"model/index.html"),"utf8").includes('id="explore"'))errors.push("/model missing 3D explorer");
+// Owner's decision: no prices anywhere, including scripts, structured data and articles from the CMS.
+for(const file of readdirSync(dist,{recursive:true}).filter(f=>/\.(html|js|json|txt|xml|md|svg)$/.test(f))){
+  const found=findPrices(readFileSync(resolve(dist,file),"utf8"));
+  if(found.length)errors.push(file+" shows a price ("+found.length+"): "+found.slice(0,3).join(" | "));
+}
 if(errors.length){console.error(errors);process.exit(1)}
 console.log("Verified "+checked+" pages, metadata, internal links and images.");
