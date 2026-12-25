@@ -47,7 +47,8 @@ for (const url of urls) {
   if ((html.match(/<h1[ >]/g)||[]).length!==1) errors.push(route+" expected one H1");
   const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1]||"{}")["@graph"];
   if (!graph?.some(node=>node.url===url.href) || (route!=="/" && !graph?.some(node=>node["@type"]==="BreadcrumbList")))errors.push(route+" structured data");
-  for(const [,value] of html.matchAll(/(?:href|src|srcSet)="(\/[^"?#]*)/gi)){
+  const sets=[...html.matchAll(/srcSet="([^"]+)"/gi)].flatMap(m=>m[1].split(",").map(x=>x.trim().split(/\s/)[0]).filter(x=>x.startsWith("/")));
+  for(const value of new Set([...[...html.matchAll(/\s(?:href|src)="(\/[^"?#]*)/gi)].map(m=>m[1]),...sets])){
     if(paths.has(value))linked.add(value);
     else if(!existsSync(resolve(dist,value.slice(1))))errors.push(route+" missing "+value);
   }
@@ -56,6 +57,11 @@ for (const url of urls) {
     if (!heading || portfolioHeadings.has(heading)) errors.push(route + ": missing or duplicated project heading");
     portfolioHeadings.add(heading);
     if (!html.includes(`/images/portfolio/${route.split("/").at(-1)}/hall.webp`)) errors.push(route + ": missing project-specific hallway image");
+  }
+  // A link to a section must land on a section that exists.
+  for(const [,target,id] of html.matchAll(/\shref="(\/[^"?#]*)?(?:\?[^"#]*)?#([\w-]+)"/gi)){
+    const page=resolve(dist,(target||route).slice(1)||".","index.html");
+    if(id!=="top"&&existsSync(page)&&!readFileSync(page,"utf8").includes(`id="${id}"`))errors.push(route+" broken section link "+(target||"")+"#"+id);
   }
   checked++;
 }
@@ -67,7 +73,9 @@ for(const [source,destination] of [["/nov-dizain","/"],["/innovative-coatings","
   if(!rule||rule.destination!==destination||rule.permanent!==true||!paths.has(destination)||paths.has(source))errors.push("Redirect "+source);
 }
 const home=readFileSync(resolve(dist,"index.html"),"utf8");
-if(!home.includes("Цялостни ремонти")||!home.includes('id="estimator"')||!home.includes("/konsultacia"))errors.push("Homepage missing content");
+for(const text of ["Цялостни ремонти","довършителни работи",'href="/konsultacia"','href="/portfolio"','href="/budget"','id="uslugi"','id="process"'])if(!home.includes(text))errors.push("Homepage missing "+text);
+if(home.includes('id="estimator"'))errors.push("The calculator belongs to /budget, not to the homepage");
+if(!readFileSync(resolve(dist,"budget/index.html"),"utf8").includes('id="estimator"'))errors.push("/budget missing calculator");
 // The 3D explorer lives on /model since the client-journey release (PR #13).
 if(!readFileSync(resolve(dist,"model/index.html"),"utf8").includes('id="explore"'))errors.push("/model missing 3D explorer");
 if(errors.length){console.error(errors);process.exit(1)}

@@ -84,8 +84,8 @@ export default defineConfig(async ({ mode }) => {
   return {
     build: {
       rollupOptions: {
-        input: {portal:path.resolve("edition/portal.js"),explore:path.resolve("edition/explore.js"),walk:path.resolve("edition/walk.js"),index: path.resolve("index.html"), inquiry:path.resolve("edition/inquiry.js"), "offer-inquiry":path.resolve("edition/offer-inquiry.js"), tour: path.resolve("edition/tour.js")},
-        output: {entryFileNames: chunk => ["tour","inquiry","offer-inquiry","walk","portal","explore"].includes(chunk.name) ? "edition/[name].js" : "assets/[name]-[hash].js"},
+        input: {portal:path.resolve("edition/portal.js"),explore:path.resolve("edition/explore.js"),walk:path.resolve("edition/walk.js"),index: path.resolve("index.html"), inquiry:path.resolve("edition/inquiry.js"), "offer-inquiry":path.resolve("edition/offer-inquiry.js"), tour: path.resolve("edition/tour.js"), edna: path.resolve("edition/edna.js"), calculator: path.resolve("edition/calculator.js")},
+        output: {entryFileNames: chunk => ["tour","inquiry","offer-inquiry","walk","portal","explore","edna","calculator"].includes(chunk.name) ? "edition/[name].js" : "assets/[name]-[hash].js"},
       }
     },
     server: {
