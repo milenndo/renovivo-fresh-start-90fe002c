@@ -17,9 +17,10 @@ const services=[
  {title:"Основен ремонт",result:"Старото жилище получава нови инсталации, бани и повърхности.",image:"apartment-renovation",alt:"Изравняване на под в старо жилище с открита тухлена стена",scope:["Демонтаж и извозване","Нови ток и вода","Изравняване, бани, подове и врати"],url:"services/apartment-renovation",cta:"Как протича основният ремонт"},
  {title:"Довършителни работи",result:"Един етап, изпълнен докрай: стени, тавани, мансарда или настилки.",image:"drywall-attic",alt:"Монтаж на гипсокартон по скосен таван с покривен прозорец",scope:["Гипсокартон, мансарди и окачени тавани","Шпакловка и боядисване","Паркет, плочки и декоративни покрития"],url:"services#works",cta:"Всички довършителни работи"}
 ]
-export function Services(){
+// `first`: on /services the cards open the page, so their first image is the largest thing on screen.
+export function Services({first=false}){
  return <section className="wrap cf-services" id="uslugi"><h2>Откъде започва <em>вашият ремонт?</em></h2>
-  <div className="cf-cards">{services.map(s=><article key={s.title}>{photo(`/images/services/${s.image}.webp`,s.alt)}<h3>{s.title}</h3><p>{s.result}</p><ul>{s.scope.map(x=><li key={x}>{x}</li>)}</ul>{more(s.url,s.cta)}</article>)}</div>
+  <div className="cf-cards">{services.map((s,i)=><article key={s.title}>{photo(`/images/services/${s.image}.webp`,s.alt,"cf-photo",first&&!i)}<h3>{s.title}</h3><p>{s.result}</p><ul>{s.scope.map(x=><li key={x}>{x}</li>)}</ul>{more(s.url,s.cta)}</article>)}</div>
   <p className="cf-addon">Нужен ви е и проект? Към ремонта добавяме <a href="/services/interior-design">интериорен проект</a> с планове и детайли за изпълнение. Работим и по готов проект на ваш дизайнер.</p>
  </section>
 }
@@ -41,7 +42,7 @@ export function Work({full=false}){
 // Principles taken only from verified Interior Lab records; see docs/construction-first/EVIDENCE.csv.
 const topics=[
  ["Равнинност","Договаряме колко милиметра отклонение допускаме и с какъв мастар мерим. Степента на шпакловане Q4 описва повърхността, не равнината.","blog/ravninnost-i-finish","Равна стена и гладка шпакловка"],
- ["Фуги","Ъглите и връзките със санитарията се движат, затова се уплътняват еластично. До мрамор и варовик силиконът трябва да е неутрален."],
+ ["Фуги","Ъглите и връзките със санитарията се движат, затова се уплътняват еластично. До мрамор се използва неутрален силикон."],
  ["Преходи","Паркетът и плочките се срещат под затворената врата. Височините на слоевете се смятат преди замазката.","blog/parket-i-granitogres-prehod","Преход между паркет и гранитогрес"],
  ["Паркет","Влагата в замазката се мери преди полагане. Фугата до стената остава, за да може дървото да се движи."],
  ["Осветление","Вградените шини и скритите врати се монтират преди гипсокартона. Затова дебелината на пода се избира рано."],
@@ -50,9 +51,10 @@ const topics=[
 const sources=[
  ["IGG, Merkblatt 2: повърхности Q1–Q4","https://www.gips.de/fileadmin/user_upload/download/merkblaetter/gipsplatten_und_gipsfaserplatten/IGG-Merkblaetter_Aktuell/IGG_MB2_Oberflaechen_-_Stand_2017_-_Adressenaenderung_2025.pdf"],
  ["DIN 18202: допуски за равнинност","https://www.dinmedia.de/en/standard/din-18202/307314612"],
- ["Mapei, Mapesil LM: неутрален силикон за камък","https://cdnmedia.mapei.com/docs/librariesprovider12/products-documents/1_00408_mapesil-lm_en-gb_2b97bb0ce0b4440b9a3bf285e8468550.pdf"],
- ["HARO: лепене на паркет","https://www.haro.com/en/products/parquet/installation/boden-verkleben/"],
- ["Luminii, Stenos: монтаж на вградена шина","https://s3.us-central-1.wasabisys.com/luminiifiles.luminii.com/documents/Stenos-Trimless-Recessed-Track_Installation-Instructions.pdf"],
+ ["Mapei, Mapesil LM: неутрален силикон за камък","https://mapei.com/gb/en/products-and-solutions/products/detail/mapesil-lm"],
+ ["Bauwerk: влага на основата преди паркет","https://www.bauwerk-parkett.com/_Resources/Persistent/e8dd15a8c189bf8a623d073483b702e7f6ca8dfe/BW_install_parquet_2_layer_en.pdf"],
+ ["Havwoods: лепен паркет и фуга до стената","https://res.cloudinary.com/havwoods-global/image/upload/v1555313072/uk_solid_and_engineered_wood_flooring_glue_down_installation.pdf"],
+ ["Luminii, Stenos: монтаж на вградена шина","https://www.luminii.com/wp-content/uploads/z_special_catalog_products/products/STENOS-Recessed-Trimless-Track/install-guides/Stenos-Trimless-Recessed-Track_Installation-Instructions.pdf"],
  ["ISO 16283-1: измерване на звукоизолация на място","https://www.iso.org/standard/55997.html"]
 ]
 export function Quality(){

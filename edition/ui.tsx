@@ -11,7 +11,7 @@ export const mail=<a href="mailto:office@renovivo.bg">office@renovivo.bg</a>
 export const tag=(text:string)=><span className="tag">{text}</span>
 // Owner-approved technical illustrations: never presented as finished projects.
 const small=new Set(["apartment-renovation","finishing-works","drywall-attic"])
-export function photo(src:string,alt:string,cls=""){
+export function photo(src:string,alt:string,cls="",first=false){
  const name=src.match(/^\/images\/services\/([\w-]+)\.webp$/)?.[1]
- return <figure className={cls}><img loading="lazy" decoding="async" src={src} srcSet={name&&small.has(name)?`/images/services/${name}-768.webp 768w, ${src} 1536w`:undefined} sizes={name&&small.has(name)?"(max-width:800px) 90vw, 45vw":undefined} alt={alt}/><figcaption>{name?"Илюстрация":"Проектен пример"}</figcaption></figure>
+ return <figure className={cls}><img loading={first?"eager":"lazy"} {...(first?{fetchpriority:"high"}:{})} decoding="async" src={src} srcSet={name&&small.has(name)?`/images/services/${name}-768.webp 768w, /images/services/${name}-1100.webp 1100w, ${src} 1536w`:undefined} sizes={name&&small.has(name)?cls==="cf-photo"?"(max-width:900px) 88vw, 28vw":"(max-width:800px) 90vw, 45vw":undefined} alt={alt}/><figcaption>{name?"Илюстрация":"Проектен пример"}</figcaption></figure>
 }

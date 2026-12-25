@@ -289,8 +289,8 @@ body:has(dialog[open]){overflow:hidden}
 .trail a{flex-shrink:0}
 .trail a:after{content:'/';margin-left:12px}
 .trail span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.trail a:hover,.prose a:not(.more),.intro a,.contact p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
-.intro a,.prose a:not(.more){color:var(--brown)}
+.trail a:hover,.prose a:not(.more,.button),.intro a,.contact p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.intro a,.prose a:not(.more,.button){color:var(--brown)}
 .scope h3{margin:2em 0 .6em}
 #send:disabled{opacity:.6;cursor:default}
 #email{margin-top:22px}

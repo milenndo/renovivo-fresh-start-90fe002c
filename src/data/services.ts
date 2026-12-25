@@ -74,7 +74,7 @@ const serviceFAQsBG: Record<string, { question: string; answer: string }[]> = {
     {
       question: "Каква гаранция получавам след края на ремонта?",
       answer:
-        "Предоставяме 2 години пълна писмена гаранция по договор за всички изпълнени строително-монтажни работи и инсталации, плюс пълната заводска гаранция (до 10–25 години) за вложените материали и системи.",
+        "Срокът и обхватът на гаранцията са записани в договора за всяка дейност. За материалите важи гаранцията на производителя.",
     },
   ],
   "finishing-works": [
@@ -207,7 +207,7 @@ const serviceFAQsEN: Record<string, { question: string; answer: string }[]> = {
     {
       question: "What warranty do you provide?",
       answer:
-        "We provide a 2-year written contractual warranty on all workmanship and installations, plus full manufacturer warranties on all installed materials and equipment.",
+        "The warranty term and scope for each trade are written in the contract. Materials carry the manufacturer's warranty.",
     },
   ],
   "finishing-works": [
@@ -321,7 +321,7 @@ const servicesBG: Service[] = [
     shortDescription:
       "Пълно управление и изпълнение на ремонта от А до Я в София — с един отговорен технически ръководител, детайлна КСС оферта и фиксирана цена по договор.",
     fullDescription:
-      "Цялостният ремонт на апартамент в София от Renovivo представлява комплексно инженерно и интериорно решение от А до Я, при което вие работите с един отговорен технически ръководител, фиксиран бюджет по КСС и гарантиран краен срок по договор.\n\nПоемаме както основен ремонт на старо строителство (тухла, ЕПК, панел), така и пълно преустройство на инвестиционни имоти в София. При старото строителство извършваме контролирано къртене и извозване, пълна подмяна на амортизираните ВиК щрангове и разводки с полипропиленови (PPR) и обезшумени тръби, както и изграждане на нова електроинсталация с дефектнотокови защити и слаботоково окабеляване.\n\nСлед обновяването на инженерните системи изравняваме подовете и стените до перфектна геометрия, изпълняваме гипсокартон и скрито осветление, полагаме сертифицирани хидроизолации в баните, монтираме подови настилки, врати, санитария и собствено производство кухни и мебели по поръчка. Получавате ежедневен фото и видео отчет, финално професионално почистване и 2 години писмена гаранция.\n\nПреди демонтаж се уточняват носещите елементи и ограниченията на сградата. Точките за кухня, баня и осветление се координират по обзавеждането; скритите инсталации се проверяват преди затваряне.",
+      "Цялостният ремонт на апартамент в София от Renovivo представлява комплексно инженерно и интериорно решение от А до Я, при което вие работите с един отговорен технически ръководител, фиксиран бюджет по КСС и гарантиран краен срок по договор.\n\nПоемаме както основен ремонт на старо строителство (тухла, ЕПК, панел), така и пълно преустройство на инвестиционни имоти в София. При старото строителство извършваме контролирано къртене и извозване, пълна подмяна на амортизираните ВиК щрангове и разводки с полипропиленови (PPR) и обезшумени тръби, както и изграждане на нова електроинсталация с дефектнотокови защити и слаботоково окабеляване.\n\nСлед обновяването на инженерните системи изравняваме подовете и стените до перфектна геометрия, изпълняваме гипсокартон и скрито осветление, полагаме сертифицирани хидроизолации в баните, монтираме подови настилки, врати, санитария и собствено производство кухни и мебели по поръчка. Получавате ежедневен фото и видео отчет, финално професионално почистване и гаранция по договор.\n\nПреди демонтаж се уточняват носещите елементи и ограниченията на сградата. Точките за кухня, баня и осветление се координират по обзавеждането; скритите инсталации се проверяват преди затваряне.",
     features: [
       "3D лазерно заснемане и изготвяне на точна КСС оферта без скрити разходи",
       "Един личен технически ръководител и постоянни профилирани екипи",
@@ -971,7 +971,7 @@ const servicesEN: Service[] = [
     shortDescription:
       "End-to-end apartment renovation in Sofia — managed by a single accountable project lead with a detailed BOQ quote and a fixed contract price.",
     fullDescription:
-      "A turnkey apartment renovation in Sofia by Renovivo covers the entire engineering and interior transformation from A to Z. You work with one dedicated project manager, an itemized Bill of Quantities (BOQ), and a fixed budget and deadline locked in a written contract.\n\nWe specialize in both full refurbishments of older properties (brick, EPK, panel) and high-ROI renovations for investment properties in Sofia. For old construction, we handle controlled demolition, waste removal, complete replacement of aged plumbing with silent PPR systems, and new electrical wiring with modern breaker panels.\n\nWe then execute laser-leveled screeds, Knauf drywall and concealed lighting, Q3/Q4 plastering, certified bathroom waterproofing, flooring, doors, and in-house custom kitchen and wardrobe manufacturing — backed by daily photo updates and a 2-year written warranty.\n\nBefore strip-out, identify structural elements and building constraints. Coordinate kitchen, bathroom and lighting points with furniture layouts; inspect concealed services before closing surfaces.",
+      "A turnkey apartment renovation in Sofia by Renovivo covers the entire engineering and interior transformation from A to Z. You work with one dedicated project manager, an itemized Bill of Quantities (BOQ), and a fixed budget and deadline locked in a written contract.\n\nWe specialize in both full refurbishments of older properties (brick, EPK, panel) and high-ROI renovations for investment properties in Sofia. For old construction, we handle controlled demolition, waste removal, complete replacement of aged plumbing with silent PPR systems, and new electrical wiring with modern breaker panels.\n\nWe then execute laser-leveled screeds, Knauf drywall and concealed lighting, Q3/Q4 plastering, certified bathroom waterproofing, flooring, doors, and in-house custom kitchen and wardrobe manufacturing — backed by daily photo updates and a contractual warranty.\n\nBefore strip-out, identify structural elements and building constraints. Coordinate kitchen, bathroom and lighting points with furniture layouts; inspect concealed services before closing surfaces.",
     features: [
       "3D laser scanning and itemized BOQ quote with zero hidden costs",
       "Single dedicated project manager and permanent specialized crews",
@@ -1010,7 +1010,7 @@ const servicesEN: Service[] = [
         step: 5,
         title: "Flooring, Custom Furniture & Handover",
         description:
-          "Parquet, doors, custom kitchen installation, deep cleaning, and 2-year warranty.",
+          "Parquet, doors, custom kitchen installation, deep cleaning, and a contractual warranty.",
       },
     ],
     image: apartmentRenovationImg,
@@ -1032,7 +1032,7 @@ const servicesEN: Service[] = [
       "Q3/Q4 fine plastering, priming, and airless painting",
       "Self-leveling screeds and installation of parquet, SPC vinyl, laminate, and tiles",
       "Knauf suspended ceilings, concealed curtain tracks, and LED lighting",
-      "Complete turnkey bathroom execution with 2-year warranty",
+      "Complete turnkey bathroom execution with a contractual warranty",
       "Supply and installation of interior doors, baseboards, and lighting",
       "Parallel manufacturing and installation of custom kitchens and wardrobes",
     ],
