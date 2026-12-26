@@ -130,6 +130,7 @@ export function Book({h="h2"}:{h?:"h1"|"h2"}){
    <button type="button" className="bk-cover" hidden><span><b>Интериорен проект</b><em>Тристаен апартамент, 75 м²</em><img src="/homes/t-model-s.webp" width="900" height="557" alt="" loading="lazy" decoding="async"/><small>Отворете</small></span></button></div>
    <div className="bk-bar" hidden><button type="button" data-step="-1" aria-label="Предишна страница">{arrow}</button><p aria-live="polite"/><button type="button" data-step="1"><span>Следваща</span>{arrow}</button></div>
   </div>
+  <a id="rv-jump" className="more" href="#izpalnenie">Как се изпълнява · Дневна ↓</a>
   <p className="bk-note">Примерен проект на Renovivo. Изображенията са компютърни, не са снимки на изпълнен обект. Стена се маха само след становище на конструктор.</p>
  </section>
 }
