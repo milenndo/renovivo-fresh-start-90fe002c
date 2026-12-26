@@ -9,7 +9,7 @@ export function Ask({text,url="konsultacia#forma",label}:{text:string,url?:strin
 export function Hero(){
  return <section className="hm-hero"><div><h1>Цялостни ремонти и{"\u00a0"}<em>довършителни работи</em> в София</h1>
   <p>Прецизно планиране и проектиране, след това изпълнение и предаване.</p><a className="hm-down" href="#proekt">Вижте примерен проект{arrow}</a></div>
-  <figure><img src="/homes/t-model.webp" srcSet="/homes/t-model-s.webp 900w, /homes/t-model.webp 1760w" sizes="(max-width:900px) 104vw, 62vw" width="1760" height="1090" alt="Триизмерен изглед на цяло жилище без таван: дневна с кухня, две спални, антре и баня" {...{fetchpriority:"high"}}/><figcaption>Примерен проект, компютърно изображение</figcaption></figure>
+  <figure><img src="/homes/t-model.webp" srcSet="/homes/t-model-s.webp 900w, /homes/t-model.webp 1760w" sizes="(max-width:900px) 104vw, 62vw" width="1760" height="1090" alt="Триизмерен изглед на цяло жилище без таван: дневна с кухня, две спални, антре и баня" {...{fetchpriority:"high"}}/><figcaption>Интериорна концепция · 75 м²</figcaption></figure>
  </section>
 }
 
@@ -62,7 +62,7 @@ const examples=[
 export function Homes(){
  return <section className="wrap hm-homes" aria-labelledby="homes-title"><h2 id="homes-title">Примерни проекти <em>на жилища.</em></h2><p>Всеки проект включва разпределение, материали и 3D визуализации.</p>
   <div>{examples.map(x=><a key={x.url} href={link(x.url)}><figure><img src={x.img} width="800" height="533" loading="lazy" decoding="async" alt=""/></figure><h3>{x.title}</h3><p>{x.text}</p><span>{x.cta}{arrow}</span></a>)}</div>
-  <p className="hm-honest">Примерни проекти, компютърни изображения. <a href="/portfolio">Още жилища и нашата работа</a> · <a href="/portfolio/apartment-148">Апартамент 148 м²</a> · <a href="/portfolio/apartment-185">Апартамент 185 м²</a></p></section>
+  <p className="hm-honest">Интериорни концепции. <a href="/portfolio">Още жилища и нашата работа</a> · <a href="/portfolio/apartment-148">Апартамент 148 м²</a> · <a href="/portfolio/apartment-185">Апартамент 185 м²</a></p></section>
 }
 
 const services=[
@@ -86,7 +86,7 @@ export function Work({full=false}){
  return <section className={"cf-work"+(full?" cf-full":"")} id="experience"><div><h2>Довършителни <em>работи.</em></h2>
   <p>Практическият ни опит е в довършителните работи. Качеството на боята и настилките зависи от подготовката на основата.</p>
   <dl>{practice.map(([t,d,u,c])=><div key={t}><dt>{t}</dt><dd>{d} <a href={link(u)}>{c}</a></dd></div>)}</dl>
-  <p className="cf-honest">Снимки от обекти ще публикуваме тук, когато собствениците им разрешат. Дотогава изображенията са илюстрации и концепции, не изпълнени обекти.</p></div>
+  <p className="cf-honest">Проектни примери за отделни етапи от ремонта.</p></div>
  </section>
 }
 

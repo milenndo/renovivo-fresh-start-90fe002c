@@ -2,7 +2,7 @@ import {stops} from "./edna-text.js"
 
 type Stop={id:string,plan:string,img:string,title:string,text:string,alt:string,tall?:boolean}
 const arrow=<svg className="arrow" width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 5.5h20m-5-4 5 4-5 4"/></svg>
-const chip="Компютърно изображение · не е изпълнен обект"
+const chip="Интериорна концепция"
 
 function Photo({img,alt,tall,first,label}:{img:string,alt:string,tall?:boolean,first?:boolean,label?:boolean}){
  return <figure className={tall?"tall":undefined} data-way={img}>
@@ -39,7 +39,7 @@ export function Edna(){
   <Room id="staya-sys-styklen-ygyl"/>
   <Room id="banya-gore"/>
  </div>
- <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><p><span className="where" aria-live="off"/><small>Компютърно изображение</small></p>{light}</div></aside>
+ <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><p><span className="where" aria-live="off"/><small>Проектна визуализация</small></p>{light}</div></aside>
  <section className="e-stuff"><h2>Пет материала <em>за двата етажа</em></h2><ul>{materials.map(([k,name,where])=><li key={k} className={"m-"+k}><strong>{name}</strong><span>{where}</span></li>)}</ul></section>
  <section className="e-model" id="model">
   <div className="t"><h2>Разгледайте го <em>отвсякъде</em></h2><p hidden>Завъртете модела и изберете стая.</p></div>
@@ -49,7 +49,7 @@ export function Edna(){
   <div className="picks" role="group" aria-label="Стаи"/>
   <div className="card" aria-live="polite" hidden/>
  </section>
- <section className="e-next"><h2>Така <em>работим</em></h2><div><p>Това е примерен проект, не изпълнен обект. Всички кадри и моделът са компютърни изображения.</p>
+ <section className="e-next"><h2>Така <em>работим</em></h2><div><p>Тази концепция показва как свързваме двете нива на мезонета чрез разпределението, материалите и осветлението.</p>
   <ol><li><strong>Планиране.</strong> Измерване на място и проверка на конструкцията от инженер.</li><li><strong>Проектиране.</strong> Разпределение, материали, осветление и мебели за двата етажа.</li><li><strong>Изпълнение и предаване.</strong> Започват след одобрен проект.</li></ol>
   <a className="more" href="/portfolio">Още интериорни идеи {arrow}</a></div></section>
  </div>
