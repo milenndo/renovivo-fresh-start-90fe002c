@@ -120,10 +120,10 @@ try{
   const href=await page.$eval('#cx-consult',x=>x.href);await page.close()
   if(width===390){
    const c=await open(browser,href.replace(site,''),width,[success]);await c.page.waitForFunction(()=>window.hcaptcha?.o)
-   const note=await c.page.$eval('#offer-calculator',x=>x.textContent);ok(note.includes('Старо жилище')&&note.includes('Среден')&&!/€/.test(note),at+': answers shown in the form')
+   const note=await c.page.$eval('#offer-calculator',x=>x.textContent);ok(note.includes('Старо жилище')&&note.includes('Стандартен')&&!/€/.test(note),at+': answers shown in the form')
    await forms['/konsultacia?type=old&goal=turnkey&area=80'].fill(c.page);await c.page.evaluate(()=>hcaptcha.solve());await c.page.$eval('#offer-submit',x=>x.click())
    await c.page.waitForFunction(()=>document.querySelector('#offer-result').dataset.state==='success')
-   ok(['80 м²','Стандарт: Среден','бани и тоалетни: 2','Подово отопление'].every(t=>c.posts[0].message.includes(t)),at+': answers sent with the enquiry')
+   ok(['80 м²','Обхват: Стандартен','бани и тоалетни: 2','Подово отопление'].every(t=>c.posts[0].message.includes(t)),at+': answers sent with the enquiry')
    const sent=await events(c.page);ok(sent.map(e=>e.event).join()==='consultation_start,lead_submit_success'&&!/Тест|0880/.test(JSON.stringify(sent)),at+': events without personal data')
    const back=await c.page.$eval('#offer-calculator a',x=>x.getAttribute('href'));await c.page.close()
    const b=await open(browser,back,width);ok(await b.page.$eval('#cx-area',x=>x.value)==='80'&&await b.page.$eval('[value=heating]',x=>x.checked),at+': answers can be changed');await b.page.close()

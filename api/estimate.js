@@ -1,4 +1,5 @@
 import {readInput} from '../edition/calculator-options.js'
+import {scopeView} from '../pricing/scope.js'
 import {estimate} from '../pricing/engine.js'
 import {clientView,variants} from '../pricing/client.js'
 import {loadCatalog} from '../pricing/catalog.js'
@@ -15,6 +16,8 @@ export default async function handler(req,res){
  const input=readInput(req.body);
  if(!input.ok)return res.status(400).json({error:'INVALID_DATA',field:input.field,message:input.message});
  try{
+  // Only the standard renovation matches the current priced model.
+  if(input.value.standard!=='medium'||!approved())return res.status(200).json(scopeView(input.value));
   const homes=variants(input.value),catalog=approved()?loadCatalog():null,results=homes.map(h=>estimate(h,catalog));
   // Which rates are missing is internal information: count only, no details.
   const missing=results.reduce((n,r)=>n+r.problems.length,0);if(missing)console.log(JSON.stringify({event:'estimate_without_price',problems:missing}));
