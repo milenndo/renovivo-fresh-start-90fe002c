@@ -17,12 +17,14 @@ export function Collection({all=false}){
 }
 const names:Record<string,string[]>={
  '01':['Дневна','Спалня','Баня','Антре','Кухня','Трапезария','Текстил и светлина','Лоджия'],
+ '02':['Дневна','Кухня','Спалня','Баня','Антре','Кухненски плот','Лампа до леглото','Нисък шкаф в дневната','Извита облегалка'],
+ '03':['Дневна','Кухня','Спалня','Баня','Антре','Кухненски плот','Текстил и светлина','Диван','Настолна лампа'],
  '04':['Дневна','Спалня','Детска стая','Баня','Кухня','Трапезария','Дрешник','Тераса']
 }
 const fmt=(n:number)=>n.toLocaleString('bg-BG')
 export function Residence({index}:{index:number}){
  const h=homes[index], next=homes[(index+1)%homes.length],model='/model?home='+h.id
- const labels=names[h.id]||['Дневна','Кухня','Спалня','Баня','Входна зона','Кухненски плот','Осветление','Мека мебел',['','','Дърво','Метал','','Детайл','Тераса','Басейн','Вътрешен двор'][index+1]]
+ const labels=names[h.id]||['Дневна','Кухня','Спалня','Баня','Входна зона','Кухненски плот','Осветление','Мека мебел',({'05':'Врата и настилка','06':'Тераса','07':'Басейн','08':'Вътрешен двор'} as Record<string,string>)[h.id]||'Детайл']
  return <>
  <section className="wrap rv-case"><div><div className="tag">Примерен проект · {h.area} м²</div><h1>{h.title}</h1><p>{h.intro}</p><div className="rv-links"><a className="button" href={model}>3D разходка <Up/></a><a className="more" href="#layout">Разпределение ↓</a></div></div><figure><img src={src(h.id)} alt={h.title}/><figcaption>Авторска проектна концепция</figcaption></figure></section>
  <section className="wrap rv-images"><div className="tag">Галерия · проектна концепция</div>

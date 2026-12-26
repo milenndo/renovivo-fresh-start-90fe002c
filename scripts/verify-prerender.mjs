@@ -28,6 +28,17 @@ for (const route of ["/","/model","/dnevna","/kak-rabotim","/mezonet","/portfoli
   if(!paths.has(route))errors.push("Missing "+route);
 }
 if(paths.size!==urls.length)errors.push("Duplicate URL");
+// Known mismatches from the owner's visual review. New images still need human approval.
+const rejectedFrames = new Map([
+  ["/3d-scanning", /\/images\/services\/drywall-/],
+  ["/budget", /\/edition\/M4\.webp/],
+  ["/metra", /\/edition\/M1\.webp/],
+  ["/blog/ravninnost-i-finish", /drywall-details/],
+  ["/blog/zvukoizolacia-na-zhilishte", /drywall-attic/],
+  ["/blog/dosie-na-remonta", /drywall-attic/],
+  ["/blog/parket-i-granitogres-prehod", /\/edition\/oak\.webp/],
+  ["/blog/kak-da-planirate-remont-step-by-step-2026", /\/edition\/M3\.webp/],
+]);
 for (const url of urls) {
   if (url.hostname !== "www.renovivo.bg") { errors.push("Unexpected sitemap host: " + url.href); continue; }
   const route = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
@@ -35,6 +46,12 @@ for (const url of urls) {
   const file = resolve(dist, route === "/" ? "index.html" : route.slice(1) + "/index.html");
   if (!existsSync(file)) { errors.push(route + ": missing HTML"); continue; }
   const html = readFileSync(file, "utf8");
+  if(rejectedFrames.get(route)?.test(html)) errors.push(route + ": unrelated image restored");
+  if(route==="/services" && /<details[^>]+data-photo=/.test(html)){
+    for(const [tag] of html.matchAll(/<details[^>]+data-photo=[^>]+>/g)){
+      if(!/data-frame-alt="[^"]+"/.test(tag)) errors.push("Missing process photo description: "+tag);
+    }
+  }
   const expectedCanonical = "https://www.renovivo.bg" + (route === "/" ? "" : route);
   const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1] ?? "";
   const titles = [...html.matchAll(/<title\b[^>]*>(.*?)<\/title>/gis)];
