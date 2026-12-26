@@ -222,7 +222,9 @@ body:has(#project-book dialog[open]){overflow:hidden}
 <div class="pb-intro"><div><small>Renovivo &nbsp; / &nbsp; Project Book &nbsp; 01</small><h2>Една линия</h2><p>Паспорт на проекта · 65 м²</p><p>Как се избира мястото на кухненския остров? Сравнете двата плана, вижте проходите около масата и проследете къде са предвидени осветлението и контактите.</p><div class="pb-tools"><button class="pb-dark" data-page="1">Разгледайте 28 страници →</button><a href="/project-book/one-line.pdf" download>PDF · 2 MB ↓</a></div><p style="font-size:13px;margin:15px 0 0">Самостоятелен демонстрационен проект. Бюджетът и графикът са примерни.</p></div><div class="pb-still"><img loading="lazy" src="${sheet(18)}" alt="Проектна визуализация на кухнята в „Една линия“"></div></div>
 <div class="pb-tools pb-topics">${topics.slice(2).map(([n,t])=>`<button data-page="${n}">${t}</button>`).join('')}</div>
 <dialog aria-label="Една линия · Project Book"><div class="pb-tools"><select aria-label="Страница">${Array.from({length:28},(_,j)=>`<option value="${j+1}">${j+1} · ${topics.slice().reverse().find(t=>t[0]<=j+1)[1]}</option>`).join('')}</select><button data-read="close">Затвори ×</button></div><div class="pb-paper" tabindex="0"></div><div class="pb-tools"><button data-read="back" aria-label="Предишна страница">←</button><span class="pb-count" aria-live="polite"></span><button data-read="next" aria-label="Следваща страница">→</button><button data-read="zoom">Увеличи</button></div></dialog>`
-root.after(book)
+const slot=document.getElementById('project-book')
+if(slot)slot.replaceWith(book)
+else root.after(book)
 const reader=book.querySelector('dialog'), paper=book.querySelector('.pb-paper'),pick=book.querySelector('select')
 let number=1, finger
 function showPage(n){
