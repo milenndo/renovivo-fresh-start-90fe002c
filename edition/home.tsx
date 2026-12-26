@@ -73,13 +73,13 @@ const services=[
 export function Services({first=false}){
  return <section className="wrap cf-services" id="uslugi"><h2>Цялостен ремонт <em>според състоянието на жилището.</em></h2>
   <div className="cf-cards">{services.map((s,i)=><article key={s.title}>{photo(`/images/services/${s.image}.webp`,s.alt,"cf-photo",first&&!i)}<h3>{s.title}</h3><p>{s.result}</p><ul>{s.scope.map(x=><li key={x}>{x}</li>)}</ul>{more(s.url,s.cta)}</article>)}</div>
-  <p className="cf-addon">Към ремонта можете да добавите <a href="/services/interior-design">интериорен проект</a>, <a href="/3d-scanning">3D заснемане</a>, <a href="/services/custom-furniture">мебели по мярка</a> и <a href="/services/smart-installations">автоматизация на дома</a>. Работим и по готов проект. <a href="/services/specialized-coatings">Разгледайте декоративните покрития</a>.</p>
+  <p className="cf-addon">Към ремонта можете да добавите <a href="/services/interior-design">интериорен проект</a>, <a href="/3d-scanning">измерване на жилището</a>, <a href="/services/custom-furniture">мебели по мярка</a> и <a href="/services/smart-installations">автоматизация на дома</a>. Работим и по готов проект. <a href="/services/specialized-coatings">Разгледайте декоративните покрития</a>.</p>
  </section>
 }
 
 const practice=[
  ["Стени и тавани","Гипсокартон, обработка на фугите и шпакловка до боядисване.","services/drywall-construction","Как подготвяме стените"],
- ["Мансарди","Скосени тавани, изолация и облицовка около покривни прозорци.","3d-scanning","Как измерваме сложен покрив"],
+ ["Мансарди","Скосени тавани, изолация и облицовка около покривни прозорци.","3d-scanning","Как измерваме под скат"],
  ["Настилки и преходи","Подготовка и нивелация на пода, за да са двата материала на едно ниво.","blog/parket-i-granitogres-prehod","Как решаваме прехода"]
 ]
 export function Work({full=false}){
