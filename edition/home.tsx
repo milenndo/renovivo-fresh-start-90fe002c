@@ -27,7 +27,7 @@ const works=[
  ["Заснемане и проект","Сверяваме размерите, нивата и местата на мебелите. Уточняваме демонтажите и какво остава за проверка след тях."],
  ["Инсталации","Съгласуваме електроинсталацията, ВиК и климатизацията с обзавеждането. За климатика проверяваме трасето, конденза и сервизния достъп."],
  ["Сухо строителство","Проверяваме конструкцията, усилванията, отворите и изводите преди обшиване. След монтажа обработваме фугите."],
- ["Шпакловане и боядисване","Проверяваме равнинността и подготвяме основите за избрания финиш. В дневната основното боядисване предхожда полагането на паркета."],
+ ["Шпакловане и боядисване","Подготвяме основите за избрания финиш. В дневната основното боядисване предхожда полагането на паркета."],
  ["Облицовки и настилки","В банята проверяваме хидроизолационните детайли преди облицовката. За лепения паркет проверяваме влажност, здравина и равнинност. След монтажа защитаваме настилката."],
  ["Обзавеждане и предаване","Сверяваме размерите преди производството на мебелите. Проверяваме осветлението, механизмите и оборудването по помещения."]
 ]
@@ -92,7 +92,7 @@ export function Work({full=false}){
 
 // Principles taken only from verified Interior Lab records; see docs/construction-first/EVIDENCE.csv.
 const topics=[
- ["Равнинност","Договаряме колко милиметра отклонение допускаме и с какъв мастар мерим. Степента на шпакловане Q4 описва повърхността, не равнината.","blog/ravninnost-i-finish","Равна стена и гладка шпакловка"],
+ ["Равнинност","При Signature уточняваме кои масивни стени ще изправим, с какъв мастар ще ги проверим и какво отклонение допускаме.","blog/ravninnost-i-finish","Равна стена и гладка шпакловка"],
  ["Фуги","Ъглите и връзките със санитарията се движат, затова се уплътняват еластично. До мрамор се използва неутрален силикон."],
  ["Преходи","Преходът между паркета и плочките е под затворената врата. Височините на слоевете се смятат преди замазката.","blog/parket-i-granitogres-prehod","Преход между паркет и гранитогрес"],
  ["Паркет","Влагата в замазката се мери преди полагане. Фугата до стената остава, за да може дървото да се движи."],
@@ -110,11 +110,11 @@ const sources=[
 ]
 /** „Преместете лампата“: why a smooth wall is not always a flat one. */
 export function WallLight(){
- return <section className="cf-light" aria-labelledby="light-title"><div className="cf-light-text"><h2 id="light-title">Гладкост и равнинност <em>на стените.</em></h2>
-  <p>Преместете лампата. Двете стени са еднакво гладки, но само едната е равна.</p></div>
-  <div className="cf-walls"><figure><canvas data-wall="wavy" width="480" height="340" role="img" aria-label="Гладка стена с леки вълни. При светлина покрай стената вълните се виждат."/><figcaption>Гладка</figcaption></figure><figure><canvas data-wall="flat" width="480" height="340" role="img" aria-label="Гладка и равна стена. При светлина покрай стената остава еднородна."/><figcaption>Гладка и равна</figcaption></figure></div>
-  <div className="cf-lamp"><label htmlFor="lamp">Лампа</label><span aria-hidden="true">срещу стената</span><input id="lamp" type="range" min="0" max="100" defaultValue="84" aria-valuetext="покрай стената"/><span aria-hidden="true">покрай стената</span></div>
-  <p className="cf-light-note">Схематична симулация. На обекта равнината и финишът се договарят отделно и се проверяват на дневна и на изкуствена светлина.</p></section>
+ return <section className="cf-light" aria-labelledby="light-title"><div className="cf-light-text"><h2 id="light-title">Масивна стена <em>при коса светлина.</em></h2>
+  <p>Преместете плъзгача към „покрай стената“. При много коса светлина плитките вдлъбнатини и издутини се очертават като меки сенки дори върху гладка боя.</p></div>
+  <div className="cf-walls"><figure><canvas data-wall="wavy" width="480" height="340" role="img" aria-label="Масивна стена с локални неравности и меки сенки."/><figcaption>Преди</figcaption></figure><figure><canvas data-wall="flat" width="480" height="340" role="img" aria-label="Същата стена след изправяне с по-слабо изразени сенки."/><figcaption>След изправяне</figcaption></figure></div>
+  <div className="cf-lamp"><label htmlFor="lamp">Лампа</label><span aria-hidden="true">срещу стената</span><input id="lamp" type="range" min="0" max="100" defaultValue="96" aria-valuetext="покрай стената"/><span aria-hidden="true">покрай стената</span></div>
+  <p className="cf-light-note">Signature · При стени с косо осветление проверяваме финиша при предвидената в проекта светлина. Равнинността измерваме с мастар, а вертикалността проверяваме отделно. Симулацията показва ефекта от светлината.</p></section>
 }
 export function Quality(){
  return <section className="wrap cf-quality"><h2>Шест детайла, <em>които уточняваме в проекта.</em></h2>
@@ -123,8 +123,8 @@ export function Quality(){
  </section>
 }
 export function Standards(){
- return <section className="wrap cf-standards"><h2>Три стандарта <em>на изпълнение.</em></h2><p>Стандартът описва прецизността и детайлите. Материалите избирате отделно.</p>
-  <div>{Object.entries(standards).filter(([k])=>k!=="unknown").map(([k,[t,d]])=><div key={k}><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+ return <section id="standarti" className="wrap cf-standards"><h2>Три стандарта <em>на изпълнение.</em></h2><p>Материалите избирате отделно. При всички стандарти, включително Базов, фугите на гипсокартона не трябва да личат при договореното осветление.</p>
+  <div>{Object.entries(standards).filter(([k])=>k!=="unknown").map(([k,[t,d]])=><div key={k}><h3>{t}</h3><p>{d}</p>{k==="signature"&&<p>Ако светлината пада косо по една масивна стена, предвиждаме Signature само за нея дори при Базов или Среден стандарт за жилището. Допълнителният труд и материалите се остойностяват отделно.</p>}</div>)}</div></section>
 }
 export function Steps(){
  return <section className="cf-steps" id="process"><h2>Планиране, проектиране, <em>изпълнение, предаване.</em></h2>

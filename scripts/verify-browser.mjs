@@ -130,8 +130,10 @@ try{
   }
   ok(!errors.length&&!posts.length,at+': '+errors.join())
  }
- // Light demo: a wall that is only smooth shows its waves when the lamp grazes it, a flat one does not.
- {const {page,errors}=await open(browser,'/',390);const spread=()=>page.$$eval('[data-wall]',c=>c.map(x=>{const d=x.getContext('2d').getImageData(0,170,480,1).data,v=[];for(let i=0;i<d.length;i+=4)v.push(d[i]);let t=0;for(let i=8;i<v.length;i++)t+=Math.abs(v[i]-v[i-8]);return t}))
+ // The masonry light comparison belongs only to the optional Signature detail.
+ {const {page,errors}=await open(browser,'/',390);ok(await page.$eval('#signature-wall',el=>!el.open&&el.querySelector('summary').textContent.includes('Signature')&&!!el.querySelector('#lamp')),'Signature comparison collapsed by default')
+  await page.click('#signature-wall summary')
+  const spread=()=>page.$$eval('[data-wall]',c=>c.map(x=>{const d=x.getContext('2d').getImageData(0,170,480,1).data,v=[];for(let i=0;i<d.length;i+=4)v.push(d[i]);let t=0;for(let i=8;i<v.length;i++)t+=Math.abs(v[i]-v[i-8]);return t}))
   const set=v=>page.$eval('#lamp',(x,v)=>{x.value=v;x.dispatchEvent(new Event('input'))},v).then(()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))))
   await page.$eval('#lamp',x=>x.scrollIntoView());await page.waitForFunction(()=>document.querySelector('[data-wall]').getContext('2d').getImageData(5,5,1,1).data[3]);await set(100);const [wavy,flat]=await spread();await set(0);const [front]=await spread();ok(wavy>flat*2&&wavy>front*2,'light demo '+[wavy,flat,front]);ok((await page.$eval('#lamp',x=>x.getAttribute('aria-valuetext'))).includes('срещу'),'light demo speaks its position');ok(!errors.length,errors.join());await page.close()}
  console.log('Browser gate: '+checks+' checks passed')
