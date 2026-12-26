@@ -22,6 +22,23 @@ export function How(){
    {k==="power"&&<><g className="lm">{lamps55.map(([,a,b,c,e],i)=>a===c&&b===e?<circle key={i} cx={a} cy={b} r="9"/>:<path key={i} d={`M${a} ${b}L${c} ${e}`}/>)}</g><g className="so">{sockets55.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="9"/>)}</g><g className="sw">{switches55.map(([x,y],i)=><rect key={i} x={x-8} y={y-8} width="16" height="16"/>)}</g></>}</svg>
    <figcaption><strong>{t}</strong>{d}{k==="power"&&<span className="hw-key"><i className="a"/>лампи <i className="b"/>контакти <i className="c"/>ключове</span>}</figcaption></figure>)}</div>
   <figure className="hw-render"><img src="/homes/d-kuhnya.webp" srcSet="/homes/d-kuhnya-s.webp 900w, /homes/d-kuhnya.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" decoding="async" alt="Дневна с дъбова стена, маса, остров и светла кухня в дъното"/><figcaption>Интериорна концепция · Вариант 1</figcaption></figure></section>
+ <section className="hw-part" id="instalacii" aria-labelledby="systems-heading" style={{scrollMarginTop:88}}>
+  <div><h2 id="systems-heading">Инсталациите <em>в един план.</em></h2>
+   <p>Къде ще стои островът? От това зависят мястото на осветлението, достъпът до контактите и трасетата до уредите.</p>
+   <p style={{marginTop:16}}>Координираме интериора с проектите по електро, ОВК и ВиК. Правоспособните проектанти по всяка част извършват изчисленията и оразмеряват системите.</p>
+   <p style={{marginTop:20}}><a href="/metra#project-book" style={{textDecoration:"underline",textUnderlineOffset:4}}>Project Book · Една линия · 65 м² →</a></p>
+  </div>
+  <div><p style={{marginBottom:18}}>Пример от „Една линия“ · Схеми за координация преди работния проект</p>
+  <dl className="hw-list">{[
+   ["Осветление и управление","Над острова и над масата има отделни осветителни тела. В примера те се управляват от различни места. Осем групи осветление позволяват да избирате къде да свети.","20"],
+   ["Електрическа мощност","В плана има 22 места за контакти с общо 37 гнезда. За да определи необходимата мощност, електропроектантът проверява мощностите на уредите, кои работят едновременно и какво захранване е осигурено.","20"],
+   ["Отопление и климатизация","За всяка стая ОВК проектантът изчислява топлинните загуби през стени, прозорци, под и таван и от въздухообмена при зададени температури. На плана е предложено място за скрито тяло. Проверяват се отвеждането на конденза и достъпът за обслужване.","21"],
+   ["Водоснабдяване и канализация","От мивката до предполагаемата шахта има 1,10 м по план. Преди поръчката на кухнята проверяваме на място позицията и височината на връзката. ВиК проектантът определя трасето, диаметъра и наклона на тръбата.","21"]
+  ].map(([title,copy,num],idx)=><div key={title}><dt>{title}</dt><dd>{copy}
+   {(idx===1||idx===3)&&<details style={{marginTop:12}}><summary style={{cursor:"pointer",color:"var(--ink)",padding:"10px 0"}}>Вижте схема · стр. {num}</summary>
+    <a href={"/project-book/p-"+num+".webp"} target="_blank" rel="noopener" style={{display:"block",textDecoration:"underline"}}><img src={"/project-book/p-"+num+".webp"} alt={num==="20"?"План на осветлението, ключовете и контактите":"Схема на санитарните прибори, шахтите и климатичното тяло"} width="1258" height="1780" loading="lazy" decoding="async" style={{display:"block",width:"100%",height:"auto",marginBottom:8}}/>Отворете в пълен размер ↗</a></details>}
+   </dd></div>)}</dl></div>
+ </section>
  <Ask text="Имате ли план на жилището?" label="Изпратете го"/>
  <section className="hw-part" id="izpalnenie"><div><small>3</small><h2>Изпълнение</h2><p>Започва след одобрен проект. Преди да затворим стените, проверяваме и документираме:</p></div>
   <List items={[["Трасета","Снимки и размери на кабелите и тръбите."],["ВиК инсталация","Проба под налягане с протокол."],["Ел. инсталация","Проверка от правоспособно лице."],["Вентилация","Трасе на аспиратора и вентилатора до шахтата."],["Укрепване","Подсилване на стените за шкафове, екран и стъклени прегради."],["Ревизионни отвори","Отбелязани на плана."],["Хидроизолация","Водна проба на душа преди облицовките."],["Промени","Писмено одобрение за всяко отклонение от проекта."]]}/></section>
