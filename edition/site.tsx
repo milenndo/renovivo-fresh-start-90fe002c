@@ -30,7 +30,7 @@ const researchArticles:Post[]=[
     "title": "Равна стена не означава само гладка шпакловка",
     "excerpt": "Геометрията, финишът и осветлението са три отделни решения. Уточнете ги преди подготовката на стената.",
     "category": "Строителна прецизност",
-    "image_url": "/images/services/drywall-details.webp",
+    "image_url": "",
     "content": "## Гладкостта не е равнинност\nЕдна стена може да е гладка на допир и въпреки това да има отклонения от равнината. Проверката с прав мастар и измерване на просвета оценява геометрията; вертикалността се проверява отделно. Дължината на измервателната база, местата за проверка и допустимите отклонения трябва да са определени предварително.\n## Какво означава Q4\nСтепените Q1–Q4 описват обработката на повърхността на гипсовите плоскости. Q4 включва обработка на цялата повърхност, но сама по себе си не гарантира определена геометрична равнинност или липса на сенки при всякакво осветление. При всички стандарти на Renovivo фугите на гипсокартона трябва да останат незабележими при договореното осветление.\n## Защо цената е различна\nПри Signature изправяме договорените масивни стени по отвес и в равнина с по-строги допуски. Ако скритото осветление насочва светлината покрай една стена, можем да предвидим Signature само за нея. Измерваме отклоненията и описваме допълнителната работа и цената отделно в офертата. Стандартното изпълнение също трябва да отговаря на договорените технически критерии.",
     "sources": [["IGG — Merkblatt 2, повърхностни качества","https://www.gips.de/fileadmin/user_upload/download/merkblaetter/gipsplatten_und_gipsfaserplatten/IGG-Merkblaetter_Aktuell/IGG_MB2_Oberflaechen_-_Stand_2017_-_Adressenaenderung_2025.pdf"],["DIN 18202 — геометрични допуски","https://www.dinmedia.de/en/standard/din-18202/307314612"]],
     "created_at": "2026-12-19T00:00:00+02:00",
@@ -41,7 +41,7 @@ const researchArticles:Post[]=[
     "title": "Преход между две настилки: решение в проекта",
     "excerpt": "Преходът между паркет и гранитогрес започва с височините на слоевете, а не с избора на лайсна.",
     "category": "Материали и детайли",
-    "image_url": "/edition/oak.webp",
+    "image_url": "",
     "content": "## Нивото е сбор от слоеве\nДебелината на видимото покритие е само част от общата височина. Замазката, подготовката, лепилото или подложката и самата настилка трябва да бъдат разгледани заедно. При затворена врата позицията на прехода може да се съобрази с крилото.\n## Движението на дървото\nПаркетът реагира на условията на средата. Необходимите фуги зависят от продукта, размера на полето и начина на монтаж. Следват се инструкциите на производителя; конструктивните фуги не се премахват само заради външния вид.\n## Избор преди изпълнение\nПреходът, нивата, вратите и необходимите отстояния се съгласуват преди подготовката на пода. Индивидуалните детайли с повишени изисквания се оценяват според сложността и ресурсите.",
     "sources": [
       [
@@ -61,7 +61,7 @@ const researchArticles:Post[]=[
     "title": "Тишината не се измерва с почукване по стената",
     "excerpt": "Коравината на една облицовка и звукоизолацията между две помещения са различни характеристики.",
     "category": "Акустика",
-    "image_url": "/images/services/drywall-attic.webp",
+    "image_url": "",
     "content": "## Цялата конструкция има значение\nЗвукоизолацията зависи от състава на стената, връзките, преминаванията на инсталации и обходните пътища през съседни конструкции. Масата на една плоскост или звукът при почукване не са достатъчни за оценка.\n## Лаборатория и реален обект\nПоказателят на изпитана система не представлява автоматично постигнат резултат в жилището. При необходимост от доказване на конкретна акустична характеристика се предвижда измерване на място от компетентен специалист.\n## Проектиране според предназначението\nИзискванията за спалня, работно помещение и дневна до общ коридор могат да се различават. Повишената акустична защита се проектира и остойностява според конкретните условия.",
     "sources": [
       [
@@ -97,7 +97,7 @@ const articles:Post[]=[...researchArticles,
 За всяка по-голяма покупка запишете кой я избира, поръчва, транспортира и приема. Ако в едната оферта материалът е включен, а в другата го купувате вие, добавете този разход преди сравнението. Сравнявайте сумите на една и съща база за ДДС.
 ## Уговорете как се променя цената
 Попитайте как ще разберете за скрит проблем след демонтажа. Поискайте снимка, описание, цена и отражение върху срока. Запазете писменото решение заедно с първата оферта.`},
- {title:"Какво остава зад готовата стена",slug:"dosie-na-remonta",image_url:"/images/services/drywall-attic.webp",category:"Контрол",excerpt:"Снимките преди затваряне на стените са полезни и години след предаването на ключа.",content:`## Общ кадър преди детайла
+ {title:"Какво остава зад готовата стена",slug:"dosie-na-remonta",image_url:"",category:"Контрол",excerpt:"Снимките преди затваряне на стените са полезни и години след предаването на ключа.",content:`## Общ кадър преди детайла
 Снимка само на тръба трудно се свързва с конкретна стена след ремонта. Затова първо показваме цялата стена с постоянен ориентир като врата или прозорец. След това идват близките кадри на връзките.
 ## Подреждане по помещения
 Към снимката добавяме помещение, етап и описание на видимото. Така при теч можете да насочите специалиста към конкретната зона. Снимките са ориентир и не заменят проверката на място.
@@ -106,7 +106,7 @@ const articles:Post[]=[...researchArticles,
 ## При следваща промяна на дома
 За новия собственик е полезно да знае какво е сменено и къде има достъп за обслужване. При предаване на копия отделете личните данни от техническата документация.`},
  ...renovationPosts2026,
- {...getPlanningRenovationPost("bg"),image_url:"/edition/M3.webp"},
+ {...getPlanningRenovationPost("bg"),image_url:""},
  {...getMicrocementPost("bg"),image_url:"/edition/M1.webp"}
 ]
 const logo=<a className="logo" href={link()} aria-label="Renovivo, начало"><img src="/brand/renovivo-icon-dark.svg" width="43" height="45" alt=""/>RENOVIVO</a>
@@ -127,9 +127,9 @@ function Footer({path}:{path:string}){
 }
 function Process({full=false}={}){
  return <section className="split process" id="process">
- {photo(steps[0][3],steps[0][0],"portrait")}
+ {photo(steps[0][3],frameAlt[steps[0][3]],"portrait")}
  <div>{tag("Как работим")}<h2>Етапи <em>на работа.</em></h2>
- {steps.map(([title,text,result,src],i)=><details key={title} open={i===0} data-photo={src}><summary><small>{num(i)}</small>{title}</summary><p>{text}</p><p><strong>{result}</strong></p></details>)}
+ {steps.map(([title,text,result,src],i)=><details key={title} open={i===0} data-photo={src} data-frame-alt={frameAlt[src]}><summary><small>{num(i)}</small>{title}</summary><p>{text}</p><p><strong>{result}</strong></p></details>)}
  <p>Подбираме съвместими системи — от грундове, шпакловки, лепила и хидроизолация до инженерно дърво, паркет с рисунък, гранитогрес, естествен камък и устойчиви интериорни бои. Класът и конкретните продукти се уточняват по проект и бюджет; цветът и финишът се одобряват с мостри.</p>{!full&&more("services","Какво включва ремонтът")}</div></section>
 }
 function Interiors({all=false}){
@@ -138,9 +138,39 @@ function Interiors({all=false}){
 function FAQ(){
  return <section className="split faq"><h2>Чести <em>въпроси</em></h2><div>{questions.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 }
+// The description belongs to the actual frame, even when used on several pages.
+const frameAlt:Record<string,string>={
+ "/homes/d-dnevna-s.webp":"Трапезна маса между кухнята и мястото за сядане в дневната",
+ "/homes/t-otgore-s.webp":"Мебелен план на тристаен апартамент в изглед отгоре",
+ "/edition/M2.webp":"Завършен плот с интегрирана мивка и стенен смесител",
+ "/images/services/drywall-attic.webp":"Монтаж на гипсокартон по метална конструкция под покривен скат",
+ "/images/services/drywall-details.webp":"Частично затворена обшивка с видими метални профили и минерална вата",
+ "/images/services/finishing-works.webp":"Шпакловане на стена преди боядисване",
+ "/images/services/apartment-renovation.webp":"Разкрита тухлена зидария и отвор между помещенията при демонтаж",
+ "/images/services/smart-installations.webp":"Настройване на стенен термостат с таблет",
+ "/images/services/windows-installation.webp":"Проверка с нивелир на вертикалната страна на прозоречната рамка",
+ "/images/services/doors-installation.webp":"Проверка на каса за интериорна врата с нивелир",
+ "/edition/oak.webp":"Сравняване на дървесна мостра с лицето на шкафа",
+ "/edition/M4.webp":"Вътрешно стълбище със светли стъпала и стенна ръкохватка",
+ "/edition/M1.webp":"Баня с безфугово покритие и стъклена преграда при душа",
+ "/studio/56-0.webp":"Дневна с кухненска линия и пейка до трапезната маса",
+ "/images/home/budget.jpg":"Архитектурен план с линия и моливи",
+ "/images/blog/2026/remont-ceni.webp":"План, ролетка и мостри на настилки в помещение в ремонт",
+ "/images/blog/2026/banya.webp":"Хидроизолация по стените и пода около сифона преди облицовката",
+ "/images/blog/2026/staro-stroitelstvo.webp":"Съществуващ паркет, радиатор и стена с нарушено покритие",
+ "/images/blog/2026/podgotovka.webp":"Защитени мебели и под преди началото на ремонта",
+ "/images/blog/2026/shpaklovka.webp":"Шпаклована стена до прозорец и инструменти за заглаждане"
+}
+function articleFrame(post:Post){
+ return post.image_url ? photo(post.image_url,frameAlt[post.image_url]||post.title) : null
+}
 function Journal({posts=articles}){
+ const entry=(post:Post)=><a key={post.slug} href={link("blog/"+post.slug)}>{articleFrame(post)}<small>{post.category}</small><h3>{post.title}</h3><p>{post.excerpt}</p></a>
+ const guides=posts.filter(p=>!p.image_url)
  return <section className="wrap">
- <div className="stories">{posts.map(post=><a key={post.slug} href={link("blog/"+post.slug)}>{photo(post.image_url,post.title)}<small>{post.category}</small><h3>{post.title}</h3><p>{post.excerpt}</p></a>)}</div></section>
+ <div className="stories">{posts.filter(p=>p.image_url).map(entry)}</div>
+ {guides.length>0&&<><h2 style={{marginTop:"1.5em"}}>Практически <em>насоки</em></h2><div className="stories">{guides.map(entry)}</div></>}
+ </section>
 }
 function Wall(){
  const info=[
@@ -240,7 +270,7 @@ function Project({p}:{p:typeof projects[number]}){
  <dialog closedby="any" aria-label="Галерия"><button id="close" aria-label="Затваряне">×</button><img src={p.rooms[0].image} alt=""/><div className="bar"><button id="prev" aria-label="Предишен кадър">{arrow}</button><span aria-live="polite"/><button id="next" aria-label="Следващ кадър">{arrow}</button></div></dialog><h3>Материали и цветове</h3><p>{p.materials.map(m=>m.bg).join(" · ")}</p>{"size" in p&&<p className="related"><a href={"/budget?area="+p.size+"#estimator"}>Бюджет за {p.size} м² ↗︎</a>{p.size===56&&<a href="/metra">Вижте примерния отчет в Metra ↗︎</a>}</p>}{more("portfolio","Всички интериори")}</section></>
 }
 function feature(k:string,title:string,src:string,a:string,b:string,url:string,cta:string){
- return <section className="split feature">{photo(src,title,"portrait")}<div>{tag(k)}<h2>{title}</h2><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
+ return <section className="split feature">{photo(src,frameAlt[src]||title,"portrait")}<div>{tag(k)}<h2>{title}</h2><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
 }
 export function renderEdition(cms:Post[]=[]){
  const posts=[...researchArticles,...cms.filter(item=>!articles.some(a=>a.slug===item.slug)),...articles.filter(a=>!researchArticles.some(r=>r.slug===a.slug))]
@@ -248,7 +278,7 @@ export function renderEdition(cms:Post[]=[]){
  const add=(slug:string,title:string,desc:string,content:ReactNode)=>{
   const post=posts.find(p=>slug==="blog/"+p.slug)
   const selected=homes.find(h=>slug==="portfolio/apartment-"+h.area)
-  const image=slug==="mezonet"?"/edna/obratno.webp":selected?"/gallery/"+selected.id+"-0.webp":post?.image_url||chapters.find(c=>slug==="services/"+c[0])?.[2]||projects.find(p=>slug==="portfolio/"+p.id)?.rooms.find(r=>r.id==="living")?.image
+  const image=(post&&!post.image_url)||["budget","metra","3d-scanning"].includes(slug)?"/brand/renovivo-b1-horizontal-dark-on-light.png":slug==="mezonet"?"/edna/obratno.webp":selected?"/gallery/"+selected.id+"-0.webp":post?.image_url||chapters.find(c=>slug==="services/"+c[0])?.[2]||projects.find(p=>slug==="portfolio/"+p.id)?.rooms.find(r=>r.id==="living")?.image
   const body=<html lang="bg"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
    <Seo slug={slug} title={post?.meta_title?.replace(/ *\| *Renovivo$/i,"")||title} description={post?.meta_description||desc} photo={image} created_at={post?.created_at} updated_at={post?.updated_at}/>
    {slug==="contact"&&<script type="module" src="/edition/inquiry.js"/>}
@@ -265,8 +295,15 @@ export function renderEdition(cms:Post[]=[]){
  }
  const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
  add("","Цялостни ремонти в София – апартаменти и къщи","Цялостни ремонти и довършителни работи в София. Ново строителство, основен ремонт, интериорен проект, ориентировъчен бюджет и консултация.",<Home/>)
- page("services","Услуги","Какво включва цялостният ремонт","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Services first/><ClientScenarios/><Scope/><Standards/><Process full/><Quality/><div id="works"><Directory/></div><Coatings compact/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Координираме трасетата с местата на бъдещите мебели. Пазим снимките на скритите работи по помещения.","При сложна геометрия уточняваме дали е необходимо лазерно сканиране.","3d-scanning","Измерване на място")}<FAQ/></>)
- page("budget","Планиране","Бюджет за цялостен ремонт в София",showsSums?"Отговорете на четири кратки въпроса и вижте какъв бюджет да предвидите за ремонта. Без регистрация, телефон и имейл.":"Отговорете на четири кратки въпроса и вижте какво влиза във вашия ремонт. Сумата даваме след кратък разговор и оглед.",<><Calculator/><section className="prose scope"><h2>От какво зависи цената</h2><p>Цената не зависи само от площта. Броят на баните, подмяната на стари инсталации, състоянието на стените и сложните детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате оферти, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите.</p></section>{feature("Оферта","Количествено-стойностна сметка","/edition/M4.webp","В две жилища с еднаква площ може да има различен брой бани, отвори и стени за подготовка. Затова цената на квадратен метър не е достатъчна за точна оферта.","В количествено-стойностната сметка виждате дейност, мерна единица, количество и цена. Сравнете и кои доставки остават за вас.","blog/sravnenie-na-oferti","Как да сравните офертите")}<FAQ/></>)
+ page("services","Услуги","Какво включва цялостният ремонт","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Services first/><ClientScenarios/><Scope/><Standards/><Process full/><Quality/><div id="works"><Directory/></div><Coatings compact/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Преди да затворим обшивката, проверяваме изолацията между профилите, усилванията за мебели и трасетата на инсталациите. Съхраняваме снимките по помещения.","При сложна геометрия уточняваме дали е необходимо лазерно сканиране.","3d-scanning","Измерване на място")}<FAQ/></>)
+ page("budget","Планиране","Бюджет за цялостен ремонт в София",showsSums?"Отговорете на четири кратки въпроса и вижте какъв бюджет да предвидите за ремонта. Без регистрация, телефон и имейл.":"Отговорете на четири кратки въпроса и вижте какво влиза във вашия ремонт. Сумата даваме след кратък разговор и оглед.",<><Calculator/><section className="prose scope"><h2>От какво зависи цената</h2><p>Цената не зависи само от площта. Броят на баните, подмяната на стари инсталации, състоянието на стените и сложните детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате оферти, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите.</p></section>
+ <section className="prose" data-topic="bill-of-quantities"><h2>Как се чете количествено-стойностната сметка?</h2>
+ <p>За всяка дейност виждате количеството, мерната единица, единичната цена и стойността. При под с паркет например проверете следните позиции.</p>
+ <table style={{width:"100%"}}><thead><tr><th scope="col">Дейност</th><th scope="col">Какво да уточните</th></tr></thead>
+ <tbody><tr><th scope="row">Подготовка на основата · м²</th><td>Каква площ изисква изравняване и как е измерена?</td></tr>
+ <tr><th scope="row">Лепене на паркет · м²</th><td>Включени ли са лепилото и трудът? Кой доставя паркета?</td></tr>
+ <tr><th scope="row">Монтаж на первази · л. м</th><td>Каква е дължината след приспадане на отворите за врати?</td></tr></tbody></table>
+ {more("blog/sravnenie-na-oferti","Как да сравните офертите")}</section><FAQ/></>)
  page("portfolio","Нашата работа","Довършителни работи и интериорни идеи","Интериорни концепции за апартаменти и къщи. Разгледайте примерни разпределения, материали и детайли за изпълнение.",<><Homes/><Work full/><Interiors all/><Visit/></>)
  page("kak-rabotim","Как работим","Планиране, проектиране, изпълнение, предаване","Прецизно планиране и проектиране, след това изпълнение и предаване. Какво включва всеки етап, с пример за двустаен апартамент.",<How/>)
  add("portfolio/tristaen-75","Тристаен апартамент, 75 м²: примерен проект","Примерен проект за тристайно жилище: отворена кухня, гардеробна зад леглото, детска с ниша и три варианта за една стена.",<Threeroom/>)
@@ -276,8 +313,14 @@ export function renderEdition(cms:Post[]=[]){
  homes.forEach((h,i)=>add("portfolio/apartment-"+h.area,h.title+" · "+h.area+" м²",h.intro,<Residence index={i}/>))
  projects.forEach(p=>add("portfolio/"+p.id,p.title.bg,p.intro.bg,<Project p={p}/>))
  page("about","За Renovivo","Един изпълнител за целия ремонт","Работим в София и околните населени места. Renovivo отговаря за договорения обхват на проекта, изпълнението и контрола от първото измерване до предаването.",<>
- {feature("На обекта","Координация на обекта","/edition/oak.webp","Посоката на отваряне на вратите и шкафовете определя местата на ключовете. Затова координираме проекта, инсталациите и мебелите заедно.","Вашият ръководител събира въпросите от екипите и ги обсъжда с вас, преди съответната работа да започне.","services","Организация на ремонта")}<Standards/><MetraShort/></>)
- page("metra","Проследяване","Metra и досието на ремонта","По време на ремонта виждате промените. След него имате снимки на скритите трасета.",<><div id="clientDemo"/><section id="project-book"><a href="/project-book/one-line.pdf">Project Book · Една линия · 65 м² · PDF</a></section><Portal full/><Wall/>{feature("В досието","Къде минават тръбите?","/edition/M1.webp","Преди облицовката снимаме трасетата спрямо разпознаваеми ориентири. След време отваряте съответното помещение и можете да покажете на специалист какво е останало отдолу.","При продажба снимките и описанията показват какво точно сте променили в жилището.","blog/dosie-na-remonta","Какво документираме")}</>)
+ {feature("На обекта","Координация на обекта","/edition/oak.webp","Сравняваме мострата с мебелните фронтове на място. Проверяваме и дали отворените врати на шкафовете ще закрият ключове или контакти.","Вашият ръководител събира въпросите от екипите и ги обсъжда с вас, преди съответната работа да започне.","services","Организация на ремонта")}<Standards/><MetraShort/></>)
+ page("metra","Проследяване","Metra и досието на ремонта","По време на ремонта виждате промените. След него имате снимки на скритите трасета.",<><div id="clientDemo"/><section id="project-book"><a href="/project-book/one-line.pdf">Project Book · Една линия · 65 м² · PDF</a></section><Portal full/><Wall/>
+ <section className="wrap cf-standards" data-topic="hidden-pipes">{tag("В досието")}<h2>Къде минават тръбите?</h2>
+ <p>Ако след време монтирате шкаф в банята, отворете снимките на стената преди полагането на плочките.</p>
+ <div><div><h3>Общ изглед</h3><p>По ъгъла на помещението и отвора на вратата разпознавате коя стена е снимана.</p></div>
+ <div><h3>Трасе</h3><p>В близък план се вижда къде тръбите променят посоката си и къде са изводите за смесителя.</p></div>
+ <div><h3>Преди монтаж</h3><p>Покажете снимките на монтажника. Той проверява трасетата на място, преди да пробие стената.</p></div></div>
+ <p>{more("blog/dosie-na-remonta","Какво документираме")}</p></section></>)
  page("3d-scanning","Преди ремонта","Прецизно измерване на жилища преди ремонт","На място измерваме помещенията и отбелязваме отворите, нивата и видимите изводи. По тези данни подготвяме основата за разпределението и мебелите.",<>
   <section className="wrap cf-standards" style={{paddingTop:0}}>
    <h2>От размерите <em>до проекта.</em></h2>
@@ -317,7 +360,7 @@ export function renderEdition(cms:Post[]=[]){
   <a className="more" href="/konsultacia?goal=design&amp;brief=apartment#forma">Обсъдете апартамента безплатно →</a></section><Visit/><Interiors/><Portal/></>):isCoating(id)?page("services/"+id,"Специализирани покрития",t,d,<><CoatingDetail id={id}/>{projectGuide(id)}</>):page("services/"+id,"Част от ремонта",id==="finishing-works"?"Довършителни работи в София за ново строителство":t,id==="finishing-works"?"От шпакловка и замазка до готово жилище в София. Вижте как уточняваме корекциите по инсталациите, банята, настилките и монтажа на вратите.":id==="apartment-renovation"?"Цялостен ремонт на апартамент в София от демонтажите до финалните монтажи. Вижте как да сравните оферти и кои разходи зависят от огледа.":d,<>{serviceLead(id,s,a,b)}<Details id={id}/>{projectGuide(id)}<section className="wrap next">{more("services/"+chapters[(i+1)%chapters.length][0], "Следва · "+chapters[(i+1)%chapters.length][1])}</section></>))
  page("investitori","Инвестиционни имоти","Жилище за продажба или за отдаване","Архитектурни решения, ремонт и управление на изпълнението според предназначението на имота.",<><section className="wrap"><div className="heading"><h2>Продажба <em>или отдаване.</em></h2></div><div className="prose"><h3>Fix &amp; Flip — подготовка за последваща продажба</h3><p>Оценяваме състоянието, възможностите на разпределението и необходимия обхват. Подбираме решения според целевия купувач, планирания бюджет и срок. Не обещаваме продажна цена или доходност.</p><h3>Buy to Let — подготовка за отдаване под наем</h3><p>Приоритет са функционалността, устойчивите материали, обслужването на инсталациите и разходите за поддръжка. Обзавеждането се съобразява с предполагаемия начин на обитаване.</p><h3>Оценка преди покупката</h3><p>План, снимки, състояние, достъпни документи и инвестиционна цел са основата за предварителна оценка. Скритите дефекти и ограниченията се уточняват при оглед и необходимите проверки. Данъчният режим се проверява със счетоводител преди сделката и авансовите плащания.</p><h3>ДДС при инвестиционни сделки от 2027 г.</h3><p>От 1 януари 2027 г. чл. 97г от ЗДДС въвежда специално основание за регистрация при определени облагаеми доставки на нови сгради, части от тях и недвижими имоти. При приложимост заявлението се подава най-късно седем дни преди данъкът да стане изискуем. Обичайното упражняване на правото на собственост от физически лица не попада автоматично в този режим. Проверете конкретната сделка с данъчен специалист, включително преди авансово плащане.</p><p><a href="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=248036">Източник: Държавен вестник, § 25 и § 106 от ЗИД на ЗДДС</a>. Информация към 19.12.2026 г.</p><h3>Какво координираме</h3><p>Renovivo координира проектантските решения, изпълнението и контрола в рамките на договорения обхват. Нивото на завършеност и критериите за приемане се определят предварително.</p>{more("konsultacia?scenario=investment#forma","Заявете оценка на имота","button")}</div></section></>);
   page("blog","Журнал","Журнал за интериор, строителство и материали","Проектантски решения, технически критерии и практически насоки за жилището.",<Journal posts={posts}/>)
- posts.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{photo(post.image_url,post.title)}<div className="prose"><BlogContent content={post.content}/>{post.sources?.length?<section aria-label="Технически източници"><h2>Технически източници</h2><ul>{post.sources.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul></section>:null}<p>Планирате ремонт в София? Вижте <a href="/services">етапите на изпълнение</a> и <a href="/budget">изчислете бюджета за вашето жилище</a>.</p>{more("blog","Обратно към журнала")}</div></article>))
+ posts.forEach((post)=>page("blog/"+post.slug,"Журнал / "+post.category,post.title,post.excerpt,<article>{articleFrame(post)}<div className="prose"><BlogContent content={post.content}/>{post.sources?.length?<section aria-label="Технически източници"><h2>Технически източници</h2><ul>{post.sources.map(([label,url])=><li key={url}><a href={url}>{label}</a></li>)}</ul></section>:null}<p>Планирате ремонт в София? Вижте <a href="/services">етапите на изпълнение</a> и <a href="/budget">изчислете бюджета за вашето жилище</a>.</p>{more("blog","Обратно към журнала")}</div></article>))
  add("contact","Заявете оглед в София","Свържете се с Renovivo по телефон или имейл за оглед и оферта за цялостен ремонт.",<Contact/>)
  page("privacy","Данни","Поверителност","Как използваме данните, които ни предоставяте при запитване за ремонт или оглед.",<section className="prose"><h2>Запитвания</h2><p>Renovivo използва името, телефона или имейла, населеното място и описанието на ремонта, за да се свърже с вас и да обсъди оглед и оферта. При изпращане през сайта Resend доставя заявката по имейл до Renovivo. Ако този канал е недостъпен, заявката може да се обработи и запише чрез Supabase.</p><p>При избор на „Подгответе имейл“ текстът остава в браузъра, докато не го копирате или отворите в приложението си за поща. Изпращането става от вашата поща.</p><h2>Технически услуги</h2><p>Сайтът се обслужва от Vercel. За защита на формата от автоматични заявки използваме hCaptcha, която може да обработва IP адрес и данни за браузъра. Вижте <a href="https://www.hcaptcha.com/privacy">политиката на hCaptcha</a> и <a href="https://www.hcaptcha.com/terms">условията за ползване</a>.</p><p>За въпроси, достъп, поправка или изтриване на изпратена информация пишете на {mail}.</p></section>)
  return pages

@@ -16,7 +16,9 @@
   all('[data-photo]').forEach(other=>{if(d!==other)other.open=false})
   const img=$('.process img')
   img.src=d.dataset.photo
-  img.alt=d.querySelector('summary').lastChild.textContent
+  img.alt=d.dataset.frameAlt||d.querySelector('summary').lastChild.textContent
+  const caption=img.closest('figure')?.querySelector('figcaption')
+  if(caption)caption.textContent=img.getAttribute("src").startsWith("/images/services/")?"Пример за сухо строителство":"Проектен пример"
  }))
  all('[data-report]').forEach((el,i)=>el.onclick=()=>{
   all('[data-report]').forEach(b=>b.setAttribute('aria-pressed',String(el===b)))

@@ -48,7 +48,7 @@ const briefs: ProjectBrief[] = [
     },
     rooms: {
       living: ["Мека зона в пясъчни тонове, свързана с трапезарията, но извън основния проход.", "Sand-toned seating connected to dining but outside the main circulation path.", "Едно помещение трябва да побира различни семейни занимания едновременно.", "One room must support different family activities at the same time.", "Отделяме зоните с подреждането на мебелите и осветлението, без нови стени.", "Define zones through furniture and lighting rather than additional walls."],
-      kitchen: ["Зелени долни шкафове, дъбови детайли и голяма трапезна маса.", "Green lower fronts, oak accents and a generous table for shared meals.", "Готвенето и движението към масата не трябва да се пресичат пред уредите.", "Cooking and circulation to the table should not cross in front of appliances.", "Планираме работния триъгълник и свободните зони пред чекмеджетата преди поръчката на мебели.", "Plan the working triangle and drawer clearances before ordering cabinetry."],
+      kitchen: ["Зелени долни шкафове, горен ред с дървесен декор и фурна под плота.", "Green base cabinets, wood-grain upper cabinets and a built-in oven under the counter.", "Готвенето и движението към масата не трябва да се пресичат пред уредите.", "Cooking and circulation to the table should not cross in front of appliances.", "Планираме работния триъгълник и свободните зони пред чекмеджетата преди поръчката на мебели.", "Plan the working triangle and drawer clearances before ordering cabinetry."],
       bedroom: ["Спалня с вградени гардероби и плътен текстил.", "A restful bedroom with concealed storage and soft warm textiles.", "Големият обем за вещи лесно превръща спалнята в склад.", "Generous storage can easily make a bedroom feel like a storeroom.", "Обединяваме гардеробите в ясен фронт и оставяме зоната около леглото лека.", "Combine wardrobes into one clear frontage and keep the bed area visually light."],
       bathroom: ["Светли плочки и мебел в приглушено зелено.", "Light tiles and a muted green accent connect the bathroom to the shared palette.", "Семейната баня изисква места за вещи без претрупан плот.", "A family bathroom needs storage without a cluttered counter.", "Използваме затворена мебел и ниша извън директната струя на душа.", "Use enclosed vanity storage and a niche outside the direct shower spray."],
       hall: ["Шкафове, пейка и закачалки до входа.", "Cabinetry, a bench and accessible hooks collect everyday items at the entrance.", "Обувки, чанти и връхни дрехи не трябва да се разпиляват към дневната.", "Shoes, bags and coats should not spread into the living space.", "Отделяме ясни зони за сядане, обувки и дълги дрехи, без да стесняваме прохода.", "Separate seating, shoe and coat storage while preserving a clear passage."],
@@ -80,7 +80,7 @@ const briefs: ProjectBrief[] = [
     materials: [t("Дъбова рибена кост", "Oak herringbone"), t("Топли глинени тонове", "Warm clay tones"), t("Орехови акценти", "Walnut accents"), t("Керамика слонова кост", "Ivory ceramics")],
     rooms: {
       living: ["Кожен диван и дъбов паркет рибена кост.", "A leather sofa and oak parquet emphasize the older home's character.", "Новите мебели трябва да работят с прозорците и съществуващите отвори.", "New furniture needs to work with existing windows and openings.", "Пазим видими архитектурните линии и не закриваме дълбоките прозоречни ниши.", "Keep architectural lines visible and preserve deep window reveals."],
-      kitchen: ["Глинени фронтове и светъл плот дават съвременна функция на отделената кухня.", "Clay-toned fronts and a pale worktop bring contemporary function to the kitchen.", "Старите трасета не винаги съвпадат с желаното място за уредите.", "Existing services do not always match the desired appliance positions.", "Проверяваме трасетата и аспирацията преди фиксиране на мебелния проект.", "Survey service routes and extraction before fixing the cabinetry design."],
+      kitchen: ["Долни шкафове в цвят теракота, светъл плот и мивка до прозореца.", "Clay-toned fronts and a pale worktop bring contemporary function to the kitchen.", "Старите трасета не винаги съвпадат с желаното място за уредите.", "Existing services do not always match the desired appliance positions.", "Проверяваме трасетата и аспирацията преди фиксиране на мебелния проект.", "Survey service routes and extraction before fixing the cabinetry design."],
       bedroom: ["Спалня с орехови детайли и плътен текстил.", "Warm linens and walnut details continue the character of the shared rooms.", "Старите стени и подове могат да имат отклонения, важни за мебелите.", "Existing walls and floors may be uneven where cabinetry needs precision.", "Планираме изравняването и монтажните фуги преди изработката на гардероба.", "Plan leveling and installation joints before manufacturing the wardrobe."],
       bathroom: ["Светла керамика с глинен акцент, подредена около компактна душ зона.", "Light ceramics with a clay accent arranged around a compact shower.", "Обновяването на мокрото помещение започва под облицовката.", "Renewing a wet room starts underneath the finish.", "Залагаме проверка на щранговете, нова хидроизолация и ревизионни отвори в заданието.", "Include service-riser checks, new waterproofing and inspection access in the brief."],
       hall: ["Паркет рибена кост и светли врати.", "Herringbone flooring and pale doors connect the entrance to the apartment's character.", "Различните стари нива създават трудни преходи при вратите.", "Different existing floor levels create awkward transitions at doors.", "Съгласуваме крайните височини на настилките и касите още преди финишните работи.", "Coordinate finished floor and door-frame levels before finishing work begins."],
@@ -92,7 +92,7 @@ const briefs: ProjectBrief[] = [
     typology: t("Тристаен апартамент с кабинет", "Apartment with a separate study"),
     area: t("87 м² · проектен ориентир", "87 m² · design brief"),
     intro: t("Отделна стая за работа, дневна с кухня и спалня. Материали: светъл дъб и графит.", "A home where the working day has its own place without taking over the evening. Pale oak, graphite accents and carefully positioned lighting."),
-    story: t("Работното място е до прозорец, с контакти и шкаф за техниката. Дневната и спалнята са без бюра. Осветлението, захранването и мебелите се координират преди ремонта.", "A workspace is more than a spare corner for a desk. Here it has daylight, suitable outlets and storage for equipment. Living and kitchen remain places to unwind and gather, while the bedroom stays separate from daily tasks. Graphite details connect the palette without making the home feel cold. The construction emphasis is coordinating lighting, power and fitted furniture from the start."),
+    story: t("В дневната има бюро до прозореца. Отделният кабинет съчетава работно място и диван за гости. В спалнята гардеробът е до леглото.", "A workspace is more than a spare corner for a desk. Here it has daylight, suitable outlets and storage for equipment. Living and kitchen remain places to unwind and gather, while the bedroom stays separate from daily tasks. Graphite details connect the palette without making the home feel cold. The construction emphasis is coordinating lighting, power and fitted furniture from the start."),
     materials: [t("Светъл дъб", "Pale oak"), t("Графитени акценти", "Graphite accents"), t("Неутрален текстил", "Neutral textiles"), t("Светъл каменен ефект", "Light stone effect")],
     extraRoom: {
       id: "office", label: t("Кабинет и стая за гости", "Study and guest room"),
@@ -122,11 +122,13 @@ export const portfolioProjects = briefs.map((brief, index) => ({
   story: brief.story,
   materials: brief.materials,
   rooms: [...renovationProject01.rooms.map((room) => {
+    const label = room.id === "kitchen" && brief.id === "apartment-04" ? t("Кухня","Kitchen") : room.label;
     const copy = room.id === "overview" ? undefined : brief.rooms[room.id];
     return {
       ...room,
+      label,
       image: `/images/portfolio/${brief.id}/${room.id}.webp`,
-      alt: t(`${room.label.bg} — ${brief.name.bg}`, `${room.label.en} — ${brief.name.en}`),
+      alt: t(`${label.bg} — ${brief.name.bg}`, `${label.en} — ${brief.name.en}`),
       ...(copy ? {
         intro: t(copy[0], copy[1]),
         challenge: t(copy[2], copy[3]),
