@@ -2,12 +2,14 @@ import {homes} from './homes.js'
 
 const root = document.querySelector('#clientDemo')
 const views = ['Начало','Дейности','Срокове','Отчети','Снимки','Досие']
-const pics = [
- ['drywall-details','Преградна стена','Преди обшивката се виждат профилите и положената изолация.'],
- ['bathroom-waterproofing','Хидроизолация в банята','Връзката между пода и стените остава скрита под настилката.'],
- ['smart-installations','Управление на отоплението','Проверка на стайното управление след монтажа.'],
- ['drywall-attic','Скатен таван','Пример за оглед на конструкцията и мембраната преди затваряне.']
+// Only descriptions until Milen supplies and approves photographs.
+const records = [
+ ['Преградна стена','Профили, усилвания и изолация преди затваряне на обшивката.'],
+ ['Хидроизолация в банята','Връзките между пода и стените преди полагане на настилката.'],
+ ['Управление на отоплението','Място на термостата и проверка на управлението след монтаж.'],
+ ['Скатен таван','Конструкция и мембрана преди монтажа на гипсокартона.']
 ]
+const recordList=records.map(([title,desc])=>`<div class="mt-row"><b>${title}</b><p>${desc}</p></div>`).join('')
 const stages = ['Проект','Демонтаж','Инсталации','Стени и подове','Мебели','Предаване']
 const months=['яну','фев','мар','апр','май','юни','юли','авг','сеп','окт','ное','дек']
 function timeline(index){
@@ -43,7 +45,7 @@ const guide=[
  [0,'Вижте напредъка по помещения и кои решения очакват отговор.'],
  [2,'Сравнете текущия етап с планираните срокове.'],
  [3,'Отворете дневните отчети, за да видите какво е проверено.'],
- [4,'Прегледайте примерните снимки преди закриване на работите.'],
+ [4,'Вижте кои детайли се снимат на обекта и как се описват в досието.'],
  [5,'В досието се събират дейностите, проверките и промените.']
 ]
 let tour=-1
@@ -82,8 +84,7 @@ function render(){
   const technical=`<h3>Материали</h3><p>${h.materials.map(esc).join(' · ')}</p><h3>Контролни точки по помещения</h3>${h.rooms.map(r=>`<div class="mt-row"><b>${esc(r.title)}</b><p>${esc(r.check)}</p></div>`).join('')}`
   const title=`${i===0?'Двустаен апартамент':name} · ${a} м²`
   const links=`<div class="mt-actions"><a class="mt-btn" href="/model?home=${h.id}">3D модел →</a><a class="mt-btn" href="/portfolio/apartment-${a}">Интериор →</a></div>`
-  const stats=[['Текущ етап','Стени и подове',end[3]+' 2026',2],['Краен срок',end[5]+' 2026','6 етапа',2],['Допълнителна работа',status,'Промяна 01',1],['Снимки','4','Вижте детайлите',4]]
-  const pictures=pics.map(([src,t,desc],k)=>`<button class="mt-pic" data-mt="pic${k}"><img src="/images/services/${src}.webp" alt="${t}"><b>${t} →</b><small>${desc}</small></button>`).join('')
+  const stats=[['Текущ етап','Стени и подове',end[3]+' 2026',2],['Краен срок',end[5]+' 2026','6 етапа',2],['Допълнителна работа',status,'Промяна 01',1],['Снимки','Какво се снима','Детайли по етапи',4]]
   const album=`<div class="mt-pics">${[1,2].map(n=>`<a href="/portfolio/apartment-${a}"><img style="width:100%;border-radius:11px" loading="lazy" src="/gallery/${h.id}-${n}.webp" alt="${name} · изглед ${n}"></a>`).join('')}</div>${links}`
   const pages=[
     `<div class="mt-hero" style="background-image:linear-gradient(0deg,#100d0ae8,transparent 95%),url('/gallery/${h.id}-0.webp')"><div><span>Вашият проект</span><h2>${title}</h2><p>${end[0]} 2026 – ${end[5]} 2026</p><p>${i===0?'Дневна с кухненски кът и обща лоджия към спалнята.':esc(h.style)}</p></div><div class="mt-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="${progress} 100" /></svg>${progress}%</div></div>
@@ -92,9 +93,9 @@ function render(){
     <div class="mt-top"><h3>Помещения</h3>${links}</div>${roomsList}${change}`,
     `<h2>Дейности по ремонта</h2><p>${explanation}</p>${change}${list}`,
     `<h2>График на ремонта</h2><p>Завършени са 3 от 6 етапа. Датите показват планирания край на всеки етап.</p>${time}`,
-    `<h2>Дневни отчети</h2><p>Последните три проверки по проекта</p>${log}<div class="mt-actions">${act('4','Снимки от етапите →')}${act('5','Към досието →')}</div>`,
-    `<h2>Снимки от етапите</h2><p>Примерни детайли за проверка. Те са показани отделно от избраното жилище.</p><div class="mt-pics">${pictures}</div><details><summary>Снимка на готово покритие · Flake Floor</summary><img loading="lazy" style="width:min(100%,420px)" src="/images/services/flake-acabashi.webp" alt="Детайл от под с цветни люспи"><p>Външен пример от Лондон. <a href="https://commons.wikimedia.org/wiki/File:Flake_epoxy_flooring_medical_centre_Haringey_London_England.jpg">© Acabashi</a> · умален WebP · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details><h3>Интериорна концепция · ${a} м²</h3>${album}`,
-    `<div class="mt-top"><h2>Техническо досие</h2>${act('save','Изтегли досие','mt-dark')}</div><p>${title}</p><p>HTML файлът включва дейностите, решенията, графика, отчетите и четири примерни снимки. Отваря се в браузър и може да се разпечата.</p>${history}${technical}<details><summary>Дейности по ремонта</summary>${list}</details><details><summary>График на ремонта</summary>${time}</details><details><summary>Дневни отчети</summary>${log}</details><h3>Интериорна концепция · ${a} м²</h3>${album}<a class="mt-btn" href="#project-book">Разгледайте Project Book · 65 м² ↓</a>`
+    `<h2>Дневни отчети</h2><p>Последните три проверки по проекта</p>${log}<div class="mt-actions">${act('4','Какво се снима →')}${act('5','Към досието →')}</div>`,
+    `<h2>Какво се снима на обекта?</h2><p>В демото са описани четири примера за снимки в досието.</p>${recordList}<details><summary>Снимка на готово покритие · Flake Floor</summary><img loading="lazy" style="width:min(100%,420px)" src="/images/services/flake-acabashi.webp" alt="Детайл от под с цветни люспи"><p>Външен пример от Лондон. <a href="https://commons.wikimedia.org/wiki/File:Flake_epoxy_flooring_medical_centre_Haringey_London_England.jpg">© Acabashi</a> · умален WebP · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details><h3>Интериорна концепция · ${a} м²</h3>${album}`,
+    `<div class="mt-top"><h2>Техническо досие</h2>${act('save','Изтегли досие','mt-dark')}</div><p>${title}</p><p>HTML файлът включва дейностите, решенията, графика, отчетите и описания на детайлите за проверка. Отваря се в браузър и може да се разпечата.</p>${history}${technical}<details><summary>Дейности по ремонта</summary>${list}</details><details><summary>График на ремонта</summary>${time}</details><details><summary>Дневни отчети</summary>${log}</details><h3>Интериорна концепция · ${a} м²</h3>${album}<a class="mt-btn" href="#project-book">Разгледайте Project Book · 65 м² ↓</a>`
   ]
   root.innerHTML=`<div class="mt-top"><div class="mt-logo">${logo}</div><select aria-label="Изберете жилище">${homes.map((house,j)=>`<option value="${j}" ${i===j?'selected':''}>${house.area} м² · ${esc(house.title)}</option>`).join('')}</select></div>
   <div class="mt-actions" style="flex-wrap:wrap" data-guide>
@@ -102,8 +103,7 @@ function render(){
     ${tour<0?act('guide','Как да следя ремонта си? →'):`<div aria-live="polite" style="flex:1 1 270px"><small>Кратка обиколка · ${tour+1} от ${guide.length}</small><p>${guide[tour][1]}</p></div>${act('guide',tour===guide.length-1?'Завършете':'Напред →')}${act('end-guide','Затворете')}`}
   </div>
   <div class="mt-tabs">${views.map((v,k)=>`<button type="button" data-mt="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>
-  <div class="mt-panel">${pages[tab]}</div><div class="mt-foot"><small>Демо · ${a} м² · Решенията остават само в този раздел на браузъра.</small>${events.length?act('reset','Нулирай демото за този дом'):''}</div>
-  <dialog aria-label="Преглед на снимка"><div class="mt-top"><b></b>${act('close','Затвори ×')}</div><div class="mt-zoom"><img alt=""></div><div class="mt-actions">${act('prev','← Назад')}${act('zoom','Увеличи')}${act('next','Напред →')}</div></dialog>`
+  <div class="mt-panel">${pages[tab]}</div><div class="mt-foot"><small>Демо · ${a} м² · Решенията остават само в този раздел на браузъра.</small>${events.length?act('reset','Нулирай демото за този дом'):''}</div>`
   root.querySelector('select').onchange=e=>{
     tour=-1; tab=0; i=Number(e.target.value)
     const url=new URL(location.href)
@@ -111,24 +111,6 @@ function render(){
     window.history.replaceState(window.history.state,"",url)
     render()
     root.querySelector('select').focus({preventScroll:true})
-  }
-  const dialog=root.querySelector('dialog'), img=dialog.querySelector('img')
-  let picIndex=0
-  function showPhoto(n){
-    picIndex=(n+pics.length)%pics.length
-    const [src,t]=pics[picIndex]
-    img.alt=t
-    img.src='/images/services/'+src+'.webp'
-    img.className=''
-    dialog.querySelector('b').textContent=t
-    dialog.querySelector('[data-mt="zoom"]').textContent='Увеличи'
-    dialog.querySelector('.mt-zoom').scrollTo(0,0)
-    if(!dialog.open)dialog.showModal()
-  }
-  img.onclick=()=>dialog.querySelector('[data-mt="zoom"]').click()
-  dialog.onkeydown=e=>{
-    if(e.key==='ArrowLeft')showPhoto(picIndex-1)
-    if(e.key==='ArrowRight')showPhoto(picIndex+1)
   }
   root.onclick=async e=>{
     const button=e.target.closest('[data-mt]')
@@ -158,22 +140,11 @@ function render(){
       target.tabIndex=-1
       target.focus({preventScroll:true})
       if(target.getBoundingClientRect().top<0 || target.getBoundingClientRect().bottom>innerHeight) target.scrollIntoView({block:'center'})
-    }else if(op.startsWith('pic'))showPhoto(+op.slice(3))
-    else if(op==='close')dialog.close()
-    else if(op==='prev'||op==='next')showPhoto(picIndex+(op==='next'?1:-1))
-    else if(op==='zoom')button.textContent=img.classList.toggle('mt-large')?'Намали':'Увеличи'
-    else if(op==='save'){
+    }else if(op==='save'){
       button.disabled=true
       button.textContent='Подготвяне…'
       try{
-        const photos=await Promise.all(pics.map(async ([src,t,desc])=>{
-          const response=await fetch('/images/services/'+src+'.webp')
-          if(!response.ok)throw Error()
-          const blob=await response.blob()
-          const uri=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})
-          return `<figure><img alt="${t}" src="${uri}"><figcaption>${t} · ${desc}</figcaption></figure>`
-        }))
-        const html=`<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metra · ${title}</title><style>body{font:16px/1.5 system-ui;color:#242822;max-width:900px;margin:5% auto;padding:0 3%}table{width:100%;font-size:clamp(10px,2.4vw,16px)}td,th{text-align:right}th:first-child{text-align:left}small{display:block;color:#57564d}.mt-row,td,th{border-bottom:1px solid #ccc;padding:8px 0}p{margin:0}figure{margin:1em 0;break-inside:avoid}img{width:100%;max-height:55vh;object-fit:contain}h2,h3{break-after:avoid}</style><body>METRA / RENOVIVO · ДЕМО<h1>${title}</h1><p>Примерно досие за преглед на ремонта. Не е оферта или работен проект.</p>${technical}<h2>Дейности по ремонта</h2>${explanation}${list}${history}<h2>График</h2>${time}<h2>Дневни отчети</h2>${log}<h2>Примерни детайли за проверка</h2>${photos.join('')}</body></html>`
+        const html=`<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metra · ${title}</title><style>body{font:16px/1.5 system-ui;color:#242822;max-width:900px;margin:5% auto;padding:0 3%}table{width:100%;font-size:clamp(10px,2.4vw,16px)}td,th{text-align:right}th:first-child{text-align:left}small{display:block;color:#57564d}.mt-row,td,th{border-bottom:1px solid #ccc;padding:8px 0}p{margin:0}figure{margin:1em 0;break-inside:avoid}img{width:100%;max-height:55vh;object-fit:contain}h2,h3{break-after:avoid}</style><body>METRA / RENOVIVO · ДЕМО<h1>${title}</h1><p>Примерно досие за преглед на ремонта. Не е оферта или работен проект.</p>${technical}<h2>Дейности по ремонта</h2>${explanation}${list}${history}<h2>График</h2>${time}<h2>Дневни отчети</h2>${log}<h2>Примерни детайли за проверка</h2>${recordList}</body></html>`
         const aLink=document.createElement('a')
         const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}))
         aLink.href=url

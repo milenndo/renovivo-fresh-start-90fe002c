@@ -1,4 +1,4 @@
-import {arrow,link,more,num,photo} from "./ui"
+import {arrow,link,more,num} from "./ui"
 import {steps} from "./content"
 import {briefs} from "./calculator-options.js"
 
@@ -66,13 +66,12 @@ export function Homes(){
 }
 
 const services=[
- {title:"Жилище на шпакловка и замазка",result:"Започваме с оглед на изпълненото от строителя и го съпоставяме с проекта за обзавеждане.",image:"finishing-works",alt:"Подготовка на основата за финишно покритие",scope:["Корекции на електроинсталацията и ВиК изводите","Сухо строителство, хидроизолации и облицовки","Боядисване, настилки и финални монтажи"],url:"services/finishing-works",cta:"Довършване на жилището"},
- {title:"Жилище за основен ремонт",result:"Уточняваме какво се запазва, какво се демонтира и кои участъци можем да оценим едва след разкриване.",image:"apartment-renovation",alt:"Разкрита тухлена стена при основен ремонт",scope:["Демонтажи и извозване на строителните отпадъци","Проверка и подмяна на инсталациите по проект","Възстановяване на основите и довършителни работи"],url:"services/apartment-renovation",cta:"Обхват на основния ремонт"}
+ {title:"Жилище на шпакловка и замазка",result:"Започваме с оглед на изпълненото от строителя и го съпоставяме с проекта за обзавеждане.",scope:["Корекции на електроинсталацията и ВиК изводите","Сухо строителство, хидроизолации и облицовки","Боядисване, настилки и финални монтажи"],url:"services/finishing-works",cta:"Довършване на жилището"},
+ {title:"Жилище за основен ремонт",result:"Уточняваме какво се запазва, какво се демонтира и кои участъци можем да оценим едва след разкриване.",scope:["Демонтажи и извозване на строителните отпадъци","Проверка и подмяна на инсталациите по проект","Възстановяване на основите и довършителни работи"],url:"services/apartment-renovation",cta:"Обхват на основния ремонт"}
 ]
-// `first`: on /services the cards open the page, so their first image is the largest thing on screen.
-export function Services({first=false}){
+export function Services(){
  return <section className="wrap cf-services" id="uslugi"><h2>Цялостен ремонт <em>според състоянието на жилището.</em></h2>
-  <div className="cf-cards">{services.map((s,i)=><article key={s.title}>{photo(`/images/services/${s.image}.webp`,s.alt,"cf-photo",first&&!i)}<h3>{s.title}</h3><p>{s.result}</p><ul>{s.scope.map(x=><li key={x}>{x}</li>)}</ul>{more(s.url,s.cta)}</article>)}</div>
+  <div className="cf-cards">{services.map(s=><article key={s.title}><h3>{s.title}</h3><p>{s.result}</p><ul>{s.scope.map(x=><li key={x}>{x}</li>)}</ul>{more(s.url,s.cta)}</article>)}</div>
   <p className="cf-addon">Към ремонта можете да добавите <a href="/services/interior-design">интериорен проект</a>, <a href="/3d-scanning">измерване на жилището</a>, <a href="/services/custom-furniture">мебели по мярка</a> и <a href="/services/smart-installations">автоматизация на дома</a>. Работим и по готов проект. <a href="/services/specialized-coatings">Разгледайте декоративните покрития</a>.</p>
  </section>
 }
