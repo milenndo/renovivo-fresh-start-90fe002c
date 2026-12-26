@@ -128,9 +128,9 @@ function Footer({path}:{path:string}){
 function Process({full=false}={}){
  return <section className="split process" id="process">
  {photo(steps[0][3],frameAlt[steps[0][3]],"portrait")}
- <div>{tag("Как работим")}<h2>Етапи <em>на работа.</em></h2>
- {steps.map(([title,text,result,src],i)=><details key={title} open={i===0} data-photo={src} data-frame-alt={frameAlt[src]}><summary><small>{num(i)}</small>{title}</summary><p>{text}</p><p><strong>{result}</strong></p></details>)}
- <p>Подбираме съвместими системи — от грундове, шпакловки, лепила и хидроизолация до инженерно дърво, паркет с рисунък, гранитогрес, естествен камък и устойчиви интериорни бои. Класът и конкретните продукти се уточняват по проект и бюджет; цветът и финишът се одобряват с мостри.</p>{!full&&more("services","Какво включва ремонтът")}</div></section>
+ <div className="process-copy"><div>{tag("Как работим")}<h2>Етапи <em>на работа.</em></h2></div><div>
+ {steps.map(([title,text,result,src],i)=><details key={title} open={i===0} data-step-frame={src} data-frame-alt={src?frameAlt[src]:undefined}><summary><small>{num(i)}</small>{title}</summary><p>{text}</p><p><strong>{result}</strong></p></details>)}
+ <p>Подбираме съвместими системи — от грундове, шпакловки, лепила и хидроизолация до инженерно дърво, паркет с рисунък, гранитогрес, естествен камък и устойчиви интериорни бои. Класът и конкретните продукти се уточняват по проект и бюджет; цветът и финишът се одобряват с мостри.</p>{!full&&more("services","Какво включва ремонтът")}</div></div></section>
 }
 function Interiors({all=false}){
  return <><Collection all={all}/>{all&&<div className="wrap rv-archive"><details><summary>Още пет разпределения на апартаменти</summary>{projects.map(p=><p key={p.id}><a href={link("portfolio/"+p.id)}>{p.title.bg} ↗</a></p>)}</details></div>}</>
@@ -143,13 +143,6 @@ const frameAlt:Record<string,string>={
  "/homes/d-dnevna-s.webp":"Трапезна маса между кухнята и мястото за сядане в дневната",
  "/homes/t-otgore-s.webp":"Мебелен план на тристаен апартамент в изглед отгоре",
  "/edition/M2.webp":"Завършен плот с интегрирана мивка и стенен смесител",
- "/images/services/drywall-attic.webp":"Монтаж на гипсокартон по метална конструкция под покривен скат",
- "/images/services/drywall-details.webp":"Частично затворена обшивка с видими метални профили и минерална вата",
- "/images/services/finishing-works.webp":"Шпакловане на стена преди боядисване",
- "/images/services/apartment-renovation.webp":"Разкрита тухлена зидария и отвор между помещенията при демонтаж",
- "/images/services/smart-installations.webp":"Настройване на стенен термостат с таблет",
- "/images/services/windows-installation.webp":"Проверка с нивелир на вертикалната страна на прозоречната рамка",
- "/images/services/doors-installation.webp":"Проверка на каса за интериорна врата с нивелир",
  "/edition/oak.webp":"Сравняване на дървесна мостра с лицето на шкафа",
  "/edition/M4.webp":"Вътрешно стълбище със светли стъпала и стенна ръкохватка",
  "/edition/M1.webp":"Баня с безфугово покритие и стъклена преграда при душа",
@@ -247,7 +240,7 @@ function Head({k,title,text}:{k:string,title:string,text:string}){
 }
 function Directory({start=0,end=chapters.findIndex(c=>c[0]==="microcement")}){
  return <section className="wrap directory"><h2>Работи <em>по проекта</em></h2>
- {chapters.slice(start,end).map(([id,t,s],i)=><a href={link("services/"+id)} key={id}><small>{num(i)}</small><img loading="lazy" src={s} alt=""/><h3>{t}</h3>{arrow}</a>)}</section>
+ {chapters.slice(start,end).map(([id,t,s],i)=><a href={link("services/"+id)} key={id}><small>{num(i)}</small><h3>{t}</h3>{s&&<img loading="lazy" src={s} alt=""/>}{arrow}</a>)}</section>
 }
 function Contact(){
  return <section className="split contact"><div>{tag("Контакти   /   София")}<h1>Да започнем<br/><em>с оглед.</em></h1>
@@ -270,6 +263,7 @@ function Project({p}:{p:typeof projects[number]}){
  <dialog closedby="any" aria-label="Галерия"><button id="close" aria-label="Затваряне">×</button><img src={p.rooms[0].image} alt=""/><div className="bar"><button id="prev" aria-label="Предишен кадър">{arrow}</button><span aria-live="polite"/><button id="next" aria-label="Следващ кадър">{arrow}</button></div></dialog><h3>Материали и цветове</h3><p>{p.materials.map(m=>m.bg).join(" · ")}</p>{"size" in p&&<p className="related"><a href={"/budget?area="+p.size+"#estimator"}>Бюджет за {p.size} м² ↗︎</a>{p.size===56&&<a href="/metra">Вижте примерния отчет в Metra ↗︎</a>}</p>}{more("portfolio","Всички интериори")}</section></>
 }
 function feature(k:string,title:string,src:string,a:string,b:string,url:string,cta:string){
+ if(!src)return <section className="split feature feature-copy"><div>{tag(k)}<h2>{title}</h2></div><div><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
  return <section className="split feature">{photo(src,frameAlt[src]||title,"portrait")}<div>{tag(k)}<h2>{title}</h2><p>{a}</p><p>{b}</p>{more(url,cta)}</div></section>
 }
 export function renderEdition(cms:Post[]=[]){
@@ -278,7 +272,8 @@ export function renderEdition(cms:Post[]=[]){
  const add=(slug:string,title:string,desc:string,content:ReactNode)=>{
   const post=posts.find(p=>slug==="blog/"+p.slug)
   const selected=homes.find(h=>slug==="portfolio/apartment-"+h.area)
-  const image=(post&&!post.image_url)||["budget","metra","3d-scanning"].includes(slug)?"/brand/renovivo-b1-horizontal-dark-on-light.png":slug==="mezonet"?"/edna/obratno.webp":selected?"/gallery/"+selected.id+"-0.webp":post?.image_url||chapters.find(c=>slug==="services/"+c[0])?.[2]||projects.find(p=>slug==="portfolio/"+p.id)?.rooms.find(r=>r.id==="living")?.image
+  const serviceImage=chapters.find(c=>slug==="services/"+c[0])?.[2]
+  const image=serviceImage===""||(post&&!post.image_url)||["budget","metra","3d-scanning"].includes(slug)?"/brand/renovivo-b1-horizontal-dark-on-light.png":slug==="mezonet"?"/edna/obratno.webp":selected?"/gallery/"+selected.id+"-0.webp":post?.image_url||serviceImage||projects.find(p=>slug==="portfolio/"+p.id)?.rooms.find(r=>r.id==="living")?.image
   const body=<html lang="bg"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
    <Seo slug={slug} title={post?.meta_title?.replace(/ *\| *Renovivo$/i,"")||title} description={post?.meta_description||desc} photo={image} created_at={post?.created_at} updated_at={post?.updated_at}/>
    {slug==="contact"&&<script type="module" src="/edition/inquiry.js"/>}
@@ -295,7 +290,7 @@ export function renderEdition(cms:Post[]=[]){
  }
  const page=(slug:string,k:string,t:string,d:string,body:ReactNode)=>add(slug,t,d,<><Head k={k} title={t} text={d}/>{body}</>)
  add("","Цялостни ремонти в София – апартаменти и къщи","Цялостни ремонти и довършителни работи в София. Ново строителство, основен ремонт, интериорен проект, ориентировъчен бюджет и консултация.",<Home/>)
- page("services","Услуги","Какво включва цялостният ремонт","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Services first/><ClientScenarios/><Scope/><Standards/><Process full/><Quality/><div id="works"><Directory/></div><Coatings compact/>{feature("Документация","Преди да затворим стените","/images/services/drywall-details.webp","Преди да затворим обшивката, проверяваме изолацията между профилите, усилванията за мебели и трасетата на инсталациите. Съхраняваме снимките по помещения.","При сложна геометрия уточняваме дали е необходимо лазерно сканиране.","3d-scanning","Измерване на място")}<FAQ/></>)
+ page("services","Услуги","Какво включва цялостният ремонт","От огледа и количествената сметка до инсталациите, настилките и предаването на жилището. Вижте как уточняваме обхвата и следим работата.",<><Services/><ClientScenarios/><Scope/><Standards/><Process full/><Quality/><div id="works"><Directory/></div><Coatings compact/>{feature("Документация","Преди да затворим стените","","Преди да затворим обшивката, проверяваме изолацията между профилите, усилванията за мебели и трасетата на инсталациите. Съхраняваме снимките по помещения.","При сложна геометрия уточняваме дали е необходимо лазерно сканиране.","3d-scanning","Измерване на място")}<FAQ/></>)
  page("budget","Планиране","Бюджет за цялостен ремонт в София",showsSums?"Отговорете на четири кратки въпроса и вижте какъв бюджет да предвидите за ремонта. Без регистрация, телефон и имейл.":"Отговорете на четири кратки въпроса и вижте какво влиза във вашия ремонт. Сумата даваме след кратък разговор и оглед.",<><Calculator/><section className="prose scope"><h2>От какво зависи цената</h2><p>Цената не зависи само от площта. Броят на баните, подмяната на стари инсталации, състоянието на стените и сложните детайли по таваните променят количествата и цената.</p><p>Преди да сравнявате оферти, проверете кои демонтажи, доставки и монтажи влизат в <a href="/services">обхвата на ремонта</a>. Уточнете отделно мебелите по поръчка и уредите.</p></section>
  <section className="prose" data-topic="bill-of-quantities"><h2>Как се чете количествено-стойностната сметка?</h2>
  <p>За всяка дейност виждате количеството, мерната единица, единичната цена и стойността. При под с паркет например проверете следните позиции.</p>

@@ -39,6 +39,8 @@ const rejectedFrames = new Map([
   ["/blog/parket-i-granitogres-prehod", /\/edition\/oak\.webp/],
   ["/blog/kak-da-planirate-remont-step-by-step-2026", /\/edition\/M3\.webp/],
 ]);
+// Removed by the owner. Check the actual HTML including srcset, stage data and social cards.
+const workerFrames=/\/images\/services\/(?:finishing-works|apartment-renovation|drywall-attic|drywall-details|doors-installation|windows-installation|smart-installations|bathroom-waterproofing)(?:-\d+)?\.webp|\/edition\/oak\.webp/i;
 for (const url of urls) {
   if (url.hostname !== "www.renovivo.bg") { errors.push("Unexpected sitemap host: " + url.href); continue; }
   const route = url.pathname === "/" ? "/" : url.pathname.replace(/\/$/, "");
@@ -47,9 +49,15 @@ for (const url of urls) {
   if (!existsSync(file)) { errors.push(route + ": missing HTML"); continue; }
   const html = readFileSync(file, "utf8");
   if(rejectedFrames.get(route)?.test(html)) errors.push(route + ": unrelated image restored");
-  if(route==="/services" && /<details[^>]+data-photo=/.test(html)){
-    for(const [tag] of html.matchAll(/<details[^>]+data-photo=[^>]+>/g)){
-      if(!/data-frame-alt="[^"]+"/.test(tag)) errors.push("Missing process photo description: "+tag);
+  if(["/","/services","/konsultacia","/3d-scanning","/metra"].includes(route)||route.startsWith("/services/")){
+    if(workerFrames.test(html)) errors.push(route + ": removed worker photo referenced");
+    if(/<img[^>]+\ssrc=""/i.test(html)) errors.push(route + ": empty image src");
+  }
+  if(route==="/services"){
+    const stages=[...html.matchAll(/<details[^>]+data-step-frame="([^"]*)"[^>]*>/g)]
+    if(stages.length!==4) errors.push("Missing service stage");
+    for(const [tag,src] of stages){
+      if(src&&!/data-frame-alt="[^"]+"/.test(tag)) errors.push("Missing process photo description: "+tag);
     }
   }
   const expectedCanonical = "https://www.renovivo.bg" + (route === "/" ? "" : route);

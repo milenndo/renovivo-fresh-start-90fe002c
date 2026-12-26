@@ -11,14 +11,16 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
  document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(false)})
  document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
- all('[data-photo]').forEach(d=>d.addEventListener('toggle',()=>{
+ all('[data-step-frame]').forEach(d=>d.addEventListener('toggle',()=>{
   if(!d.open)return
-  all('[data-photo]').forEach(other=>{if(d!==other)other.open=false})
-  const img=$('.process img')
-  img.src=d.dataset.photo
-  img.alt=d.dataset.frameAlt||d.querySelector('summary').lastChild.textContent
-  const caption=img.closest('figure')?.querySelector('figcaption')
-  if(caption)caption.textContent=img.getAttribute("src").startsWith("/images/services/")?"Пример за сухо строителство":"Проектен пример"
+  all('[data-step-frame]').forEach(other=>{if(d!==other)other.open=false})
+  const figure=d.closest('.process').querySelector('figure')
+  const src=d.dataset.stepFrame
+  figure.hidden=!src
+  if(!src)return
+  const img=figure.querySelector('img')
+  img.src=src
+  img.alt=d.dataset.frameAlt||''
  }))
  all('[data-report]').forEach((el,i)=>el.onclick=()=>{
   all('[data-report]').forEach(b=>b.setAttribute('aria-pressed',String(el===b)))
