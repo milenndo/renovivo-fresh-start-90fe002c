@@ -18,7 +18,7 @@ const finish=new Map([['microcement','микроцимент'],['stone-carpet','
 const interests=[topic,finish].filter(Boolean)
 const description=form.elements.namedItem('description')
 if(context.goal==='finish'&&form.elements.goal&&!form.elements.goal.querySelector('[value="finish"]'))form.elements.goal.add(new Option(goals.finish,'finish'))
-if(preference.get('brief')==='room'&&description&&!description.value)description.value='Интересувам се от „План за една стая“. Искам да уточним какви размери и снимки да подготвя.'
+if(preference.get('brief')==='apartment'&&description&&!description.value)description.value='Интересувам се от идеен план за целия апартамент. Искам да уточним какви размери и снимки да подготвя.'
 if(description&&!description.value&&interests.length)description.value='Искам да обсъдим следното при цялостния ремонт — '+interests.join(' и ')+'.'
 for(const field of ['type','area','goal'])if(form.elements[field]&&context[field])form.elements[field].value=context[field]
 if(context.calc){const note=document.createElement('p'),edit=document.createElement('a');note.className='of-demo';note.id='offer-calculator';edit.href='/budget?'+toQuery(context.calc)+'#estimator';edit.textContent='Променете ги';note.append('От калкулатора: '+describe(context.calc).join(' · ')+'. Ще ги получим заедно със запитването. ',edit);form.querySelector('.rv-project-fields').before(note)}
