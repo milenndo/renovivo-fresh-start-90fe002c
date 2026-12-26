@@ -131,6 +131,6 @@ export function Book({h="h2"}:{h?:"h1"|"h2"}){
    <div className="bk-bar" hidden><button type="button" data-step="-1" aria-label="Предишна страница">{arrow}</button><p aria-live="polite"/><button type="button" data-step="1"><span>Следваща</span>{arrow}</button></div>
   </div>
   <a id="rv-jump" className="more" href="#izpalnenie">Как се изпълнява · Дневна ↓</a>
-  <p className="bk-note">Примерен проект на Renovivo. Изображенията са компютърни, не са снимки на изпълнен обект. Стена се маха само след становище на конструктор.</p>
+  <p className="bk-note">Интериорна концепция на Renovivo. Стена се маха само след становище на конструктор.</p>
  </section>
 }
