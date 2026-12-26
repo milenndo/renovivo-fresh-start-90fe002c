@@ -11,6 +11,13 @@ let config={direct:false,sitekey:HCAPTCHA_SITE_KEY,legacy:{}},enabled=false
 let token='', widget, busy=false, completed=false, resetting=false
 const editable=new Set(['name','phone','email','description','consent','type','area','goal'])
 const context=readContext(location.search)
+// Only carry known preferences. Never overwrite a draft or infer the visitor's floor area.
+const preference=new URLSearchParams(location.search)
+const topic=new Map([['living','осветление на дневната'],['dining','трапезария'],['kitchen','кухня и инсталации'],['hall','обзавеждане на антрето'],['master','спалня'],['kids','детска стая'],['bath','баня'],['terrace','тераса']]).get(preference.get('room'))
+const finish=new Map([['microcement','микроцимент'],['stone-carpet','каменен килим'],['terrazzo','терацо'],['flake-floor','Flake Floor'],['decorative-plaster','декоративни мазилки']]).get(preference.get('finish'))
+const interests=[topic,finish].filter(Boolean)
+const description=form.elements.namedItem('description')
+if(description&&!description.value&&interests.length)description.value='Искам да обсъдим следното при цялостния ремонт — '+interests.join(' и ')+'.'
 for(const field of ['type','area','goal'])if(form.elements[field]&&context[field])form.elements[field].value=context[field]
 if(context.calc){const note=document.createElement('p'),edit=document.createElement('a');note.className='of-demo';note.id='offer-calculator';edit.href='/budget?'+toQuery(context.calc)+'#estimator';edit.textContent='Променете ги';note.append('От калкулатора: '+describe(context.calc).join(' · ')+'. Ще ги получим заедно със запитването. ',edit);form.querySelector('.rv-project-fields').before(note)}
 form.addEventListener('input',()=>track('consultation_start',{form:'consultation'}),{once:true})

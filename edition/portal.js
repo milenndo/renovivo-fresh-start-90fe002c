@@ -33,6 +33,14 @@ const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const act = (id,label,cls='') => `<button type="button" class="mt-btn ${cls}" data-mt="${id}">${label}</button>`
 const findIndex = () => Math.max(0,homes.findIndex(h=>h.id===new URLSearchParams(location.search).get('home')))
 let i=findIndex(), tab=0
+const guide=[
+ [0,'Вижте напредъка по помещения и кои решения очакват отговор.'],
+ [2,'Сравнете текущия етап с планираните срокове.'],
+ [3,'Отворете дневните отчети, за да видите какво е проверено.'],
+ [4,'Прегледайте примерните снимки преди закриване на работите.'],
+ [5,'В досието се събират дейностите, проверките и промените.']
+]
+let tour=-1
 const store=new Map()
 function load(){
   const key='metra.demo.v1.'+homes[i].id
@@ -82,11 +90,14 @@ function render(){
     `<div class="mt-top"><h2>Техническо досие</h2>${act('save','Изтегли досие','mt-dark')}</div><p>${title}</p><p>HTML файлът включва дейностите, решенията, графика, отчетите и четири примерни снимки. Отваря се в браузър и може да се разпечата.</p>${history}${technical}<details><summary>Дейности по ремонта</summary>${list}</details><details><summary>График на ремонта</summary>${time}</details><details><summary>Дневни отчети</summary>${log}</details>${links}`
   ]
   root.innerHTML=`<div class="mt-top"><div class="mt-logo">${logo}</div><select aria-label="Изберете жилище">${homes.map((house,j)=>`<option value="${j}" ${i===j?'selected':''}>${house.area} м² · ${esc(house.title)}</option>`).join('')}</select></div>
+  <div class="mt-actions" style="flex-wrap:wrap" data-guide>
+    ${tour<0?act('guide','Как да следя ремонта си? →'):`<div aria-live="polite" style="flex:1 1 270px"><small>Кратка обиколка · ${tour+1} от ${guide.length}</small><p>${guide[tour][1]}</p></div>${act('guide',tour===guide.length-1?'Завършете':'Напред →')}${act('end-guide','Затворете')}`}
+  </div>
   <div class="mt-tabs">${views.map((v,k)=>`<button type="button" data-mt="${k}" aria-pressed="${tab===k}">${v}</button>`).join('')}</div>
   <div class="mt-panel">${pages[tab]}</div><div class="mt-foot"><small>Демо · ${a} м² · Решенията остават само в този раздел на браузъра.</small>${events.length?act('reset','Нулирай демото за този дом'):''}</div>
   <dialog aria-label="Преглед на снимка"><div class="mt-top"><b></b>${act('close','Затвори ×')}</div><div class="mt-zoom"><img alt=""></div><div class="mt-actions">${act('prev','← Назад')}${act('zoom','Увеличи')}${act('next','Напред →')}</div></dialog>`
   root.querySelector('select').onchange=e=>{
-    i=Number(e.target.value)
+    tour=-1; tab=0; i=Number(e.target.value)
     const url=new URL(location.href)
     url.searchParams.set('home',homes[i].id)
     window.history.replaceState(window.history.state,"",url)
@@ -115,8 +126,20 @@ function render(){
     const button=e.target.closest('[data-mt]')
     if(!button)return
     const op=button.dataset.mt
+    if(op==='guide'||op==='end-guide'){
+      tour=op==='guide'&&tour+1<guide.length?tour+1:-1
+      tab=tour<0?0:guide[tour][0]
+      render()
+      const next=root.querySelector('[data-mt="guide"]')
+      next.focus({preventScroll:true})
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        root.querySelector('.mt-panel').animate?.([{opacity:0.6,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:240})
+      if(next.getBoundingClientRect().top<40||next.getBoundingClientRect().bottom>innerHeight)
+        next.scrollIntoView({block:'center'})
+      return
+    }
     if(/^\d$/.test(op)){
-      tab=Number(op)
+      tour=-1; tab=Number(op)
       render()
       const current=root.querySelector('[aria-pressed=true]')
       current.focus({preventScroll:true})
