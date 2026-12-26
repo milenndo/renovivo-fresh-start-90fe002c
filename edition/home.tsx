@@ -1,6 +1,6 @@
 import {arrow,link,more,num,photo} from "./ui"
 import {steps} from "./content"
-import {standards} from "./calculator-options.js"
+import {briefs} from "./calculator-options.js"
 
 /** The invitation that follows an explanation: what we just showed, asked about the visitor's own home. */
 export function Ask({text,url="konsultacia#forma",label}:{text:string,url?:string,label:string}){
@@ -114,7 +114,7 @@ export function WallLight(){
   <p>Преместете плъзгача към „покрай стената“. При много коса светлина плитките вдлъбнатини и издутини се очертават като меки сенки дори върху гладка боя.</p></div>
   <div className="cf-walls"><figure><canvas data-wall="wavy" width="480" height="340" role="img" aria-label="Масивна стена с локални неравности и меки сенки."/><figcaption>Преди</figcaption></figure><figure><canvas data-wall="flat" width="480" height="340" role="img" aria-label="Същата стена след изправяне с по-слабо изразени сенки."/><figcaption>След изправяне</figcaption></figure></div>
   <div className="cf-lamp"><label htmlFor="lamp">Лампа</label><span aria-hidden="true">срещу стената</span><input id="lamp" type="range" min="0" max="100" defaultValue="96" aria-valuetext="покрай стената"/><span aria-hidden="true">покрай стената</span></div>
-  <p className="cf-light-note">Signature · При стени с косо осветление проверяваме финиша при предвидената в проекта светлина. Равнинността измерваме с мастар, а вертикалността проверяваме отделно. Симулацията показва ефекта от светлината.</p></section>
+  <p className="cf-light-note">И при Базов или Стандартен обхват можем да предвидим изправяне с по-строги допуски само за стената с коса светлина. Остойностяваме го отделно. При гипсокартон фугите трябва да са незабележими при договореното осветление за всички обхвати.</p></section>
 }
 export function Quality(){
  return <section className="wrap cf-quality"><h2>Шест детайла, <em>които уточняваме в проекта.</em></h2>
@@ -123,8 +123,18 @@ export function Quality(){
  </section>
 }
 export function Standards(){
- return <section id="standarti" className="wrap cf-standards"><h2>Три стандарта <em>на изпълнение.</em></h2><p>Материалите избирате отделно. При всички стандарти, включително Базов, фугите на гипсокартона не трябва да личат при договореното осветление.</p>
-  <div>{Object.entries(standards).filter(([k])=>k!=="unknown").map(([k,[t,d]])=><div key={k}><h3>{t}</h3><p>{d}</p>{k==="signature"&&<p>Ако светлината пада косо по една масивна стена, предвиждаме Signature само за нея дори при Базов или Среден стандарт за жилището. Допълнителният труд и материалите се остойностяват отделно.</p>}</div>)}</div></section>
+ return <section id="standarti" className="wrap cf-standards"><h2>Какво искате <em>да ни възложите?</em></h2>
+  <p>Изберете според това какво е готово и какво предстои. За всяко помещение уточняваме кои работи поемаме и как ще ги приемете.</p>
+  <div>{Object.entries(briefs).map(([k,b],i)=><div key={k}>
+   <small>{b.title}</small><h3 style={{marginTop:8}}>{b.focus}</h3><p>{b.description}</p>
+   <details><summary style={{fontSize:16}}>Какво обсъждаме</summary>
+    <ul style={{paddingLeft:20,lineHeight:1.55}}>{b.works.map(w=><li key={w}>{w}</li>)}</ul>
+    <p>{b.limit}</p><p style={{marginBottom:18}}>{b.example}</p></details>
+   {k==="signature"&&<a href="/mezonet" style={{display:"block",marginTop:16,textDecoration:"underline"}}>Вижте концепцията за мезонета →</a>}
+   <a style={{display:"inline-block",padding:"16px 0",fontWeight:550}} href={"/budget?level="+i}>Планирайте {k==="basic"?"довършването":k==="medium"?"ремонта":"интериора"} →</a>
+  </div>)}</div>
+  <p style={{marginTop:22}}>След оглед описваме в офертата работите по помещения, материалите и доставките. Мебели, уреди и инженерни проекти се включват само при изрична уговорка.</p>
+ </section>
 }
 export function Steps(){
  return <section className="cf-steps" id="process"><h2>Планиране, проектиране, <em>изпълнение, предаване.</em></h2>

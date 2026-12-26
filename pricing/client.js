@@ -10,7 +10,7 @@ const WORKS='Ремонт и довършителни работи, труд и 
 export function variants(value){
  const conditions=value.condition==='unknown'?['shell','old']:[value.condition],standards=value.standard==='unknown'?['basic','medium']:[value.standard];
  const wanted=value.extras.flatMap(k=>k==='cabinets'?['cabinets','kitchen','wardrobes']:[k]);
- // Owner's decisions: every plan has new electricity and water routes; hidden lighting belongs to the standard.
+ // Only used for a priced whole-home renovation. Other briefs use scopeView.
  return conditions.flatMap(condition=>standards.map(standard=>({...value,condition,standard,extras:standard==='basic'?wanted:[...wanted,'lighting'],systems:condition==='old'?'replace':condition==='shell'?'new':''})));
 }
 export function clientView(value,results,sums=null){
@@ -26,10 +26,10 @@ export function clientView(value,results,sums=null){
   'Количествата са изведени от площта и броя помещения. Не са замер.',
   'Височина на помещенията около 2,60 м.',
   'Паркет в стаите, плочки в баните и врати от среден клас. Материалите се избират отделно от стандарта на изпълнение.',
-  condition!=='partial'&&'Предвидени са нови трасета за ток и вода според вашето разпределение.',
+  condition!=='partial'&&'Сметката допуска нови трасета за електроинсталацията и ВиК. Уточняваме необходимите промени след оглед.',
   condition==='partial'&&'Не знаем кое е завършено, затова диапазонът е широк. Кратък оглед ще го стесни.',
   condition==='unknown'&&'Долната граница е за ново жилище, а горната за старо, което изисква демонтаж.',
-  standard==='unknown'&&'Долната граница е за стандарт Базов, а горната за Среден.',
+  standard==='unknown'&&'Долната граница е за Базов, а горната за Стандартен.',
   standard==='signature'&&'Индивидуалните детайли се оценяват по проект.',
   chosen.includes('nolift')&&'Качването без асансьор зависи от етажа. Приели сме от четвърти до осми.'
  ].filter(Boolean);

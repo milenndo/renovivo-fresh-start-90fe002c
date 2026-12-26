@@ -37,10 +37,10 @@ async function finish(){
   if(!response.ok)throw Error()
   const ready=view.status==='READY'
   $('cx-draft').hidden=!view.provisional
-  $('cx-heading').textContent=ready?'Вашият ориентир':'Вашият ремонт'
-  $('cx-range').textContent=ready?span(view.range):'Сумата даваме след кратък разговор.'
+  $('cx-heading').textContent=ready?'Вашият ориентир':'Вашето задание'
+  $('cx-range').textContent=ready?span(view.range):'Цена след оглед и уточняване на обхвата.'
   $('cx-range').classList.toggle('cx-words',!ready)
-  $('cx-tax').textContent=ready?'Ориентир, а не оферта. Точната цена даваме след оглед и замер. '+view.tax:view.included.length?'Ето какво предвиждаме за вашето жилище.':'Формата на имота изисква замер на място.'
+  $('cx-tax').textContent=ready?'Ориентир, а не оферта. Точната цена даваме след оглед и замер. '+view.tax:view.included.length?'Това е задание за разговор. Конкретните работи, количества и цени се потвърждават в офертата.':'Формата на имота изисква замер на място.'
   $('cx-lines').replaceChildren(...[...view.lines.map(l=>[l.label,span(l)]),...view.pending.map(l=>[l,'уточнява се отделно'])].map(([a,b])=>{const row=document.createElement('div');row.append(item('dt',a),item('dd',b));return row}))
   $('cx-lines').hidden=view.lines.length+view.pending.length<2
   list('cx-summary',[checked.value.area+' м²',...describe(checked.value)])
