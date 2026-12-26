@@ -31,6 +31,6 @@ export function makeNotes(fields,context={}){
  if(own(goals,fields.goal)&&!(calc&&fields.goal===context.goal))lines.push('Цел: '+goals[fields.goal]);
  if(!calc&&['0','1','2'].includes(context.level))lines.push('Обхват: '+levelNames[Number(context.level)]);
  if(calc)lines.push(...describe(calc));
- lines.push('Описание: '+(String(fields.description||'').trim().slice(0,600)||'Моля, свържете се с мен.'),'Съгласие за обработка на данните за отговор: Да.');
+ lines.push('Описание: '+(String(fields.description||'').trim().slice(0,600)||'Моля, свържете се с мен.'),'Съгласие за отговор: Да.');
  return lines.join('\n');
 }

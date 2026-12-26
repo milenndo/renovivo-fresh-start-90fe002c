@@ -69,5 +69,5 @@ export function fromQuery(p){
  return r.ok?r.value:null;
 }
 export function describe(v){
- return ['Състояние: '+conditions[v.condition][0],'Стаи: '+v.rooms+', бани и тоалетни: '+v.baths,'Обхват: '+standards[v.standard][0]+(briefs[v.standard]?' · '+briefs[v.standard].focus:''),v.extras.length&&'За отделно обсъждане: '+v.extras.map(k=>extras[k]).join(', ')].filter(Boolean);
+ return ['Състояние: '+conditions[v.condition][0],'Стаи: '+v.rooms+', бани и тоалетни: '+v.baths,'Обхват: '+standards[v.standard][0],v.extras.length&&'Отделно: '+v.extras.map(k=>extras[k]).join(', ')].filter(Boolean);
 }
