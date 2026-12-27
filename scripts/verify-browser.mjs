@@ -46,10 +46,17 @@ async function open(browser,route,width,answers=[]){
 }
 try{
  if(shots)mkdirSync(shots,{recursive:true})
- await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/services/interior-design','/portfolio','/mezonet','/kak-rabotim','/portfolio/tristaen-75','/budget','/about','/metra','/investitori','/3d-scanning','/model','/contact','/konsultacia','/blog']){
+ await Promise.all([360,390,768,1440].map(async width=>{const browser=await launch();for(const route of ['/','/services','/services/apartment-renovation','/services/finishing-works','/services/windows-doors','/services/interior-design','/portfolio','/mezonet','/kak-rabotim','/portfolio/tristaen-75','/budget','/about','/metra','/investitori','/3d-scanning','/model','/contact','/konsultacia','/blog']){
   const {page,errors}=await open(browser,route,width),at=route+' @'+width
   ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),at+': horizontal overflow '+await page.evaluate(()=>document.documentElement.scrollWidth))
   ok(await page.$$eval('h1',x=>x.length)===1,at+': one H1')
+  if(route==='/services/windows-doors'){
+   const next=await page.$eval('.wrap.next .more',link=>{
+    const box=link.getBoundingClientRect()
+    return {href:link.getAttribute('href'),left:box.left,right:box.right,height:box.height}
+   })
+   ok(next.href==='/services/finishing-works'&&next.left>=0&&next.right<=width&&next.height>=44,at+': next service link fits and remains usable')
+  }
   if(shots&&width!==768)await page.screenshot({path:path.join(shots,(route.slice(1).replaceAll('/','-')||'home')+'-'+width+'.png')})
   const menu=await page.$('header .menu')
   if(menu&&width<=768){
