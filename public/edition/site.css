@@ -32,6 +32,7 @@ nav a:hover,nav a[aria-current],footer a:hover,.contact a:hover{text-decoration:
 .outline .arrow,.more .arrow,.button .arrow,.gallery .arrow{transform:rotate(-40deg)}
 .button{padding:18px 26px;background:var(--ink);color:white;gap:38px;justify-content:space-between}
 .more{border-bottom:1px solid;justify-self:start}
+.wrap.next .more{max-width:100%;white-space:normal}
 .arrow{flex:none}
 .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;color:white;padding:155px var(--edge) 142px;background:#423828}
 .hero picture,.hero:before,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
