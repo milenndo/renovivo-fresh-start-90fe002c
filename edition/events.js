@@ -1,5 +1,5 @@
-// Funnel events, kept in the page. Nothing is sent anywhere until the owner
-// chooses an analytics tool and a consent banner covers it. Only these fixed
+// Funnel events, kept in the page. They are not sent anywhere: page views are
+// counted separately and without cookies in public/edition/count.js. Only these fixed
 // names and values are accepted, so no name, phone or address can slip in.
 const events={calculator_start:[],calculator_complete:['condition','standard','result'],consultation_start:['form'],lead_submit_success:['form']}
 export function track(event,details={}){

@@ -2,7 +2,7 @@ import {stops} from "./edna-text.js"
 
 type Stop={id:string,plan:string,img:string,title:string,text:string,alt:string,tall?:boolean}
 const arrow=<svg className="arrow" width="22" height="11" viewBox="0 0 22 11" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 5.5h20m-5-4 5 4-5 4"/></svg>
-const chip="Интериорна концепция"
+const chip="Концептуален проект"
 
 function Photo({img,alt,tall,first,label}:{img:string,alt:string,tall?:boolean,first?:boolean,label?:boolean}){
  return <figure className={tall?"tall":undefined} data-way={img}>
@@ -21,8 +21,8 @@ const materials=[["flow","Камък с вишнева жила","стената
 export function Edna(){
  return <div className="edna">
  <section className="e-hero" data-plan="entry">
-  <div className="t"><div className="tag">Примерен проект</div><h1>Мезонет <em>на две нива</em></h1>
-  <p>Дневната е висока шест метра. Разгледайте помещенията на двете нива при дневно и вечерно осветление.</p>{light}</div>
+  <div className="t"><div className="tag">Концептуален проект</div><h1>Мезонет <em>на две нива</em></h1>
+  <p>Дневната е висока шест метра и свързва двата етажа. Вижте всяка стая на дневна и на вечерна светлина.</p>{light}</div>
   <Photo img="hero" alt="Дневна, висока два етажа, с каменна стена и стълба" tall first label/>
  </section>
  <div className="e-way">
@@ -39,18 +39,16 @@ export function Edna(){
   <Room id="staya-sys-styklen-ygyl"/>
   <Room id="banya-gore"/>
  </div>
- <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><p><span className="where" aria-live="off"/><small>Проектна визуализация</small></p>{light}</div></aside>
- <section className="e-stuff"><h2>Пет материала <em>за двата етажа</em></h2><ul>{materials.map(([k,name,where])=><li key={k} className={"m-"+k}><strong>{name}</strong><span>{where}</span></li>)}</ul></section>
+ <aside className="e-map" aria-label="Къде сте в апартамента" hidden><svg aria-hidden="true"/><div><p><span className="where" aria-live="off"/><small>Концептуален проект</small></p>{light}</div></aside>
+ <section className="e-stuff"><h2>Пет материала <em>за двата етажа.</em></h2><ul>{materials.map(([k,name,where])=><li key={k} className={"m-"+k}><strong>{name}</strong><span>{where}</span></li>)}</ul></section>
  <section className="e-model" id="model">
-  <div className="t"><h2>Разгледайте го <em>отвсякъде</em></h2><p hidden>Завъртете модела и изберете стая.</p></div>
+  <div className="t"><h2>3D модел <em>на двата етажа.</em></h2><p hidden>Завъртете модела и изберете стая.</p></div>
   <div className="stage"><img src="/edna/model.webp" alt="Модел на двата етажа без тавани" width="1600" height="1000" loading="lazy" decoding="async"/><p className="wait" role="status"/></div>
   <div className="controls" hidden><div className="floors" role="group" aria-label="Етажи"><button type="button" data-view="open" aria-pressed="true">Двата етажа</button><button type="button" data-view="low" aria-pressed="false">Долен</button><button type="button" data-view="up" aria-pressed="false">Горен</button><button type="button" data-view="shut" aria-pressed="false">Събран</button></div>
   <div className="zoom" role="group" aria-label="Мащаб"><button type="button" data-zoom="1" aria-label="Приближете">+</button><button type="button" data-zoom="-1" aria-label="Отдалечете">−</button></div></div>
   <div className="picks" role="group" aria-label="Стаи"/>
   <div className="card" aria-live="polite" hidden/>
  </section>
- <section className="e-next"><h2>Така <em>работим</em></h2><div><p>Тази концепция показва как свързваме двете нива на мезонета чрез разпределението, материалите и осветлението.</p>
-  <ol><li><strong>Планиране.</strong> Измерване на място и проверка на конструкцията от инженер.</li><li><strong>Проектиране.</strong> Разпределение, материали, осветление и мебели за двата етажа.</li><li><strong>Изпълнение и предаване.</strong> Започват след одобрен проект.</li></ol>
-  <a className="more" href="/portfolio">Още интериорни идеи {arrow}</a></div></section>
+ <section className="e-next"><h2>Какво показва <em>проектът.</em></h2><div><p>При жилище на две нива всяко решение долу се отразява горе. Стълбата, високата стена и осветлението са чертани заедно за двата етажа.</p><p>За такъв ремонт първо се измерва на място и конструктор проверява стените и плочата.</p><a className="more" href="/portfolio#koncepcii">Още концептуални проекти {arrow}</a></div></section>
  </div>
 }

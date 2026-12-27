@@ -2,11 +2,12 @@ import { Fragment, type ReactNode } from 'react';
 
 // Render the supported editorial Markdown as React nodes; never execute HTML.
 function inline(text: string): ReactNode {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-    part.startsWith('**') && part.endsWith('**')
-      ? <strong key={index}>{part.slice(2, -2)}</strong>
-      : <Fragment key={index}>{part}</Fragment>
-  );
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    // Only site paths and https addresses become links; anything else stays text.
+    const link = part.match(/^\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)$/);
+    return link ? <a key={index} href={link[2]}>{link[1]}</a> : <Fragment key={index}>{part}</Fragment>;
+  });
 }
 
 export default function BlogContent({ content }: { content: string }) {
