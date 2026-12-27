@@ -434,7 +434,7 @@ function build(){
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const smooth=t=>t*t*(3-2*t)
 const info=$('.ev-bottom span')
-const defaults=['Изберете номер от плана, за да влезете в стая.','Преградите оформят стаите, отворите и проходите.','Условни трасета в демонстрационния модел. Схемата не служи за монтаж.','Вижте как конструкцията на тавана следва разпределението.','Подовете и преходите свързват помещенията.','Плъзнете за завъртане или изберете стая от модела.']
+const defaults=['Изберете номер от плана, за да влезете в стая.','Стените, вратите и проходите.','Примерни места на кабели и тръби. Не служи за монтаж.','Конструкцията на тавана по стаи.','Подовете във всяка стая.','Плъзнете за завъртане или изберете стая от модела.']
 let fly=0,flight=null,shadowProgress=-1,inside=false
 function refresh(){
  const walk=mode==='walk',flat=mode==='plan'
@@ -454,7 +454,7 @@ function refresh(){
  $('#evRoom').value=walk?nowR.id:''
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
  all('[data-phase]').forEach(b=>{if(+b.dataset.phase===phase)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
- info.textContent=can3D?walk?'Плъзнете за оглед. Използвайте стрелките или посочете място на пода.':defaults[phase]:'За триизмерния изглед активирайте WebGL 2 в браузъра.'
+ info.textContent=can3D?walk?'Плъзнете за оглед. Използвайте стрелките или посочете място на пода.':defaults[phase]:'Този браузър не може да покаже 3D модела.'
 }
 const free=(x,z)=>roomAt(x,z)&&!barriers.some(b=>rectDist(x,z,b)<.14)&&!blocks.some(b=>rectDist(x,z,b)<.115)
 function positionFor(r){

@@ -94,7 +94,7 @@ for (const url of urls) {
 for(const path of paths)if(!linked.has(path))errors.push("Orphan "+path);
 // Retired addresses must keep redirecting to a page that exists.
 const redirects=JSON.parse(readFileSync(resolve("vercel.json"),"utf8")).redirects;
-for(const [source,destination] of [["/nov-dizain","/"],["/edna-linia","/mezonet"],["/innovative-coatings","/services/specialized-coatings"],["/services/full-renovation","/services"],["/services/kitchen","/services/custom-furniture"]]){
+for(const [source,destination] of [["/nov-dizain","/"],["/edna-linia","/mezonet"],["/innovative-coatings","/services/specialized-coatings"],["/services/full-renovation","/services"],["/services/kitchen","/services/custom-furniture"],["/privacy-policy","/privacy"],["/prices","/budget"],["/services/painting","/services/finishing-works"],["/portfolio/terrazzo-living-room","/services/terrazzo"]]){
   const rule=redirects.find(item=>item.source===source);
   if(!rule||rule.destination!==destination||rule.permanent!==true||!paths.has(destination)||paths.has(source))errors.push("Redirect "+source);
 }
@@ -109,5 +109,7 @@ for(const file of readdirSync(dist,{recursive:true}).filter(f=>/\.(html|js|json|
   const found=findPrices(readFileSync(resolve(dist,file),"utf8"));
   if(found.length)errors.push(file+" shows a price ("+found.length+"): "+found.slice(0,3).join(" | "));
 }
+// A PDF or an office file hides its text from the check above, so none is published.
+for(const file of readdirSync(dist,{recursive:true}).filter(f=>/\.(pdf|docx?|xlsx?|pptx?|csv|zip)$/i.test(f)&&f!=="guides/renovivo-luxury-renovation-guide.pdf"))errors.push(file+": documents are not published, their text cannot be checked for prices");
 if(errors.length){console.error(errors);process.exit(1)}
 console.log("Verified "+checked+" pages, metadata, internal links and images.");

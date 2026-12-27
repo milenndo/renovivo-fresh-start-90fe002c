@@ -2,7 +2,11 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/edna-linia", "destination": "/mezonet", "permanent": true },
+    {
+      "source": "/edna-linia",
+      "destination": "/mezonet",
+      "permanent": true
+    },
     {
       "source": "/nov-dizain",
       "destination": "/",
@@ -27,9 +31,46 @@
       "source": "/services/kitchen",
       "destination": "/services/custom-furniture",
       "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/prices",
+      "destination": "/budget",
+      "permanent": true
+    },
+    {
+      "source": "/services/painting",
+      "destination": "/services/finishing-works",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/terrazzo-living-room",
+      "destination": "/services/terrazzo",
+      "permanent": true
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
     {
       "source": "/(auth|admin|_app.html|.lovable/oauth/consent)",
       "headers": [

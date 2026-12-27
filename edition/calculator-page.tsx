@@ -19,10 +19,10 @@ export function Calculator(){
   </fieldset>
   <fieldset data-panel="3" hidden><legend tabIndex={-1}>Какво искате да ни възложите?</legend>
    <div className="cx-cards">{cards("standard",standards)}</div>
-   <p className="cx-note">Изборът е отправна точка за оглед. В офертата описваме конкретните работи и доставки.</p>
+   <p className="cx-note">Можете да промените избора си по-късно. Точните работи се описват в офертата.</p>
   </fieldset>
   <fieldset data-panel="4" hidden><legend tabIndex={-1}>Какво още да обсъдим?</legend>
-   <p className="cx-note">Отбележете допълнителните желания и условия. Доставките и услугите се потвърждават в офертата.</p>
+   <p className="cx-note">Отбележете всичко, което ви интересува. Може и нищо.</p>
    {extraGroups.map(([title,options])=><div className="cx-group" role="group" aria-label={title} key={title}><h3>{title}</h3><div className="cx-extras">{Object.entries(options).map(([value,label])=><label key={value}><input type="checkbox" name="extras" value={value}/><span>{label}</span></label>)}</div></div>)}
   </fieldset>
   <p className="cx-error" id="cx-error" role="alert"/>
@@ -36,8 +36,8 @@ export function Calculator(){
   <dl id="cx-lines"/>
   <ul id="cx-summary" aria-label="Вашите отговори"/>
   <div className="rv-links"><a className="button" id="cx-consult" href="/konsultacia#forma">Обсъдете вашия ремонт</a><button type="button" className="more" id="cx-edit">Променете отговорите</button></div>
-  <p className="cx-note">Отговорите ви ще бъдат попълнени във формуляра.</p>
-  <div className="cx-lists"><details open><summary>Предварителен обхват</summary><ul id="cx-included"/></details><details><summary>Извън обхвата без отделна уговорка</summary><ul id="cx-excluded"/></details><details><summary>Какво уточняваме при оглед</summary><ul id="cx-assumptions"/></details></div>
+  <p className="cx-note">Отговорите ви се прехвърлят във формата.</p>
+  <div className="cx-lists"><details open><summary>Какво влиза</summary><ul id="cx-included"/></details><details><summary>Какво не влиза, ако не го уговорим</summary><ul id="cx-excluded"/></details><details><summary>Какво се решава на огледа</summary><ul id="cx-assumptions"/></details></div>
  </div>
  </section>
 }
